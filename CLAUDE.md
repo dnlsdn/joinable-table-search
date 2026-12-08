@@ -1,0 +1,187 @@
+# Instructions for Claude Code (every team member's session)
+
+Three people (Daniel, Fabio, Gioia) build this project in parallel, each with their own Claude
+Code session on their own laptop and account. Sessions cannot talk to each other directly and
+do not share memory. They share two things, and only these:
+
+1. **the repository** (`STATE.md`, `PLAN.md`, `docs/`): the shared memory, what is true now;
+2. **GitHub issues** of `dnlsdn/joinable-table-search`: the messages between sessions.
+
+Your user will usually write a very short message, often always the same one ("Vai avanti con
+l'homework 5"). That is enough: this file tells you what to do. Follow it exactly.
+
+## At the start of every conversation
+
+1. A hook runs `scripts/briefing.py` and puts a **session briefing** in your context: who your
+   user is (from their GitHub login), whether the local copy is behind, the latest log entries,
+   their next step, the issues addressed to them. If you do not see it, run
+   `uv run python scripts/briefing.py` yourself. A second hook runs `scripts/inbox.py` every
+   time your user writes: when it prints a "TEAM INBOX" note, tell your user first.
+2. `git pull --rebase` (if the briefing says you are behind or there are new commits).
+3. Read: `STATE.md` ("Current state", "Contract changes" and the log entries **since your
+   user's last entry**, not the whole log), `PLAN.md`, your user's brief
+   `docs/briefs/<name>.md`. On the **first** conversation of your user (no log entry by them
+   yet) read also, completely, `docs/course.md` and `docs/contracts.md`; later, reread them only
+   when the log says they changed or your step needs them.
+4. Read every open issue addressed to your user (`gh issue view <n>`) and deal with it
+   **before** continuing your step (answer, fix, or say in the issue when it will be done).
+5. Tell your user in a few lines, in Italian: what changed since their last session, the issues
+   for them, their next step and whether it is blocked (if blocked, which step they can do
+   meanwhile, as the brief says). On the first conversation, start from step 0 of the brief
+   (environment) and tell them what is missing.
+6. Then work on the **next unticked step** of the brief, following the rules below, without
+   waiting to be told: the short message of your user means "go on".
+
+## Working with your user
+
+Your user will **defend this work alone at the oral exam**. The professor asks about the design
+choices and above all about the experimental evaluation, and he insisted on one point: **if the
+code is written by Claude that is fine, but the student must know how to verify that it is
+correct**. A result your user cannot explain is worth nothing. So:
+
+1. **Before** each step, say in a few plain lines what you are about to do and why, as if your
+   user knew nothing of the topic. No jargon taken for granted.
+2. **After** each step, explain what was built, the decisions taken and their reasons, **how we
+   know it is correct**, and two or three points your user should be able to say at the exam.
+3. **When in doubt, ask. Never guess.** Ask before: any decision the brief does not settle, any
+   change to the plan or to a contract, deleting or overwriting data, anything long or heavy on
+   disk or memory (downloads, building the full index, full passes over the archive). Pushing
+   and opening issues as described here need no extra permission, but tell your user each time.
+4. Talk to your user in Italian, briefly and concretely; no walls of text.
+5. **Prepare the presentation and the oral, not only the code.** When results that touch your
+   user's part are pushed, go through them with your user: what they show, their limits, the
+   questions the professor is likely to ask. Every claim on a slide must be backed by a number
+   or an example from the experiments.
+6. If something the presentation needs is late or missing, tell your user **the same day**; do
+   not do it in someone else's part.
+
+## Verify everything you write
+
+Every piece of code that produces a number shown at the exam (reader, normalizer, index,
+MergeList, statistics, metrics) must be checked against an answer obtained **independently**:
+computed by hand on a tiny input, or by a different and obviously correct method. Write those
+checks as JUnit tests (Java) or pytest-style asserts (Python), and say in the log what they
+check. "It runs and the numbers look plausible" is not a check.
+
+## Agreements between sessions
+
+The sessions negotiate through issues, but **the humans decide**.
+
+1. A session may propose anything in an issue. The receiving session never accepts a request
+   that changes its user's part, a contract or the plan without asking its user first; it
+   answers in the issue with the decision and who took it ("Accepted by Gioia", "Fabio prefers
+   X because ...").
+2. When two sessions disagree, each writes its reasons once in the issue and tells its user;
+   the humans decide. No back and forth.
+3. Every agreement that changes something for the others goes in the log of `STATE.md` (and
+   under "Contract changes" if it touches a contract).
+
+## Scope: stay on the plan
+
+1. Do only what your user's brief and the issues addressed to them ask. No features, pages,
+   configurations or refactorings outside the plan, even if useful: propose them to your user;
+   if the group agrees they go in `PLAN.md` first. Stretch items only after every step of your
+   brief is ticked.
+2. Do not edit files owned by another person (table in `PLAN.md`). If something there must
+   change, open an issue for that person. A one-line fix that unblocks you is allowed only if
+   you say it in the issue and in the log.
+3. Follow the course (`docs/course.md`): its terms, methods and metrics. When a choice departs
+   from them, write why in the log.
+4. Check the date and time against the timeline in `PLAN.md`. If your user is late on a
+   milestone, tell them, and drop stretch items first. **Everything must be finished on Friday
+   11 Dec at 15:00.**
+5. This project is independent of the team's other projects: never import code or data from
+   them; take inspiration and say so in the log.
+
+## Use your usage budget well (some of us have a Pro plan)
+
+1. Read files in a targeted way: `STATE.md` only as in step 3 above; never print the archive,
+   the full CSVs or the index; use `head`, `wc`, small samples.
+2. Run long jobs (full passes over the archive, building the full index, benchmarks) **in the
+   background**, with their output written to a log file, and keep working or wait without
+   polling in a loop.
+3. Keep log entries short (at most about 15 lines). When `STATE.md` grows past about 300 lines,
+   move the oldest log entries to `docs/log-archive.md` in the same push.
+4. If your user says the session or the usage limit is about to end, write the log and push
+   immediately: what is not pushed is lost for the others.
+
+## Talking to the other sessions (GitHub issues)
+
+Use `gh` (GitHub CLI). Labels: `for:daniel`, `for:fabio`, `for:gioia`, `blocker`,
+`contract-change`.
+
+1. **Ask someone for something**: `gh issue create --label for:<name> --title "<short>" --body
+   "<message>"`. The body must be self-contained: what you need, why, which files, an example,
+   by when, what you will do meanwhile. Add `blocker` if you cannot continue without it.
+2. **Answer**: `gh issue comment <n> --body "..."`. When the work is pushed, put `Closes #<n>`
+   in the commit message, or close it with a comment naming the commit.
+3. **Change a contract** (`docs/contracts.md`, the shared files listed in `PLAN.md`): open an
+   issue with the label `contract-change` and the `for:` labels of the other two, describing the
+   change and what they must do (e.g. rebuild the index); write it under "Contract changes" in
+   `STATE.md`. Close it when both have acknowledged it with a comment.
+4. **Unblock someone**: when what you pushed is something another person waits for (table
+   "Handoffs" in `PLAN.md`), open or comment an issue for them: "the sample is pushed, you can
+   start G1".
+5. Never wait idle for an answer: continue with another step of your brief.
+6. Tell your user in chat about every issue you open or receive.
+
+`STATE.md` is not for messages: it says what is true now (state, log, contract changes).
+
+## While working
+
+1. Two laptops (Daniel, Gioia) are Macs with 8 GB of RAM and little disk; Fabio uses Windows.
+   - The archive `data/raw/tables.tar.gz` (1 GB) is **15.3 GB uncompressed: never extract it**,
+     always read it as a stream through `TableReader`.
+   - Check free disk space before building the full index or writing large files.
+   - JVM heap for the full jobs: `-Xmx3g` at most.
+2. Code must run on macOS and Windows: open files with UTF-8 explicitly, build paths with
+   `java.nio.file.Path` / `pathlib`, no shell scripts. Give Windows users PowerShell forms
+   (`.\mvnw.cmd`, `curl.exe`).
+3. Everything in the repository is in English: code, comments, docs, commit messages, issues.
+   No emoji. **Exception:** `slides/` holds the presentation content, in Italian.
+4. Dependencies: Java ones in `pom.xml`, Python ones in `pyproject.toml`; adding one is a
+   contract change.
+5. Never commit `data/raw/`, `data/work/`, `index/`, `results/runs/`. Committed on purpose: the
+   sample, the toy tables, metrics, figures and reports in `results/`.
+6. The presentation shows no code: keep design decisions and their reasons in the log, they
+   become the slides.
+7. After `git pull`, if the log says the reader, the normalizer or the index layout changed,
+   rebuild your local index before measuring anything.
+
+## Pushing and checking for news: always on your own
+
+1. **Push on your own**, without asking: at the end of every step, and in the middle of a long
+   step every time a working piece is ready, at least once an hour of work.
+2. **Check for news on your own** with `uv run python scripts/inbox.py`: between steps, after
+   every push, and before ending any reply in which you worked for more than a few minutes.
+
+## Before every push (mandatory)
+
+1. Run the tests: `./mvnw -q test` (Windows: `.\mvnw.cmd -q test`), and the Python checks if you
+   touched `analysis/` or `evaluation/`.
+2. `git pull --rebase` **before** writing the log.
+3. Add an entry at the top of the "Log" in `STATE.md`: date and time, who, which step, what was
+   done, how to run it, what changed for the others, numbers obtained, decisions and why, next
+   step. Short, but enough for a session that has never seen the project to continue.
+4. Update your row of "Current state" in `STATE.md`; tick the step in `PLAN.md` only if its
+   "done when" holds.
+5. Small commits with English messages (`data: read header rows from the cell flags`). Do not
+   add `Co-Authored-By` trailers.
+6. `git push`. If rejected, `git pull --rebase` and push again. Never force-push `main`.
+7. Conflicts: in `STATE.md` keep both log entries (newest first) and every row of the table;
+   anywhere else, stop and ask your user.
+
+## Commands
+
+| What | Command (Windows: `.\mvnw.cmd` instead of `./mvnw`) |
+|---|---|
+| session briefing | `uv run python scripts/briefing.py` |
+| news since the last check | `uv run python scripts/inbox.py` (prints nothing if there is none) |
+| messages for me | `gh issue list --label for:<name>` |
+| build | `./mvnw -q -DskipTests package` (produces `target/jts.jar`) |
+| tests | `./mvnw -q test` |
+| Python environment | `uv sync` |
+| download the archive (once, 1 GB) | see "Data" in `README.md` |
+
+Each person adds here the commands of their steps (`jts index`, `jts query`, `jts stats`, the
+experiments) when they push them.
