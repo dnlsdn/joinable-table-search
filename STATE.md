@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | kit pushed (8 Dec); next: D1 |
+| Data, correctness, efficiency, deck | Daniel | D1 done (8 Dec): reader, normalizer, sample; next: D2 |
 | System: index, MergeList, demo | Gioia | not started; next: step 0, then G1 after D1 |
 | Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
@@ -18,6 +18,26 @@ None yet.
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 8 Dec 2026 18:30, Daniel: D1 reader and sample (done)
+
+`it.uniroma3.jts.data`: `TableReader.open(path)` streams tables from the archive (gzip + tar +
+Jackson streaming, never extracted), the sample (`.jsonl.gz`) and a directory of `.csv`
+(toy tables); `Normalizer.normalize` (NFKC, lower case, format characters removed, spaces
+collapsed, 10 placeholders such as "-", "—", "n/a" chosen on the sample); `jts sample`,
+`jts shortcells`. Every choice, with counts over the whole archive: `docs/dataset-format.md`.
+Numbers: 550,271 tables, 43.5 M cells, one pass in 42 s; holes in 5.0% of the tables (-> "");
+8.2% without header row; header rows = leading rows all of header cells.
+**Decision**: a column identical to an earlier one of the same table (same header and cells) is
+dropped and the rest renumbered from 0: a broken colspan copies whole columns (up to 130 times);
+150,203 columns (6.1%) dropped, 2,319,184 kept. `Column.index` = position in the cleaned table.
+Sample: `data/sample/tables-sample.jsonl.gz`, 5,000 tables, reservoir sampling, seed 42.
+Checks: 18 JUnit tests (hand-built tar.gz with holes, row headers, totals row, two header rows,
+duplicate column; normalizer rules; sampler uniformity over 20,000 seeds) and
+`data/sample/verify_sample.py`, an independent Python rebuild of all 5,000 sample tables from
+the archive: 0 mismatches (its first run found a header with U+2007 spaces left by
+`String.strip()`, fixed). For Gioia/Fabio: start G1/F1 with `TableReader.open` and
+`Normalizer::normalize`. Next: D2 (hand-made tables).
 
 ### 8 Dec 2026 16:20, Fabio: F1 work in progress (exporter prepared, waits for D1)
 

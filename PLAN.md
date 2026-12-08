@@ -59,7 +59,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 
 ### Daniel
 
-- [ ] **D1 Reader and sample** — done when `TableReader` and `Normalizer` read the archive as a
+- [x] **D1 Reader and sample** — done when `TableReader` and `Normalizer` read the archive as a
   stream and the sample, tests pass, `data/sample/tables-sample.jsonl.gz` and
   `docs/dataset-format.md` are pushed, and an issue tells Gioia and Fabio they can start.
 - [ ] **D2 Hand-made tables** — done when `data/toy/` holds about 15 small tables (the slide
