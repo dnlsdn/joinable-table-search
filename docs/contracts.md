@@ -95,13 +95,23 @@ removed or renamed, it is a contract change.
 per column, CSV files in UTF-8 with a header line:
 
 1. `tables.csv`: `table_id, page, rows, header_rows, data_rows, columns, cells, empty_cells,
-   key_column`;
-2. `columns.csv`: `column_key, table_id, index, header, data_cells, empty_cells, distinct_values,
-   numeric_share`.
+   null_cells, key_column`;
+2. `columns.csv`: `column_key, table_id, index, header, data_cells, empty_cells, null_cells,
+   distinct_values, numeric_share`;
+3. `values.csv` (only with `--values`, sample only): `value, columns`, the number of columns
+   whose set X contains the value, most frequent first.
+
+Definitions (implemented in `it.uniroma3.jts.stats.StatsExporter`): data cells are the cells
+of `Column.cells` (header rows excluded), so `cells` = `data_rows` x `columns`; `empty_cells`
+counts cells whose text is "" (empty or missing in the grid); `null_cells` counts cells that
+`Normalizer.normalize` turns into null (the empty ones plus the placeholders), so it is always
+>= `empty_cells`; `distinct_values` = |`Column.values`|; `numeric_share` is the share of
+non-null cells whose normalized value is a plain number (sign, digits with optional thousands
+separators, decimals, percent: "1990", "1,000", "45%"; not "12 may 1990"), empty if the column
+has no non-null cell. Quoting follows RFC 4180; lines end with "\n".
 
 The full-dataset files go to `data/work/stats/` (too large for git); the aggregated tables and
-figures that the slides use go to `results/dataset/` (committed). Exact columns are fixed by F1
-and written here.
+figures that the slides use go to `results/dataset/` (committed).
 
 ## 6. Shared files in the repository
 

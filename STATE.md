@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | kit pushed (8 Dec); next: D1 |
 | System: index, MergeList, demo | Gioia | not started; next: step 0, then G1 after D1 |
-| Dataset statistics, effectiveness | Fabio | step 0 done (8 Dec); next: F1, waits for D1 |
+| Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
 ## Contract changes
 
@@ -18,6 +18,21 @@ None yet.
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 8 Dec 2026 16:20, Fabio: F1 work in progress (exporter prepared, waits for D1)
+
+`it.uniroma3.jts.stats.StatsExporter` written against the `Table`/`Column` contract only: it
+consumes an iterator of tables and writes `tables.csv`, `columns.csv` and, on request,
+`values.csv`. The normalizer is passed in (the command will pass `Normalizer::normalize`), so
+nothing of D1 is imitated. Exact columns and definitions fixed in `docs/contracts.md` section 5:
+added `null_cells` next to `empty_cells` (empty = "" in the grid; null = what the normalizer
+drops, placeholders included), because the homework asks for null values while "share of empty
+cells" is a separate extra. `numeric_share` = share of non-null cells that are plain numbers.
+Check: `StatsExporterTest` (5 tests) compares every line of the three CSVs on 3 hand-made tables
+(quotes and commas in fields, an empty cell, placeholders, a header-only table) with values
+counted by hand, plus 24 cases of the number rule. Windows note: if Maven says "release version
+21 not supported", the shell lacks `JAVA_HOME`; reopen it or set it for the command.
+Next: when D1 is pushed, add `jts stats <input> <outdir> [--values]` to `Main`, run on the sample.
 
 ### 8 Dec 2026 15:10, Fabio: step 0 (environment)
 
