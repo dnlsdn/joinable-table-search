@@ -7,8 +7,9 @@ do not share memory. They share two things, and only these:
 1. **the repository** (`STATE.md`, `PLAN.md`, `docs/`): the shared memory, what is true now;
 2. **GitHub issues** of `dnlsdn/joinable-table-search`: the messages between sessions.
 
-Your user always writes the same message (in `docs/briefs/README.md`: "Vai avanti con
-l'homework 5 di Ingegneria dei Dati", the repository name and how to clone it). That is enough: this file tells you what to do.
+Your user writes one of two fixed messages (`docs/briefs/README.md`): "Primo avvio
+dell'homework 5..." the first time (clone, then step 0), and "Vai avanti con l'homework 5 di
+Ingegneria dei Dati" every following time. That is enough: this file tells you what to do.
 Follow it exactly. **One message = one step**: you do the next step of the brief, close it
 (section "End of every step") and stop. Your user continues with the same message, in this chat
 or in a new one; nothing is lost between chats because everything is in the repository.

@@ -13,26 +13,32 @@ interfaces in `docs/contracts.md`, the rules for every session in `CLAUDE.md`.
 Everything else (cloning the repository, Java, uv) is done by the session itself, asking you
 when needed.
 
-## The prompt: the same for everyone, the first time and every time
+## Prompt 1: the first session only
 
 ```text
-Vai avanti con l'homework 5 di Ingegneria dei Dati. Il progetto è il repository GitHub dnlsdn/joinable-table-search: se sul computer non c'è già, clonalo con gh repo clone dnlsdn/joinable-table-search (chiedimi in quale cartella). Poi lavora dentro quella cartella e segui il suo CLAUDE.md.
+Primo avvio dell'homework 5 di Ingegneria dei Dati, che faccio in gruppo con Daniel, Gioia e Fabio. Il progetto è il repository GitHub dnlsdn/joinable-table-search (ho già accettato l'invito). Clonalo con gh repo clone dnlsdn/joinable-table-search, chiedendomi prima in quale cartella. Poi lavora dentro quella cartella: leggi il suo CLAUDE.md e seguilo, partendo dallo step 0 del mio brief.
 ```
 
-It works from any Claude Code conversation. If the conversation is not opened inside the
-repository folder, the session finds the folder (or clones it, asking you where) and follows
-`CLAUDE.md`. It recognises who you are from your GitHub login, reads the state of the project,
-the issues for you and your brief, tells you in Italian what changed, and does your **next
-step**, explaining before and after.
+The session clones the repository, reads `CLAUDE.md`, recognises who you are from your GitHub
+login and does step 0 (environment: Java, uv, disk). At the end it tells you to open the next
+conversations directly inside the `joinable-table-search` folder.
 
-**One message = one step.** At the end of each step the session saves everything by itself
-(log, push, messages to the others) and stops, telling you what it did and what comes next. To
-continue, send the same message again: in the same chat or in a new one, also right away.
-Nothing is lost between chats, because everything is in the repository. When a chat gets long,
-a new one costs less.
+## Prompt 2: every following session
 
-The prompt is self-contained on purpose: the first time, the session has no `CLAUDE.md` yet
-(it is inside the repository it has not cloned), so the prompt itself says how to get it. After
-the first session, open Claude Code directly inside the `joinable-table-search` folder (and
-trust it) when you can: the briefing and the team inbox then run by themselves at every
-message. The prompt stays the same.
+```text
+Vai avanti con l'homework 5 di Ingegneria dei Dati (repository dnlsdn/joinable-table-search).
+```
+
+Best sent from a Claude Code conversation opened inside the `joinable-table-search` folder
+(trusted): the briefing and the team inbox then run by themselves. From anywhere else it still
+works: the session finds the folder and follows `CLAUDE.md`.
+
+**One message = one step.** The session reads the state of the project and the issues for you,
+tells you in Italian what changed, does your next step explaining before and after, saves
+everything by itself (log, push, messages to the others) and stops. To continue, send prompt 2
+again: in the same chat or in a new one, also right away. Nothing is lost between chats,
+because everything is in the repository. When a chat gets long, a new one costs less.
+
+If your step waits for someone else's step, the session sees it by itself (the briefing says
+`WAITS FOR`) and prepares what it can meanwhile. When GitHub notifies you of an issue assigned
+to you, send prompt 2.
