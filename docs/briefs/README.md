@@ -16,7 +16,7 @@ when needed.
 ## The prompt: the same for everyone, the first time and every time
 
 ```text
-Vai avanti con l'homework 5 di Ingegneria dei Dati (repository GitHub dnlsdn/joinable-table-search).
+Vai avanti con l'homework 5 di Ingegneria dei Dati. Il progetto è il repository GitHub dnlsdn/joinable-table-search: se sul computer non c'è già, clonalo con gh repo clone dnlsdn/joinable-table-search (chiedimi in quale cartella). Poi lavora dentro quella cartella e segui il suo CLAUDE.md.
 ```
 
 It works from any Claude Code conversation. If the conversation is not opened inside the
@@ -31,5 +31,8 @@ continue, send the same message again: in the same chat or in a new one, also ri
 Nothing is lost between chats, because everything is in the repository. When a chat gets long,
 a new one costs less.
 
-Opening Claude Code directly inside the `joinable-table-search` folder (and trusting it) is
-slightly better: the briefing and the team inbox then run by themselves at every message.
+The prompt is self-contained on purpose: the first time, the session has no `CLAUDE.md` yet
+(it is inside the repository it has not cloned), so the prompt itself says how to get it. After
+the first session, open Claude Code directly inside the `joinable-table-search` folder (and
+trust it) when you can: the briefing and the team inbox then run by themselves at every
+message. The prompt stays the same.

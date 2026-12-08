@@ -7,8 +7,8 @@ do not share memory. They share two things, and only these:
 1. **the repository** (`STATE.md`, `PLAN.md`, `docs/`): the shared memory, what is true now;
 2. **GitHub issues** of `dnlsdn/joinable-table-search`: the messages between sessions.
 
-Your user always writes the same short message ("Vai avanti con l'homework 5 di Ingegneria dei
-Dati", with the name of this repository). That is enough: this file tells you what to do.
+Your user always writes the same message (in `docs/briefs/README.md`: "Vai avanti con
+l'homework 5 di Ingegneria dei Dati", the repository name and how to clone it). That is enough: this file tells you what to do.
 Follow it exactly. **One message = one step**: you do the next step of the brief, close it
 (section "End of every step") and stop. Your user continues with the same message, in this chat
 or in a new one; nothing is lost between chats because everything is in the repository.
@@ -24,7 +24,9 @@ or in a new one; nothing is lost between chats because everything is in the repo
    https://github.com/dnlsdn/joinable-table-search/invitations). Then read this `CLAUDE.md`,
    run every command from inside that folder (absolute paths or `cd <folder> && ...`), and
    since the hooks do not run in such a conversation, run `uv run python scripts/briefing.py`
-   now and `uv run python scripts/inbox.py` at every message of your user.
+   now and `uv run python scripts/inbox.py` at every message of your user. If you just cloned
+   it, tell your user at the end of the step that from the next time it is better to open
+   Claude Code directly inside that folder (the hooks then run by themselves).
 1. A hook runs `scripts/briefing.py` and puts a **session briefing** in your context: who your
    user is (from their GitHub login), whether the local copy is behind, the latest log entries,
    their next step, the issues addressed to them. If you do not see it, run
