@@ -11,6 +11,8 @@ import os
 import subprocess
 from pathlib import Path
 
+import plan_deps
+
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / ".git" / f"jts-inbox{os.environ.get('JTS_GITHUB', '')}.json"
 TEAM = {"dnlsdn": "daniel", "fmdimarco": "fabio", "gioburattii": "gioia"}
@@ -62,16 +64,25 @@ def main() -> None:
         state["reported_head"] = head
         log = run(["git", "log", "--format=  %h %an: %s", "-n", "5", "HEAD..@{u}"])
 
+    unblock = ""
+    step, missing = plan_deps.status(me)
+    now = f"{step}:{','.join(missing)}"
+    if now != state.get("step_status") and step and not missing and state.get("step_status"):
+        unblock = plan_deps.describe(step, missing)
+    state["step_status"] = now
+
     state["seen"] = sorted(seen)[-200:]
     try:
         STATE_FILE.write_text(json.dumps(state), encoding="utf-8")
     except Exception:
         pass
 
-    if not news and not new_commits:
+    if not news and not new_commits and not unblock:
         return
     print(f"TEAM INBOX for {me.capitalize()} (scripts/inbox.py). Tell your user about this before "
           "anything else, then follow CLAUDE.md.")
+    if unblock:
+        print("STEP UNBLOCKED: " + unblock)
     if news:
         print("GitHub issues new or updated since the last check (read them with `gh issue view <n>`):")
         print("\n".join(news))

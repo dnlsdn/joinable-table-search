@@ -12,9 +12,10 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+import plan_deps
+
 ROOT = Path(__file__).resolve().parent.parent
 TEAM = {"dnlsdn": "daniel", "fmdimarco": "fabio", "gioburattii": "gioia"}
-STEP_PREFIX = {"daniel": "D", "fabio": "F", "gioia": "G"}
 REPO = "dnlsdn/joinable-table-search"
 
 
@@ -75,9 +76,8 @@ def main() -> None:
             print(f"\n{name} in STATE.md:\n{body}")
 
     if me:
-        plan = (ROOT / "PLAN.md").read_text(encoding="utf-8")
-        steps = re.findall(rf"^- \[ \] \*\*({STEP_PREFIX[me]}\d+[^*]*)\*\*", plan, re.M)
-        print(f"\nYour next unticked step in PLAN.md: {steps[0] if steps else 'none, all ticked'}")
+        step, missing = plan_deps.status(me)
+        print("\n" + plan_deps.describe(step, missing))
         print("Your user's message, whatever it says, means: go on with this step (CLAUDE.md).")
 
     raw = run(["gh", "issue", "list", "-R", REPO, "--state", "open", "--limit", "50",

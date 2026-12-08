@@ -96,6 +96,21 @@ computed by hand on a tiny input, or by a different and obviously correct method
 checks as JUnit tests (Java) or pytest-style asserts (Python), and say in the log what they
 check. "It runs and the numbers look plausible" is not a check.
 
+## Waiting for the others (checked by the scripts, not by memory)
+
+Some steps need a step of someone else (`scripts/plan_deps.py`, same as "Handoffs" in
+`PLAN.md`). The briefing and the inbox read `PLAN.md` **as it is on GitHub** and say for your
+user's next step either `UNBLOCKED` or `WAITS FOR <step> (<person>)`. Trust that line, not
+the timeline or your guess:
+
+1. `WAITS FOR`: you may **prepare** the step (code, and tests on small data built in the test
+   itself), but you do not tick it and you never invent, imitate or rebuild the other person's
+   part to get unblocked. When there is nothing left to prepare, do what the brief says to do
+   meanwhile, or tell your user what the step waits for and stop.
+2. `UNBLOCKED`: pull, read the log entry of the step you waited for, and finish your step.
+3. A step is "done" for the others only when it is **ticked in `PLAN.md` on GitHub**: so tick
+   your step in the same push as its log entry, never before and never later.
+
 ## Agreements between sessions
 
 The sessions negotiate through issues, but **the humans decide**.
@@ -141,9 +156,11 @@ The sessions negotiate through issues, but **the humans decide**.
 ## Talking to the other sessions (GitHub issues)
 
 Use `gh` (GitHub CLI). Labels: `for:daniel`, `for:fabio`, `for:gioia`, `blocker`,
-`contract-change`.
+`contract-change`. **Always also assign the issue to the person** (`--assignee <login>`:
+Daniel `dnlsdn`, Fabio `fmdimarco`, Gioia `gioburattii`): GitHub then notifies the human by
+email and app, so they know to send their session the usual message.
 
-1. **Ask someone for something**: `gh issue create --label for:<name> --title "<short>" --body
+1. **Ask someone for something**: `gh issue create --label for:<name> --assignee <login> --title "<short>" --body
    "<message>"`. The body must be self-contained: what you need, why, which files, an example,
    by when, what you will do meanwhile. Add `blocker` if you cannot continue without it.
 2. **Answer**: `gh issue comment <n> --body "..."`. When the work is pushed, put `Closes #<n>`

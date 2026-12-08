@@ -150,4 +150,6 @@ For each one the slides state goal, dataset, metric, result, meaning (`docs/cour
 | Fabio (F3-F5) | `jts query` on the full index | G3 |
 | Daniel (D7) | the three `slides/<name>.md` | D6, G5, F6 |
 
-While waiting, each brief says what to do meanwhile.
+While waiting, each brief says what to do meanwhile. The full dependency table is in
+`scripts/plan_deps.py` (change both together): the session briefing and the inbox use it to
+tell each session whether its next step is unblocked.
