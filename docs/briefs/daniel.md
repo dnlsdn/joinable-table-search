@@ -10,8 +10,8 @@ as if he knew nothing of the topic (CLAUDE.md, "Working with your user"); he wan
 understand each piece, not receive it done.
 
 Daniel often starts Claude Code from his usual environment, not from inside this folder: then
-`CLAUDE.md` and the hooks are not loaded. In that case read `CLAUDE.md` first and run the
-briefing and the inbox by hand (`uv run python scripts/briefing.py`, `scripts/inbox.py`).
+follow step 0 of "At the start of every conversation" in `CLAUDE.md` (briefing and inbox by
+hand).
 
 ## Step 0: environment
 

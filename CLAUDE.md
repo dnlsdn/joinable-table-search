@@ -7,11 +7,24 @@ do not share memory. They share two things, and only these:
 1. **the repository** (`STATE.md`, `PLAN.md`, `docs/`): the shared memory, what is true now;
 2. **GitHub issues** of `dnlsdn/joinable-table-search`: the messages between sessions.
 
-Your user will usually write a very short message, often always the same one ("Vai avanti con
-l'homework 5"). That is enough: this file tells you what to do. Follow it exactly.
+Your user always writes the same short message ("Vai avanti con l'homework 5 di Ingegneria dei
+Dati", with the name of this repository). That is enough: this file tells you what to do.
+Follow it exactly. **One message = one step**: you do the next step of the brief, close it
+(section "End of every step") and stop. Your user continues with the same message, in this chat
+or in a new one; nothing is lost between chats because everything is in the repository.
 
 ## At the start of every conversation
 
+0. **If this conversation is not opened inside the repository folder** (no session briefing in
+   your context, no `CLAUDE.md` of this project loaded): find the folder on the computer
+   (`joinable-table-search`, with `git remote -v` pointing to `dnlsdn/joinable-table-search`);
+   if it does not exist, ask your user where to put it and clone it with
+   `gh repo clone dnlsdn/joinable-table-search` (if access is denied, your user has not accepted
+   the GitHub invitation yet: tell them to open
+   https://github.com/dnlsdn/joinable-table-search/invitations). Then read this `CLAUDE.md`,
+   run every command from inside that folder (absolute paths or `cd <folder> && ...`), and
+   since the hooks do not run in such a conversation, run `uv run python scripts/briefing.py`
+   now and `uv run python scripts/inbox.py` at every message of your user.
 1. A hook runs `scripts/briefing.py` and puts a **session briefing** in your context: who your
    user is (from their GitHub login), whether the local copy is behind, the latest log entries,
    their next step, the issues addressed to them. If you do not see it, run
@@ -30,7 +43,27 @@ l'homework 5"). That is enough: this file tells you what to do. Follow it exactl
    meanwhile, as the brief says). On the first conversation, start from step 0 of the brief
    (environment) and tell them what is missing.
 6. Then work on the **next unticked step** of the brief, following the rules below, without
-   waiting to be told: the short message of your user means "go on".
+   waiting to be told: the short message of your user means "go on". On the first
+   conversation, step 0 (environment) counts as the step.
+
+## End of every step (automatic: your user never has to ask)
+
+Your user never "closes" anything by hand. When the step is done (its "done when" holds):
+
+1. run the tests and follow "Before every push" (log entry, your row of "Current state", tick
+   in `PLAN.md`, push);
+2. open or comment the issues for whoever waited for this step ("Handoffs" in `PLAN.md`);
+3. run `uv run python scripts/inbox.py` and deal with anything new;
+4. tell your user, in Italian and in a few lines: what the step built, how we know it is
+   correct, the two or three points to remember for the oral, and the next step (or what it
+   waits for). End with: "Step salvato. Per andare avanti scrivi di nuovo il solito messaggio,
+   qui o in una chat nuova." If this chat is already long, suggest a new chat: it costs less.
+5. **Stop there.** Do not start the next step in the same reply.
+
+If a step is long, push the working pieces in between (at least once an hour of work, with a
+"work in progress" log entry): a chat can end at any moment (usage limits, laptop closed), and
+what is not pushed is lost for the others. If your next step is blocked, say what it waits
+for and do the step the brief says to do meanwhile; if there is none, say so and stop.
 
 ## Working with your user
 
@@ -102,8 +135,8 @@ The sessions negotiate through issues, but **the humans decide**.
    polling in a loop.
 3. Keep log entries short (at most about 15 lines). When `STATE.md` grows past about 300 lines,
    move the oldest log entries to `docs/log-archive.md` in the same push.
-4. If your user says the session or the usage limit is about to end, write the log and push
-   immediately: what is not pushed is lost for the others.
+4. If your user mentions that the session or the usage limit is about to end, write the log
+   and push immediately.
 
 ## Talking to the other sessions (GitHub issues)
 
