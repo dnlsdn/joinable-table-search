@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D1 done (8 Dec): reader, normalizer, sample; next: D2 |
+| Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
 | System: index, MergeList, demo | Gioia | not started; next: step 0, then G1 after D1 |
 | Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
@@ -18,6 +18,23 @@ None yet.
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 8 Dec 2026 22:25, Daniel: D2 hand-made tables (done)
+
+`data/toy/`: 35 CSV tables (54 columns), read as one collection by `TableReader.open`, and
+`expected.json` with 18 queries whose top-k (and, without exclusion, lists read, postings read,
+candidates) were computed by hand; the reasoning, group by group, is in `data/toy/README.md`.
+Groups, each with its own words so they cannot interfere: the slide example (one table per set
+X1..X92, Q = Roma, La Spezia, Milano, Vienna, k = 1, 2, 3, 4, 50), exercises 1 and 2 of slides
+55-56 (exercise 2 renamed w1..w8), normalization and duplicates, placeholders and empty cells,
+exclusion of the query's table (a sibling column with higher overlap must be skipped), ties
+decided by the key as a string ("t#10" < "t#2"), numbers not normalized.
+Java: `it.uniroma3.jts.verify.ToyCases.load()` returns the cases (values, k, exclude, expected
+`JoinResult` list, stats). Checks: `data/toy/verify_expected.py` recomputes everything by brute
+force in Python, independent of the Java code: 0 mismatches; `ToyCasesTest` (4 tests): the Java
+reader gives each query column the set written by hand, and every expected list obeys the
+contract. Both fail on a deliberately broken `expected.json`. The slide's "X93" is a typo for X92.
+For Gioia: G2 can be checked on these cases now. Next: D3 (oracles).
 
 ### 8 Dec 2026 18:30, Daniel: D1 reader and sample (done)
 

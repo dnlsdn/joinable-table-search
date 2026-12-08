@@ -238,6 +238,7 @@ email and app, so they know to send their session the usual message.
 | sample (D1, one pass, ~45 s) | `java -Xmx3g -jar target/jts.jar sample data/raw/tables.tar.gz data/sample/tables-sample.jsonl.gz --n 5000 --seed 42` (`--limit N` reads only the first N tables, for quick checks) |
 | frequent short cells (placeholders) | `java -jar target/jts.jar shortcells data/sample/tables-sample.jsonl.gz --top 80 --max-length 7` |
 | check the sample independently (Python) | `uv run python data/sample/verify_sample.py data/raw/tables.tar.gz data/sample/tables-sample.jsonl.gz` |
+| check the hand-made expected answers (Python) | `uv run python data/toy/verify_expected.py` |
 
 Each person adds here the commands of their steps (`jts index`, `jts query`, `jts stats`, the
 experiments) when they push them.
