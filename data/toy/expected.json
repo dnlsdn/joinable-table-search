@@ -1,0 +1,555 @@
+{
+  "collection": "data/toy",
+  "description": "Expected answers computed by hand for the tables of data/toy (reasoning in README.md). values are already normalized; for a column query they are the set X of that column. stats only for queries with no exclusion.",
+  "queries": [
+    {
+      "id": "A1",
+      "group": "slide",
+      "values": [
+        "roma",
+        "la spezia",
+        "milano",
+        "vienna"
+      ],
+      "exclude": null,
+      "k": 1,
+      "expected": [
+        {
+          "key": "slide-x01#0",
+          "overlap": 3
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 3,
+        "postingsRead": 24,
+        "candidates": 18
+      },
+      "note": "slide 21-23: X1 and X73 tie at 3, the key decides the first place"
+    },
+    {
+      "id": "A2",
+      "group": "slide",
+      "values": [
+        "roma",
+        "la spezia",
+        "milano",
+        "vienna"
+      ],
+      "exclude": null,
+      "k": 2,
+      "expected": [
+        {
+          "key": "slide-x01#0",
+          "overlap": 3
+        },
+        {
+          "key": "slide-x73#0",
+          "overlap": 3
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 3,
+        "postingsRead": 24,
+        "candidates": 18
+      },
+      "note": "top-2 of the slide: the two sets with count 3"
+    },
+    {
+      "id": "A3",
+      "group": "slide",
+      "values": [
+        "roma",
+        "la spezia",
+        "milano",
+        "vienna"
+      ],
+      "exclude": null,
+      "k": 3,
+      "expected": [
+        {
+          "key": "slide-x01#0",
+          "overlap": 3
+        },
+        {
+          "key": "slide-x73#0",
+          "overlap": 3
+        },
+        {
+          "key": "slide-x11#0",
+          "overlap": 2
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 3,
+        "postingsRead": 24,
+        "candidates": 18
+      },
+      "note": "cut inside the tie at 2 (X11, X45): X11 wins on the key"
+    },
+    {
+      "id": "A4",
+      "group": "slide",
+      "values": [
+        "roma",
+        "la spezia",
+        "milano",
+        "vienna"
+      ],
+      "exclude": null,
+      "k": 4,
+      "expected": [
+        {
+          "key": "slide-x01#0",
+          "overlap": 3
+        },
+        {
+          "key": "slide-x73#0",
+          "overlap": 3
+        },
+        {
+          "key": "slide-x11#0",
+          "overlap": 2
+        },
+        {
+          "key": "slide-x45#0",
+          "overlap": 2
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 3,
+        "postingsRead": 24,
+        "candidates": 18
+      },
+      "note": "the four sets the slide lists as the answer"
+    },
+    {
+      "id": "A5",
+      "group": "slide",
+      "values": [
+        "roma",
+        "la spezia",
+        "milano",
+        "vienna"
+      ],
+      "exclude": null,
+      "k": 50,
+      "expected": [
+        {
+          "key": "slide-x01#0",
+          "overlap": 3
+        },
+        {
+          "key": "slide-x73#0",
+          "overlap": 3
+        },
+        {
+          "key": "slide-x11#0",
+          "overlap": 2
+        },
+        {
+          "key": "slide-x45#0",
+          "overlap": 2
+        },
+        {
+          "key": "slide-x02#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x04#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x05#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x06#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x09#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x22#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x31#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x34#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x35#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x36#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x40#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x74#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x83#0",
+          "overlap": 1
+        },
+        {
+          "key": "slide-x92#0",
+          "overlap": 1
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 3,
+        "postingsRead": 24,
+        "candidates": 18
+      },
+      "note": "k larger than the candidates: all 18 sets, the 14 with count 1 in key order"
+    },
+    {
+      "id": "A6",
+      "group": "slide",
+      "values": [
+        "vienna"
+      ],
+      "exclude": null,
+      "k": 10,
+      "expected": [],
+      "stats": {
+        "queryValues": 1,
+        "listsRead": 0,
+        "postingsRead": 0,
+        "candidates": 0
+      },
+      "note": "only a value absent from the index (vienna): no result, no list read"
+    },
+    {
+      "id": "B1",
+      "group": "ex1",
+      "values": [
+        "v2",
+        "v4",
+        "v5",
+        "v7"
+      ],
+      "exclude": null,
+      "k": 4,
+      "expected": [
+        {
+          "key": "ex1#3",
+          "overlap": 4
+        },
+        {
+          "key": "ex1#1",
+          "overlap": 2
+        },
+        {
+          "key": "ex1#2",
+          "overlap": 1
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 4,
+        "postingsRead": 7,
+        "candidates": 3
+      },
+      "note": "exercise 1 (slide 55): X1 has overlap 0, so only 3 results for k=4"
+    },
+    {
+      "id": "C1",
+      "group": "ex2",
+      "values": [
+        "w2",
+        "w4",
+        "w5",
+        "w7"
+      ],
+      "exclude": null,
+      "k": 4,
+      "expected": [
+        {
+          "key": "ex2#3",
+          "overlap": 4
+        },
+        {
+          "key": "ex2#0",
+          "overlap": 3
+        },
+        {
+          "key": "ex2#1",
+          "overlap": 3
+        },
+        {
+          "key": "ex2#2",
+          "overlap": 3
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 4,
+        "postingsRead": 13,
+        "candidates": 4
+      },
+      "note": "exercise 2 (slide 56), values renamed w: three sets tie at 3"
+    },
+    {
+      "id": "C2",
+      "group": "ex2",
+      "values": [
+        "w2",
+        "w4",
+        "w5",
+        "w7"
+      ],
+      "exclude": null,
+      "k": 2,
+      "expected": [
+        {
+          "key": "ex2#3",
+          "overlap": 4
+        },
+        {
+          "key": "ex2#0",
+          "overlap": 3
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 4,
+        "postingsRead": 13,
+        "candidates": 4
+      },
+      "note": "cut inside a three-way tie: ex2#0 wins on the key"
+    },
+    {
+      "id": "D1",
+      "group": "norm",
+      "column": "norm-a#0",
+      "values": [
+        "apple",
+        "pear",
+        "plum",
+        "black cherry"
+      ],
+      "exclude": "norm-a",
+      "k": 10,
+      "expected": [
+        {
+          "key": "norm-b#0",
+          "overlap": 3
+        },
+        {
+          "key": "norm-c#0",
+          "overlap": 3
+        },
+        {
+          "key": "norm-d#0",
+          "overlap": 1
+        }
+      ],
+      "note": "case, spaces, full-width letters, soft hyphen and duplicates merged; header and substrings do not count"
+    },
+    {
+      "id": "D2",
+      "group": "norm",
+      "column": "norm-a#0",
+      "values": [
+        "apple",
+        "pear",
+        "plum",
+        "black cherry"
+      ],
+      "exclude": "norm-a",
+      "k": 1,
+      "expected": [
+        {
+          "key": "norm-b#0",
+          "overlap": 3
+        }
+      ],
+      "note": "tie at 3 between norm-b and norm-c, norm-b wins on the key"
+    },
+    {
+      "id": "E1",
+      "group": "nulls",
+      "column": "nulls-a#0",
+      "values": [
+        "oslo",
+        "bergen"
+      ],
+      "exclude": "nulls-a",
+      "k": 5,
+      "expected": [
+        {
+          "key": "nulls-d#0",
+          "overlap": 2
+        },
+        {
+          "key": "nulls-b#0",
+          "overlap": 1
+        }
+      ],
+      "note": "placeholders and empty cells are not values: nulls-b shares four of them but only oslo counts; nulls-c never appears"
+    },
+    {
+      "id": "E2",
+      "group": "nulls",
+      "column": "nulls-c#0",
+      "values": [],
+      "exclude": "nulls-c",
+      "k": 5,
+      "expected": [],
+      "note": "a column made only of nulls gives an empty query and no result"
+    },
+    {
+      "id": "F1",
+      "group": "self",
+      "column": "self-a#0",
+      "values": [
+        "red",
+        "green",
+        "blue",
+        "yellow"
+      ],
+      "exclude": "self-a",
+      "k": 3,
+      "expected": [
+        {
+          "key": "self-c#0",
+          "overlap": 3
+        },
+        {
+          "key": "self-b#0",
+          "overlap": 2
+        }
+      ],
+      "note": "exclusion is by table: self-a#1 (overlap 3) is skipped although it is another column"
+    },
+    {
+      "id": "F2",
+      "group": "self",
+      "values": [
+        "red",
+        "green",
+        "blue",
+        "yellow"
+      ],
+      "exclude": null,
+      "k": 3,
+      "expected": [
+        {
+          "key": "self-a#0",
+          "overlap": 4
+        },
+        {
+          "key": "self-a#1",
+          "overlap": 3
+        },
+        {
+          "key": "self-c#0",
+          "overlap": 3
+        }
+      ],
+      "stats": {
+        "queryValues": 4,
+        "listsRead": 4,
+        "postingsRead": 12,
+        "candidates": 4
+      },
+      "note": "same values with no exclusion: the column finds itself first; self-b is cut by k"
+    },
+    {
+      "id": "G1",
+      "group": "tie",
+      "values": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "exclude": null,
+      "k": 2,
+      "expected": [
+        {
+          "key": "tie-other#0",
+          "overlap": 2
+        },
+        {
+          "key": "tie-wide#10",
+          "overlap": 2
+        }
+      ],
+      "stats": {
+        "queryValues": 3,
+        "listsRead": 2,
+        "postingsRead": 6,
+        "candidates": 3
+      },
+      "note": "keys compared as strings: tie-wide#10 comes before tie-wide#2; gamma is absent"
+    },
+    {
+      "id": "G2",
+      "group": "tie",
+      "values": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "exclude": null,
+      "k": 3,
+      "expected": [
+        {
+          "key": "tie-other#0",
+          "overlap": 2
+        },
+        {
+          "key": "tie-wide#10",
+          "overlap": 2
+        },
+        {
+          "key": "tie-wide#2",
+          "overlap": 2
+        }
+      ],
+      "stats": {
+        "queryValues": 3,
+        "listsRead": 2,
+        "postingsRead": 6,
+        "candidates": 3
+      },
+      "note": "all three tied columns"
+    },
+    {
+      "id": "H1",
+      "group": "num",
+      "column": "num-a#0",
+      "values": [
+        "1990",
+        "1991",
+        "1992"
+      ],
+      "exclude": "num-a",
+      "k": 5,
+      "expected": [
+        {
+          "key": "num-b#0",
+          "overlap": 1
+        }
+      ],
+      "note": "numbers are not normalized: 1991.0 and 1,992 do not match 1991 and 1992"
+    }
+  ]
+}
