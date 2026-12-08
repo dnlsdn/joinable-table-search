@@ -15,6 +15,8 @@ public final class Main {
         }
         String[] rest = Arrays.copyOfRange(args, 1, args.length);
         switch (args[0]) {
+            case "sample" -> it.uniroma3.jts.data.Sampler.main(rest);
+            case "shortcells" -> it.uniroma3.jts.data.ShortCells.main(rest);
             default -> usage();
         }
     }
