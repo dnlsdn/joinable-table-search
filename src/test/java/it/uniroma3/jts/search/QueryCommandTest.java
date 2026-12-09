@@ -68,7 +68,7 @@ class QueryCommandTest {
         List<String> comments = new ArrayList<>();
         List<String[]> rows = new ArrayList<>();
         boolean header = false;
-        for (String line : bytes.toString(StandardCharsets.UTF_8).split("\n")) {
+        for (String line : bytes.toString(StandardCharsets.UTF_8).split("\\R")) {
             if (line.startsWith("#")) {
                 comments.add(line);
             } else if (line.equals("rank\toverlap\tsize\tcolumn\theader\tpage")) {
