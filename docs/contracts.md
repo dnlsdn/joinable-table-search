@@ -115,8 +115,9 @@ per column, CSV files in UTF-8 with a header line:
    null_cells, key_column`;
 2. `columns.csv`: `column_key, table_id, index, header, data_cells, empty_cells, null_cells,
    distinct_values, numeric_share`;
-3. `values.csv` (only with `--values`, sample only): `value, columns`, the number of columns
-   whose set X contains the value, most frequent first.
+3. `values.csv` (only with `--values`; on the archive too: 9,297,442 rows, 327 MB, 1.5 GB heap):
+   `value, columns`, the number of columns whose set X contains the value (= the length of its
+   posting list in the column index), most frequent first.
 
 Definitions (implemented in `it.uniroma3.jts.stats.StatsExporter`): data cells are the cells
 of `Column.cells` (header rows excluded), so `cells` = `data_rows` x `columns`; `empty_cells`

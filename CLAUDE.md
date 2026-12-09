@@ -241,8 +241,10 @@ email and app, so they know to send their session the usual message.
 | check the hand-made expected answers (Python) | `uv run python data/toy/verify_expected.py` |
 | column index + table store (sample ~1 s, archive see `STATE.md`) | `java -Xmx3g -jar target/jts.jar index data/sample/tables-sample.jsonl.gz index/sample` (archive: `data/raw/tables.tar.gz index/full`; `--fraction F --seed S` keeps a random fraction of the tables, nested across fractions with the same seed; `--limit N`; refuses a non-empty directory) |
 | joinable columns (MergeList, top k) | `java -Xmx3g -jar target/jts.jar query index/full --column <tableId#index> --k 10` or `--values "a\|b\|c"` (normalized; nothing excluded); `#` lines = query, time, stats; then TSV `rank overlap size column header page`; opening the full index takes ~5 s |
-| dataset statistics CSVs (F1; sample 1 s, archive ~3 min) | `java -Xmx3g -jar target/jts.jar stats data/sample/tables-sample.jsonl.gz data/work/stats-sample --values` (archive: `data/raw/tables.tar.gz data/work/stats`, without `--values`; `--limit N`); files and columns: `docs/contracts.md` section 5 |
+| dataset statistics CSVs (F1; sample 1 s, archive ~3 min) | `java -Xmx3g -jar target/jts.jar stats data/sample/tables-sample.jsonl.gz data/work/stats-sample --values` (archive: `data/raw/tables.tar.gz data/work/stats --values`, 135 s, 1.5 GB heap, `values.csv` 327 MB; `--limit N`); files and columns: `docs/contracts.md` section 5 |
 | check the statistics independently (Python) | `uv run python analysis/verify_stats.py data/sample/tables-sample.jsonl.gz data/work/stats-sample` (0 mismatches expected) |
+| dataset summary and figures (F2; sample 20 s, archive 45 s) | `uv run python analysis/dataset_stats.py data/work/stats results/dataset --label "full archive"` (sample: `data/work/stats-sample results/dataset/sample --label sample`) |
+| check the summary independently (Python) | `uv run python analysis/verify_dataset_stats.py data/sample/tables-sample.jsonl.gz results/dataset/sample results/dataset` (0 mismatches expected) |
 | demo page (offline, this computer only) | `java -Xmx3g -jar target/jts.jar serve index/full [--port 8080]`, then open http://localhost:8080/ (script and backup links: `docs/demo.md`) |
 
 Each person adds here the commands of their steps (`jts index`, `jts query`, `jts stats`, the
