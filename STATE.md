@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
-| System: index, MergeList, demo | Gioia | G1 done (9 Dec): column index and table store, sample and full archive (`index/full`, 694 MB); next: G2 (MergeList) |
+| System: index, MergeList, demo | Gioia | G2 done (9 Dec): `MergeListSearcher` passes the 18 hand-made cases; index (G1) on the full archive; next: G3 (`jts query`) |
 | Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
 ## Contract changes
@@ -21,6 +21,25 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 9 Dec 2026 12:20, Gioia: G2 MergeList (done)
+
+`it.uniroma3.jts.search.MergeListSearcher.open(indexDir)` implements `JoinSearcher` as in slides
+19-23: for each query value `TermsEnum.seekExact` on `value`, then the whole posting list, +1 in
+`set2count` per column (columns of `excludeTableId`, found from the postings of `table`, are read
+but not counted); sort by count desc, key asc; top k. No scoring, no `BooleanQuery`. Choices:
+`set2count` = int array indexed by doc id + list of the ids met (a hash map whose hash is the
+dense id; reset after each query); only candidates with count >= the k-th best count get a key
+and are sorted (same answer as sorting all, without building 350k keys); table/column of every
+doc loaded at opening (full index: 5.1 s, 224 MB heap). Stats: `postingsRead` counts excluded
+columns too (they are read), `candidates` does not. Checks (`MergeListSearcherTest`, 4): the slide
+example rebuilt from its posting lists (k = 0, 2, 3, 4, 100, exclusion; 3 lists, 24 postings, 18
+candidates); all 18 D2 cases with their stats, twice and in reverse order (no leftover counts);
+600 queries on the sample against a brute force written in the test (400 columns with own table
+excluded, 200 random mixes, k in 1/5/10/50): identical. Five deliberate bugs (no reset, ties
+reversed, first posting only, exclusion ignored, top-k threshold off by one): all caught.
+Full index, warm: 1,532 postings 0.8 ms; "turnout"+"majority" 575,114 postings 38 ms.
+For Daniel: D4/D5 can start on `index/full`. Next: G3 (`jts query`).
 
 ### 9 Dec 2026 12:15, Gioia: G1 column index (done)
 

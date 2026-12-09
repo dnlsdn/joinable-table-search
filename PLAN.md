@@ -82,7 +82,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 - [x] **G1 Column index** — done when `jts index` builds the Lucene index of `docs/contracts.md`
   section 4 from the sample and from the archive, printing time, number of columns and size,
   and the table store for display is documented in the contract.
-- [ ] **G2 MergeList** — done when `MergeListSearcher` implements `JoinSearcher` as in the slides
+- [x] **G2 MergeList** — done when `MergeListSearcher` implements `JoinSearcher` as in the slides
   (whole posting lists, `set2count`, sort, top-k with the tie-break of the contract), fills
   `SearchStats`, and passes Daniel's hand-made tests (D2).
 - [ ] **G3 Command line** — done when `jts query` answers a query given as a column key or as a
