@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
-| System: index, MergeList, demo | Gioia | G3 done (9 Dec): `jts query` works on `index/full` (column key or list of values); next: G4 (demo web page) |
+| System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; waits for the choice of the class laptop and the rehearsal on it |
 | Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
 ## Contract changes
@@ -21,6 +21,24 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 9 Dec 2026 12:45, Gioia: G4 demo interface (work in progress)
+
+`jts serve <indexDir> [--port 8080]` (`it.uniroma3.jts.web`): JDK `HttpServer` on the loopback
+address only (not reachable from the classroom network), HTML built on the server, no JavaScript,
+no external file, so it works offline. Pages: `/` find a table by the words of its page (new
+`TableStore.findByPage`, a plain Lucene text search on `pageText`, used only to pick a table),
+or type values; `/table?id=`; `/query?column=<key>` (own table excluded) or `/query?values=a|b`,
+showing MergeList time, lists/postings/candidates, and for each of the top k: overlap, |X|,
+header, page, a preview of the table with the joining column highlighted and the cells whose
+value is in Q marked and shown first. Checks (`DemoServerTest`, 7, real HTTP on `data/toy`): the
+ranking on the page equals the hand-made one for 17 D2 cases; marked cells counted by hand
+(slide-x01: 3 of 4); own table excluded; tables found by page; errors give 400/404 pages; data
+text escaped. Three deliberate bugs (no escaping, every cell marked, no exclusion) are caught.
+`docs/demo.md`: 3-minute script with measured numbers on `index/full` (warm): Country of
+Martello tower 14,415 postings 2 ms; male|female 77 postings 0.08 ms (accidental join); years
+2001-2010 (accidental); Party of Lewisham Deptford 793,545 postings 9 ms (slow).
+Not ticked: the rehearsal on the class laptop is missing (issue for Daniel and Fabio).
 
 ### 9 Dec 2026 12:30, Gioia: G3 command line (done)
 
