@@ -45,7 +45,7 @@ public final class QueryCommand {
     private static final int SHOWN_VALUES = 10;
 
     /** The query of {@code --values}: each piece between "|" normalized, nulls dropped. */
-    static Set<String> parseValues(String text) {
+    public static Set<String> parseValues(String text) {
         Set<String> values = new LinkedHashSet<>();
         for (String piece : text.split("\\|", -1)) {
             String v = Normalizer.normalize(piece);
@@ -148,7 +148,7 @@ public final class QueryCommand {
     }
 
     /** The column with this key, read from the table store, or null if it is not there. */
-    static Column column(TableStore store, String key) throws IOException {
+    public static Column column(TableStore store, String key) throws IOException {
         int hash = key.lastIndexOf('#');
         if (hash <= 0 || hash == key.length() - 1) {
             return null;

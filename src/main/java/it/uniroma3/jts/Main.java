@@ -19,6 +19,7 @@ public final class Main {
             case "shortcells" -> it.uniroma3.jts.data.ShortCells.main(rest);
             case "index" -> it.uniroma3.jts.index.ColumnIndexer.main(rest);
             case "query" -> it.uniroma3.jts.search.QueryCommand.main(rest);
+            case "serve" -> it.uniroma3.jts.web.DemoServer.main(rest);
             default -> usage();
         }
     }

@@ -22,14 +22,22 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.apache.lucene.analysis.Analyzer;
+import org.apache.lucene.analysis.TokenStream;
+import org.apache.lucene.analysis.standard.StandardAnalyzer;
+import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
 import org.apache.lucene.document.Document;
 import org.apache.lucene.document.Field;
 import org.apache.lucene.document.StoredField;
 import org.apache.lucene.document.StringField;
 import org.apache.lucene.document.TextField;
 import org.apache.lucene.index.DirectoryReader;
+import org.apache.lucene.index.StoredFields;
 import org.apache.lucene.index.Term;
+import org.apache.lucene.search.BooleanClause;
+import org.apache.lucene.search.BooleanQuery;
 import org.apache.lucene.search.IndexSearcher;
+import org.apache.lucene.search.ScoreDoc;
 import org.apache.lucene.search.TermQuery;
 import org.apache.lucene.search.TopDocs;
 import org.apache.lucene.store.FSDirectory;
@@ -83,6 +91,41 @@ public final class TableStore implements Closeable {
             return null;
         }
         return parse(reader.storedFields().document(top.scoreDocs[0].doc).get(JSON));
+    }
+
+    /** A table found by {@link #findByPage}. */
+    public record Hit(String id, String page) {
+    }
+
+    /**
+     * Tables whose page name contains every word of {@code words} (field {@code pageText},
+     * analyzed with the {@link StandardAnalyzer} it was indexed with), best first (Lucene's
+     * BM25, so shorter page names come first), at most {@code n}. This is a plain Lucene text
+     * search used only by the demo to pick a table, not part of MergeList.
+     */
+    public List<Hit> findByPage(String words, int n) throws IOException {
+        BooleanQuery.Builder q = new BooleanQuery.Builder();
+        int terms = 0;
+        try (Analyzer analyzer = new StandardAnalyzer();
+             TokenStream ts = analyzer.tokenStream(PAGE_TEXT, words.replace('_', ' '))) {
+            CharTermAttribute term = ts.addAttribute(CharTermAttribute.class);
+            ts.reset();
+            while (ts.incrementToken()) {
+                q.add(new TermQuery(new Term(PAGE_TEXT, term.toString())), BooleanClause.Occur.MUST);
+                terms++;
+            }
+            ts.end();
+        }
+        if (terms == 0 || n <= 0) {
+            return List.of();
+        }
+        List<Hit> hits = new ArrayList<>();
+        StoredFields stored = reader.storedFields();
+        for (ScoreDoc sd : searcher.search(q.build(), n).scoreDocs) {
+            Document d = stored.document(sd.doc, Set.of(ID, PAGE));
+            hits.add(new Hit(d.get(ID), d.get(PAGE)));
+        }
+        return hits;
     }
 
     /** The Lucene document of one table. */
