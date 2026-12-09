@@ -17,6 +17,7 @@ public final class Main {
         switch (args[0]) {
             case "sample" -> it.uniroma3.jts.data.Sampler.main(rest);
             case "shortcells" -> it.uniroma3.jts.data.ShortCells.main(rest);
+            case "index" -> it.uniroma3.jts.index.ColumnIndexer.main(rest);
             default -> usage();
         }
     }
