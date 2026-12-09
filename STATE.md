@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
-| System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; waits for the choice of the class laptop and the rehearsal on it |
+| System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
 | Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
 ## Contract changes
@@ -38,7 +38,8 @@ text escaped. Three deliberate bugs (no escaping, every cell marked, no exclusio
 `docs/demo.md`: 3-minute script with measured numbers on `index/full` (warm): Country of
 Martello tower 14,415 postings 2 ms; male|female 77 postings 0.08 ms (accidental join); years
 2001-2010 (accidental); Party of Lewisham Deptford 793,545 postings 9 ms (slow).
-Not ticked: the rehearsal on the class laptop is missing (issue for Daniel and Fabio).
+Not ticked: the rehearsal on the class laptop is missing. Gioia chose Daniel's laptop (the
+brief's default, #7): Daniel builds `index/full` there and reports the times in #7.
 
 ### 9 Dec 2026 12:30, Gioia: G3 command line (done)
 
