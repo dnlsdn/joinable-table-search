@@ -8,16 +8,39 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
-| System: index, MergeList, demo | Gioia | step 0 done (9 Dec): environment ready on macOS; next: G1 (unblocked) |
+| System: index, MergeList, demo | Gioia | G1 done (9 Dec): column index and table store, sample and full archive (`index/full`, 694 MB); next: G2 (MergeList) |
 | Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
 ## Contract changes
 
-None yet.
+- 9 Dec, Gioia (#3): `docs/contracts.md` section 4 completed. Table store =
+  second Lucene index in `index/<name>/tables/` (`TableStore.get(tableId)` returns the `Table`);
+  column index in one segment; values over 32,766 UTF-8 bytes left out (0 in the whole archive).
+  No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 9 Dec 2026 12:15, Gioia: G1 column index (done)
+
+`it.uniroma3.jts.index.ColumnIndexer` + `jts index <input> <indexDir> [--limit N] [--fraction F
+--seed S]`: one document per column with >= 1 value, fields of contracts.md section 4, `value` a
+`StringField` (DOCS only, no norms, not stored); one commit, merged into one segment. Decisions:
+table store chosen with Gioia = second small Lucene index `<indexDir>/tables/` (one doc per table,
+table as compact JSON of the sample format; 4x smaller than repeating the table in every column
+doc, and ms lookups instead of re-reading the archive); `--fraction`: one draw of `Random(seed)`
+per table, so 10% is inside 25% inside 50% (for E5); terms over Lucene's 32,766-byte limit are
+left out and counted (0 found). Sample: 5,000 tables, 20,827 columns (218 without values),
+150,856 terms, 220,554 postings, 1.1 s, 7.9 MB. **Archive**: 550,271 tables, 2,299,351 columns
+(+19,833 without values = D1's 2,319,184), 9,297,442 terms, 24,902,598 postings, 62 s (53 add +
+9 merge), peak 1.5 GB RAM, 298 MB column index + 396 MB table store. Longest list: "turnout",
+341,967 columns (15%): the cost case for E4. Checks (`ColumnIndexerTest`, 7): posting lists of
+hand-built tables equal the ones written by hand (nulls, too-long values, skipped columns); on
+`data/toy` and on the whole sample every posting list equals an inverted index built in plain Java
+from `Column.values()`, and every stored table equals the reader's; fractions nested; field
+options. Two deliberately broken indexers fail 4 and 3 tests. `.gitignore` `index/` -> `/index/`
+(it hid `src/.../jts/index/`). Next: G2 (MergeList).
 
 ### 9 Dec 2026 12:05, Gioia: step 0 (environment)
 

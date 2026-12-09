@@ -79,7 +79,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 
 ### Gioia
 
-- [ ] **G1 Column index** — done when `jts index` builds the Lucene index of `docs/contracts.md`
+- [x] **G1 Column index** — done when `jts index` builds the Lucene index of `docs/contracts.md`
   section 4 from the sample and from the archive, printing time, number of columns and size,
   and the table store for display is documented in the contract.
 - [ ] **G2 MergeList** — done when `MergeListSearcher` implements `JoinSearcher` as in the slides
