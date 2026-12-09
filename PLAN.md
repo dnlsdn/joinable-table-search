@@ -85,7 +85,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 - [x] **G2 MergeList** — done when `MergeListSearcher` implements `JoinSearcher` as in the slides
   (whole posting lists, `set2count`, sort, top-k with the tie-break of the contract), fills
   `SearchStats`, and passes Daniel's hand-made tests (D2).
-- [ ] **G3 Command line** — done when `jts query` answers a query given as a column key or as a
+- [x] **G3 Command line** — done when `jts query` answers a query given as a column key or as a
   list of values, printing the top-k with overlap, header, page and time.
 - [ ] **G4 Demo interface** — done when a minimal web page (JDK built-in HTTP server, no new
   dependency) lets you pick a table and a column and shows the joinable tables, and

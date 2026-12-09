@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
-| System: index, MergeList, demo | Gioia | G2 done (9 Dec): `MergeListSearcher` passes the 18 hand-made cases; index (G1) on the full archive; next: G3 (`jts query`) |
+| System: index, MergeList, demo | Gioia | G3 done (9 Dec): `jts query` works on `index/full` (column key or list of values); next: G4 (demo web page) |
 | Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
 ## Contract changes
@@ -21,6 +21,24 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 9 Dec 2026 12:30, Gioia: G3 command line (done)
+
+`jts query <indexDir> --column <tableId#index> [--k 10]` (query = set X of that column, read
+from the table store; its own table excluded) and `jts query <indexDir> --values "a|b|c"
+[--k 10]` (each piece normalized with `Normalizer`, nulls dropped, nothing excluded; a value
+cannot contain "|"). Output: `#` lines (query, first 10 values, opening time, search time,
+`SearchStats`), then TSV `rank overlap size column header page` (`size` = |X|; tabs and line
+breaks in header/page become spaces), so Fabio's scripts can parse it. Header/page/size come
+from the stored fields of the column index (new `index.ColumnCatalog`), not from the table store.
+Checks (`QueryCommandTest`, 6): on `data/toy`, the 5 column cases and every value case of D2
+give the hand-made top k and stats; header, page, size of every printed column equal what
+`TableReader` reads from the CSVs; "  ROMA |La   Spezia|milano|Vienna|-||n/a" gives case A4;
+bad arguments exit 2. Two deliberate bugs (no exclusion: the column finds itself at overlap 4;
+no normalization) are caught. Full index: open 5.0 s, then e.g. "Country" of Martello_tower (16
+values) 14,415 postings 11 ms. Found: 7.2% of the sample's cells (910 of 5,000 tables) start with
+an image size like "23x15px spain" (flag icons), so they do not join "spain": issue for Daniel.
+For Fabio: F3-F5 can use `jts query index/full`. Next: G4 (demo web page).
 
 ### 9 Dec 2026 12:20, Gioia: G2 MergeList (done)
 
