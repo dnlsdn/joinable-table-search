@@ -1,7 +1,7 @@
 # Data: the archive (1 GB) and everything derived from it stay local
 data/raw/
 data/work/
-index/
+/index/
 results/runs/
 
 # Build and tools
