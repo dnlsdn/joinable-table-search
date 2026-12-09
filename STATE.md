@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
-| System: index, MergeList, demo | Gioia | not started; next: step 0, then G1 after D1 |
+| System: index, MergeList, demo | Gioia | step 0 done (9 Dec): environment ready on macOS; next: G1 (unblocked) |
 | Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
 
 ## Contract changes
@@ -18,6 +18,16 @@ None yet.
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 9 Dec 2026 12:05, Gioia: step 0 (environment)
+
+macOS laptop ready: OpenJDK 21.0.7 (Homebrew, already installed), `./mvnw -q -DskipTests
+package` builds `target/jts.jar`, `./mvnw -q test` passes (23 tests), `uv sync` done (Python
+3.12.16), `data/toy/verify_expected.py` gives 0 mismatches. This Mac has 16 GB of RAM (not 8 as
+CLAUDE.md assumes) and 205 GB free on disk: no constraint for the archive (1 GB) or the full
+index; `-Xmx3g` kept anyway, as agreed. Issues #1 and #2 read and acknowledged.
+Next: G1 (column index), unblocked; index on the sample first, then measure and extrapolate
+before downloading the archive and building the full index.
 
 ### 8 Dec 2026 22:25, Daniel: D2 hand-made tables (done)
 
