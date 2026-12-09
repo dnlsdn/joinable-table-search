@@ -95,7 +95,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 
 ### Fabio
 
-- [ ] **F1 Statistics exporter** — done when `jts stats` writes the CSVs of `docs/contracts.md`
+- [x] **F1 Statistics exporter** — done when `jts stats` writes the CSVs of `docs/contracts.md`
   section 5 for the sample and the archive.
 - [ ] **F2 Dataset statistics and charts** — done when `analysis/` produces the statistics of
   slide 4 of the homework and the extra ones (`docs/course.md` section 4) as tables and figures

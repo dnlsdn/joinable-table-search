@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
 | System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
-| Dataset statistics, effectiveness | Fabio | F1 prepared (exporter + tests, 8 Dec); waits for D1 to wire `jts stats` and run it |
+| Dataset statistics, effectiveness | Fabio | F1 done (9 Dec): `jts stats` CSVs for the sample and the archive (in `data/work/`, not committed); next: F2 (statistics and charts) |
 
 ## Contract changes
 
@@ -21,6 +21,22 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 9 Dec 2026 14:45, Fabio: F1 statistics exporter (done)
+
+`jts stats <input> <outDir> [--values] [--limit N]` wired to `TableReader` + `Normalizer`
+(`StatsExporter.main`). Sample: 1.1 s, 5,000 tables, 21,045 columns, 356,728 data cells, 42,396
+null, 150,856 distinct values (`--values`). Archive: 164 s on Windows, 550,271 tables, 2,319,184
+columns, 40,710,185 data cells, 4,269,937 empty, 5,253,412 null; files in `data/work/stats/`
+(227 MB, regenerate them, not in git). Checks: (1) `StatsExporterTest` +1 test: the command on
+`data/toy`, rows of nulls-a, nulls-c, num-b counted by hand; (2) `analysis/verify_stats.py`
+recomputes every row of the 3 sample CSVs in plain Python (own normalizer and number parser):
+0 mismatches (its first run found one rounding tie, 29/32: contract now says "4 decimals,
+halves rounded up"); (3) archive totals equal numbers from independent code: tables and columns
+of D1, 2,299,351 columns with values + 19,833 without and sum of `distinct_values` = 24,902,598
+postings of G1. Fix in Gioia's `QueryCommandTest` (one line, issue for Gioia): it split the
+output on "\n", Windows prints "\r\n", 3 tests failed on Windows only; now `split("\\R")`.
+If #6 (strip "23x15px") is accepted, rerun `jts stats`. Next: F2.
 
 ### 9 Dec 2026 12:45, Gioia: G4 demo interface (work in progress)
 
