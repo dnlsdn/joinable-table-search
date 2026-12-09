@@ -134,6 +134,35 @@ class StatsExporterTest {
         assertFalse(Files.exists(out.resolve(StatsExporter.VALUES_CSV)));
     }
 
+    /**
+     * The command wired to the real reader and normalizer, on the hand-made tables of D2
+     * (data/toy, 35 tables and 54 columns as counted in data/toy/README.md). Rows counted by
+     * reading the CSV files by hand:
+     * nulls-a = header + 5 rows: "Oslo,Norway", "-,—", ",?", "n/a,", "Bergen,unknown";
+     * nulls-c = header + 6 rows: "-", "—", "n/a", "" (quoted empty), "none", "TBD";
+     * num-b = header + "1990", "1991.0", "1,992" (all three plain numbers).
+     */
+    @Test
+    void commandOnToyTables() throws IOException {
+        StatsExporter.main(new String[] {Path.of("data", "toy").toString(), out.toString()});
+        List<String> tables = lines(StatsExporter.TABLES_CSV);
+        List<String> columns = lines(StatsExporter.COLUMNS_CSV);
+        assertEquals(1 + 35, tables.size());
+        assertEquals(1 + 54, columns.size());
+        // nulls-a: 6 rows, 1 header row, 5 data rows, 2 columns, 10 cells; empty: "" in col 0
+        // row 3 and in col 1 row 4 = 2; nulls: col 0 {-, "", n/a} = 3, col 1 {—, ?, "",
+        // unknown} = 4, total 7; CSV tables have no key column (-1)
+        assertTrue(tables.contains("nulls-a,nulls-a,6,1,5,2,10,2,7,-1"), tables.toString());
+        // col 0: values {oslo, bergen}, no number among 2 non-null cells
+        assertTrue(columns.contains("nulls-a#0,nulls-a,0,City,5,1,3,2,0.0000"));
+        // col 1: values {norway}
+        assertTrue(columns.contains("nulls-a#1,nulls-a,1,Country,5,1,4,1,0.0000"));
+        // nulls-c: every cell is null, one empty, no value, share undefined (empty field)
+        assertTrue(columns.contains("nulls-c#0,nulls-c,0,Notes,6,1,6,0,"));
+        // num-b: 3 non-null cells, all numbers; 3 distinct values (not normalized as numbers)
+        assertTrue(columns.contains("num-b#0,num-b,0,Year,3,0,0,3,1.0000"));
+    }
+
     @Test
     void numericValues() {
         for (String v : List.of("0", "1990", "-3", "+3", "−3", "3.14", ".5", "1,000",

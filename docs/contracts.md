@@ -124,8 +124,8 @@ counts cells whose text is "" (empty or missing in the grid); `null_cells` count
 `Normalizer.normalize` turns into null (the empty ones plus the placeholders), so it is always
 >= `empty_cells`; `distinct_values` = |`Column.values`|; `numeric_share` is the share of
 non-null cells whose normalized value is a plain number (sign, digits with optional thousands
-separators, decimals, percent: "1990", "1,000", "45%"; not "12 may 1990"), empty if the column
-has no non-null cell. Quoting follows RFC 4180; lines end with "\n".
+separators, decimals, percent: "1990", "1,000", "45%"; not "12 may 1990"), written with 4 decimals
+(halves rounded up: 29/32 = 0.9063), empty if the column has no non-null cell. Quoting follows RFC 4180; lines end with "\n".
 
 The full-dataset files go to `data/work/stats/` (too large for git); the aggregated tables and
 figures that the slides use go to `results/dataset/` (committed).

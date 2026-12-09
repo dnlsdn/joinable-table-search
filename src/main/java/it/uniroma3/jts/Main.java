@@ -20,6 +20,7 @@ public final class Main {
             case "index" -> it.uniroma3.jts.index.ColumnIndexer.main(rest);
             case "query" -> it.uniroma3.jts.search.QueryCommand.main(rest);
             case "serve" -> it.uniroma3.jts.web.DemoServer.main(rest);
+            case "stats" -> it.uniroma3.jts.stats.StatsExporter.main(rest);
             default -> usage();
         }
     }

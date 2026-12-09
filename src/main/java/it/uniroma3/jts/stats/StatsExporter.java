@@ -1,5 +1,7 @@
 package it.uniroma3.jts.stats;
 
+import it.uniroma3.jts.data.Normalizer;
+import it.uniroma3.jts.data.TableReader;
 import it.uniroma3.jts.model.Column;
 import it.uniroma3.jts.model.Table;
 
@@ -136,6 +138,51 @@ public final class StatsExporter {
             nValues = valueColumns.size();
         }
         return new Summary(nTables, nColumns, nCells, nNull, nValues);
+    }
+
+    /**
+     * {@code jts stats <input> <outDir> [--values] [--limit N]}: reads the tables with
+     * {@link TableReader} (archive, sample or directory of CSV) and writes the CSVs of
+     * docs/contracts.md section 5 to {@code outDir}. Exit code 2 on bad arguments.
+     */
+    public static void main(String[] args) throws IOException {
+        if (args.length < 2) {
+            System.err.println("Usage: jts stats <input> <outDir> [--values] [--limit N]");
+            System.exit(2);
+        }
+        Path input = Path.of(args[0]);
+        Path outDir = Path.of(args[1]);
+        boolean values = false;
+        long limit = Long.MAX_VALUE;
+        for (int a = 2; a < args.length; a++) {
+            switch (args[a]) {
+                case "--values" -> values = true;
+                case "--limit" -> {
+                    if (a + 1 >= args.length) {
+                        System.err.println("Missing value for --limit");
+                        System.exit(2);
+                    }
+                    limit = Long.parseLong(args[++a]);
+                }
+                default -> {
+                    System.err.println("Unknown option " + args[a]);
+                    System.exit(2);
+                }
+            }
+        }
+        long start = System.nanoTime();
+        Summary s;
+        try (TableReader reader = TableReader.open(input)) {
+            Iterator<Table> tables = limit == Long.MAX_VALUE ? reader
+                    : java.util.stream.StreamSupport.stream(reader.spliterator(), false)
+                            .limit(limit).iterator();
+            s = new StatsExporter(Normalizer::normalize, values).export(tables, outDir);
+        }
+        double seconds = (System.nanoTime() - start) / 1e9;
+        System.out.printf(Locale.ROOT, "tables %d, columns %d, data cells %d, null cells %d%s%n",
+                s.tables(), s.columns(), s.cells(), s.nullCells(),
+                values ? ", distinct values " + s.values() : "");
+        System.out.printf(Locale.ROOT, "written to %s in %.1f s%n", outDir, seconds);
     }
 
     /** Whether a normalized value is a plain number (see {@link #NUMBER}). */
