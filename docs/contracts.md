@@ -85,9 +85,26 @@ One Lucene document **per column** with at least one non-null value. Index direc
 | `size` | `StoredField` (int) | number of distinct values |
 | `page`, `header` | `StoredField` | for display |
 
-Everything needed to show a result (the table itself, for the demo) is read from the same index
-or from a table store decided by Gioia and documented here when G1 is done. If a field is added,
-removed or renamed, it is a contract change.
+Built by `it.uniroma3.jts.index.ColumnIndexer`: committed once and merged into **one segment**
+(the index is never updated, so every query value is looked up in one term dictionary).
+Values longer than Lucene's term limit (32,766 bytes in UTF-8) cannot be terms: they are left
+out and counted by `jts index`; a column with no other value is skipped. An oracle that works on
+`Column.values()` must leave out the same values to agree with the index. `size` is |X| with
+them included.
+
+**Table store** (for display, and to turn a column key back into its query set): a second
+Lucene index in `index/<name>/tables/`, one document per table with at least one indexed
+column, read with `it.uniroma3.jts.index.TableStore.open(indexDir).get(tableId)`, which returns
+the `Table` (its sets X recomputed with the normalizer, equal to what `TableReader` gives).
+
+| Field | Type | Content |
+|---|---|---|
+| `id` | `StringField`, stored | table id |
+| `page` | `StoredField` | Wikipedia page |
+| `pageText` | `TextField`, not stored | page name with "_" as spaces, to look a table up by words |
+| `json` | `StoredField` | the whole table in the compact JSON of the sample format (section 6) |
+
+If a field is added, removed or renamed, it is a contract change.
 
 ## 5. Dataset statistics files (Fabio)
 

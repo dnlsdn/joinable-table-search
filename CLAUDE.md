@@ -239,6 +239,7 @@ email and app, so they know to send their session the usual message.
 | frequent short cells (placeholders) | `java -jar target/jts.jar shortcells data/sample/tables-sample.jsonl.gz --top 80 --max-length 7` |
 | check the sample independently (Python) | `uv run python data/sample/verify_sample.py data/raw/tables.tar.gz data/sample/tables-sample.jsonl.gz` |
 | check the hand-made expected answers (Python) | `uv run python data/toy/verify_expected.py` |
+| column index + table store (sample ~1 s, archive see `STATE.md`) | `java -Xmx3g -jar target/jts.jar index data/sample/tables-sample.jsonl.gz index/sample` (archive: `data/raw/tables.tar.gz index/full`; `--fraction F --seed S` keeps a random fraction of the tables, nested across fractions with the same seed; `--limit N`; refuses a non-empty directory) |
 
 Each person adds here the commands of their steps (`jts index`, `jts query`, `jts stats`, the
 experiments) when they push them.
