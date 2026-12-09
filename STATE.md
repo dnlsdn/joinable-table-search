@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
 | System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
-| Dataset statistics, effectiveness | Fabio | F1 done (9 Dec): `jts stats` CSVs for the sample and the archive (in `data/work/`, not committed); next: F2 (statistics and charts) |
+| Dataset statistics, effectiveness | Fabio | F2 done (9 Dec): `results/dataset/summary.md` + 7 figures (archive; sample in `results/dataset/sample/`); next: F3 (effectiveness queries) |
 
 ## Contract changes
 
@@ -21,6 +21,23 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 9 Dec 2026 16:40, Fabio: F2 dataset statistics and charts (done)
+
+`analysis/dataset_stats.py <statsDir> <outDir> --label L` reads the `jts stats` CSVs and writes
+`summary.md` (slide-4 numbers, extras, a one-line reading per figure, filled from the numbers),
+`summary.json`, `dist-*.csv`, `top-values.csv`, 7 PNG figures (log scales). Archive in
+`results/dataset/`, sample in `results/dataset/sample/`. Archive: 550,271 tables, 267,495 pages;
+mean 17.16 data rows (median 9), 4.21 columns (median 4), 9.55 null cells per table (median 1),
+10.74 distinct values per column (median 6); 12.9% of cells null. Value frequency on the whole
+archive (Fabio chose `jts stats --values` on the archive, 135 s, instead of reading the index:
+same count): 78.8% of the 9,297,442 values in 1 column; 913 values in >= 1,000 columns hold 20.7%
+of the postings (turnout 341,967). For Daniel (E4): `results/dataset/dist-value-frequency.csv`.
+Findings: spikes at 100 rows / 100 values = `List_of_minor_planets` tables (4,741 of 5,082);
+election tables dominate (headers party, candidate, votes). Checks: `analysis/verify_dataset_stats.py`
+recomputes all 60 sample numbers and 6 distributions from the sample JSONL in plain Python (no
+pandas, no CSV): 0 mismatches; archive totals equal D1/G1 (tables, columns, terms, postings);
+a changed number is caught. Rerun `--values` stats CSVs byte-identical to F1's. Next: F3.
 
 ### 9 Dec 2026 14:45, Fabio: F1 statistics exporter (done)
 
