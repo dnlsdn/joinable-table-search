@@ -249,5 +249,10 @@ email and app, so they know to send their session the usual message.
 | judging pool and files to fill (F4, ~10 min, needs `index/full`) | `uv run python evaluation/build_pool.py data/work/stats index/full evaluation` (writes `evaluation/pool.csv` and `evaluation/judgments/judge-<name>.csv`; uses `jts dump <indexDir> <idsFile> <out.jsonl>`); check: `uv run python evaluation/test_build_pool.py` |
 | demo page (offline, this computer only) | `java -Xmx3g -jar target/jts.jar serve index/full [--port 8080]`, then open http://localhost:8080/ (script and backup links: `docs/demo.md`) |
 
+| correctness E1 (hand-made answers, 1 s) | `java -Xmx3g -jar target/jts.jar verify e1` (writes `results/correctness/e1.md`; exit 1 on any mismatch) |
+| correctness E2 (sample vs two oracles, ~40 s) | `java -Xmx3g -jar target/jts.jar verify e2` (`e2.md`, `e2-queries.csv`; builds its own index of the sample in a temp dir) |
+| mutation check of E2 (~40 s) | `./mvnw -q test -Dtest=MutationCheckTest -Djts.report=results/correctness` (`e2-mutation.md`; broken copies of MergeList, test code only) |
+| correctness E3 (full scale, ~5 min, needs `index/full`) | `java -Xmx3g -jar target/jts.jar verify e3` (`e3.md`, `e3-queries.csv`; two passes over the archive, reference computed without the index; `--queries 500 --seed 42`) |
+
 Each person adds here the commands of their steps (`jts index`, `jts query`, `jts stats`, the
 experiments) when they push them.

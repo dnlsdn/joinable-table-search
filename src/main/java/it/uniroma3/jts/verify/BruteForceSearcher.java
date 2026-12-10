@@ -74,26 +74,32 @@ public final class BruteForceSearcher implements JoinSearcher {
     public List<JoinResult> search(Set<String> query, int k, String excludeTableId) {
         long start = System.nanoTime();
         List<JoinResult> hits = new ArrayList<>();
+        Set<String> found = new HashSet<>(); // query values contained in some column
+        long pairs = 0;                      // (value, column) pairs with the value in the column
         for (Entry x : columns) {
-            if (x.tableId().equals(excludeTableId)) {
-                continue;
-            }
             int overlap = 0;
             for (String q : query) {
                 if (x.values().contains(q)) {
                     overlap++;
+                    found.add(q);
                 }
             }
-            if (overlap > 0) {
+            pairs += overlap;
+            if (overlap > 0 && !x.tableId().equals(excludeTableId)) {
                 hits.add(new JoinResult(x.key(), overlap));
             }
         }
         hits.sort(Comparator.comparingInt(JoinResult::overlap).reversed()
                 .thenComparing(JoinResult::columnKey));
         List<JoinResult> top = List.copyOf(hits.subList(0, Math.max(0, Math.min(k, hits.size()))));
-        // no posting lists here: listsRead and postingsRead are 0; candidates = columns with
-        // overlap > 0, the same meaning as set2count in MergeList
-        lastStats = new SearchStats(query.size(), 0, 0, hits.size(), System.nanoTime() - start);
+        // no posting lists here, but the counters of SearchStats follow from their definition,
+        // so they can check MergeList's: the list of value v holds exactly the columns
+        // containing v, hence listsRead = query values found in some column, postingsRead =
+        // number of (value, column) pairs with the value in the column (columns of the excluded
+        // table included: MergeList reads them), candidates = columns with overlap > 0 outside
+        // the excluded table (set2count of the slides)
+        lastStats = new SearchStats(query.size(), found.size(), pairs, hits.size(),
+                System.nanoTime() - start);
         return top;
     }
 

@@ -22,6 +22,7 @@ public final class Main {
             case "serve" -> it.uniroma3.jts.web.DemoServer.main(rest);
             case "stats" -> it.uniroma3.jts.stats.StatsExporter.main(rest);
             case "dump" -> it.uniroma3.jts.stats.TableDump.main(rest);
+            case "verify" -> it.uniroma3.jts.verify.CorrectnessExperiments.main(rest);
             default -> usage();
         }
     }

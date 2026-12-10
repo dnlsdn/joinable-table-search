@@ -67,6 +67,19 @@ class OraclesTest {
         BruteForceSearcher s = BruteForceSearcher.load(Path.of("data", "toy"));
         assertEquals(53, s.columns(), "54 toy columns, one (nulls-c#0) with no value at all");
         allCases(s);
+        // its counters (used by E1-E3 to check MergeList's) equal the hand-made ones
+        int checked = 0;
+        for (ToyCases.Case c : cases) {
+            if (c.stats() == null) {
+                continue;
+            }
+            s.search(c.values(), c.k(), c.exclude());
+            SearchStats st = s.lastStats();
+            assertEquals(c.stats(), new ToyCases.Stats(st.queryValues(), st.listsRead(),
+                    st.postingsRead(), st.candidates()), c.id());
+            checked++;
+        }
+        assertTrue(checked >= 10, "cases with hand-made counters: " + checked);
     }
 
     @Test
