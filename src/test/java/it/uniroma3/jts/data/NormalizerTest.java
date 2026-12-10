@@ -42,6 +42,32 @@ class NormalizerTest {
     }
 
     @Test
+    void imageSizeMarkersRemoved() {
+        // issue #6: the flag icon of Wikipedia left as "<W>x<H>px" before the name
+        assertEquals("spain", Normalizer.normalize("23x15px Spain"));
+        assertEquals(Normalizer.normalize("Spain"), Normalizer.normalize("23x15px Spain"));
+        assertEquals("united kingdom united states",
+                Normalizer.normalize("23x15px United Kingdom 23x15px United States"));
+        assertEquals("preceded by cara black & liezel huber",
+                Normalizer.normalize("Preceded by 23x15px Cara Black & 23x16px Liezel Huber"));
+        assertEquals("southampton", Normalizer.normalize("Southampton23x15px"));   // glued
+        assertEquals("sh 75 →", Normalizer.normalize("SH 75 x20px →"));  // height only
+        assertEquals("tetrahedral", Normalizer.normalize("Tetrahedral 40px"));       // width only
+        assertEquals("313,399,000", Normalizer.normalize("10px 313,399,000"));
+        assertEquals("spain", Normalizer.normalize("23X15PX Spain"));               // upper case
+        assertNull(Normalizer.normalize("23x15px"));    // only the icon: no value
+        assertNull(Normalizer.normalize(" 23x15px —"));  // icon then a placeholder
+        // not image sizes: kept unchanged
+        assertEquals("1x2", Normalizer.normalize("1x2"));
+        assertEquals("px", Normalizer.normalize("PX"));
+        assertEquals("12pxl", Normalizer.normalize("12pxl"));
+        assertEquals("a12px", Normalizer.normalize("a12px"));
+        // found by the Java-Python comparison on the sample: the "x" of "px" is not a separator
+        assertEquals("18px12px", Normalizer.normalize("18px12px"));
+        assertEquals("( royal)", Normalizer.normalize("(25px Royal)"));   // punctuation is a border
+    }
+
+    @Test
     void nullValues() {
         assertNull(Normalizer.normalize(null));
         assertNull(Normalizer.normalize(""));

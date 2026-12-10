@@ -17,7 +17,7 @@ Owners: section 1-2 Daniel (data), 3-4 Gioia (system), 5 Fabio (dataset statisti
 | `Table.page` | Wikipedia page (`referenceContext`) |
 | `Table.rows` | rows of the grid, header rows included (`maxDimensions.row + 1`) |
 | `Table.headerRows` | leading rows made only of header cells |
-| `Table.keyColumn` | key column by the T2K heuristic of the dump, -1 if absent |
+| `Table.keyColumn` | key column by the T2K heuristic of the dump, numbered like the kept columns (issue #11), -1 if absent |
 | `Column.index` | position in the table, from 0 |
 | `Column.header` | text of the header cells of the column, joined by " / "; "" if none |
 | `Column.cells` | cleaned text of the data cells in row order, "" for empty or missing cells |
@@ -42,7 +42,9 @@ which returns the normalized value or `null` (a null value, not part of the set)
 
 1. Unicode NFKC, then lower case (`Locale.ROOT`);
 2. whitespace (also non-breaking) collapsed to one space, then trimmed;
-3. null values: the empty string and the placeholders listed in `docs/dataset-format.md`
+3. image size markers of icons removed (`23x15px spain` becomes `spain`; exact rule in
+   `docs/dataset-format.md` section 4; added on 10 Dec, issue #6);
+4. null values: the empty string and the placeholders listed in `docs/dataset-format.md`
    (for example "-", "–", "—", "?", "n/a").
 
 The same function is applied to the cells when indexing **and** to the query values: that is

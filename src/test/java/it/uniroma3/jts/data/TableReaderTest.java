@@ -155,6 +155,36 @@ class TableReaderTest {
      * are trimmed (found on real data by verify_sample.py). Duplicate coordinates keep the first cell; a cell beyond
      * maxDimensions enlarges the grid.
      */
+    /**
+     * Issue #11: the key column is numbered like the kept columns. Three tables of 2 rows x 4
+     * columns where column 1 is a copy of column 0 (dropped), so the kept columns are
+     * 0 = old 0, 1 = old 2, 2 = old 3:
+     * key 2 becomes 1; key 1 (the copy itself) becomes 0 (the kept identical column);
+     * key 7 (outside the grid) becomes -1.
+     */
+    @Test
+    void keyColumnRenumberedAfterDroppedCopies() throws IOException {
+        List<Table> tables = new ArrayList<>();
+        String[] ids = {"c1", "c2", "c3"};
+        int[] keys = {2, 1, 7};
+        String[] lines = new String[3];
+        for (int t = 0; t < 3; t++) {
+            lines[t] = table(ids[t].repeat(12), "Copies", 1, 3, keys[t], false, List.of(
+                    cell(0, 0, true, "Name"), cell(0, 1, true, "Name"),
+                    cell(0, 2, true, "Club"), cell(0, 3, true, "Year"),
+                    cell(1, 0, false, "Rossi"), cell(1, 1, false, "Rossi"),
+                    cell(1, 2, false, "Roma"), cell(1, 3, false, "2001")));
+        }
+        try (TableReader r = TableReader.open(archive(lines))) {
+            r.forEach(tables::add);
+        }
+        assertEquals(3, tables.get(0).columnCount());
+        assertEquals(1, tables.get(0).keyColumn());
+        assertEquals("Club", tables.get(0).columns().get(tables.get(0).keyColumn()).header());
+        assertEquals(0, tables.get(1).keyColumn());
+        assertEquals(-1, tables.get(2).keyColumn());
+    }
+
     @Test
     void twoHeaderRowsDuplicateCoordinatesAndOutsideCells() throws IOException {
         String t = table("cccccccccccccccccccccccc", "Medals", 2, 1, 0, true, List.of(

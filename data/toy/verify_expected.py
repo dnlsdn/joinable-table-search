@@ -19,10 +19,46 @@ TOY = Path(__file__).resolve().parent
 PLACEHOLDERS = {"-", "--", "–", "—", "?", "n/a", "none", "unknown", "tba", "tbd"}
 
 
+def strip_sizes(s):
+    """Image size markers of icons (issue #6), scanned by hand (the Java side uses a regex):
+    <digits>x<digits>px anywhere; x<digits>px and <digits>px only when the character before is
+    not a letter or digit; <digits>px also only when the character after is not one."""
+    digits = "0123456789"
+
+    def run(i):  # end of the run of ASCII digits starting at i
+        while i < len(s) and s[i] in digits:
+            i += 1
+        return i
+
+    def free(i):  # position i is outside s or not a letter/digit
+        return i < 0 or i >= len(s) or not s[i].isalnum()
+
+    out, i = [], 0
+    while i < len(s):
+        end = None
+        if s[i] in digits:
+            j = run(i)
+            if j < len(s) and s[j] in "x\u00d7" and run(j + 1) > j + 1 and s.startswith("px", run(j + 1)):
+                end = run(j + 1) + 2
+            elif free(i - 1) and s.startswith("px", j) and free(j + 2):
+                end = j + 2
+        elif s[i] in "x\u00d7" and free(i - 1) and run(i + 1) > i + 1 and s.startswith("px", run(i + 1)):
+            end = run(i + 1) + 2
+        if end is None:
+            out.append(s[i])
+            i += 1
+        else:
+            i = end
+    return "".join(out)
+
+
 def normalize(text):
     s = unicodedata.normalize("NFKC", text).lower()
     s = "".join(ch for ch in s if unicodedata.category(ch) != "Cf")
     s = " ".join(s.split())
+    # image size markers of icons, issue #6
+    if "px" in s:
+        s = " ".join(strip_sizes(s).split())
     return None if s == "" or s in PLACEHOLDERS else s
 
 

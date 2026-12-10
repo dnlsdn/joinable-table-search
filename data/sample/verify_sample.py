@@ -24,7 +24,7 @@ def rebuild(t):
     while header_rows < rows and cols > 0 and all(
             (header_rows, k) in grid and grid[(header_rows, k)][0] for k in range(cols)):
         header_rows += 1
-    columns, seen = [], set()
+    columns, seen, whole = [], set(), []
     for k in range(cols):
         parts = []
         for r in range(header_rows):
@@ -33,12 +33,17 @@ def rebuild(t):
                 parts.append(s)
         header = " / ".join(parts)
         cells = [grid[(r, k)][1] if (r, k) in grid else "" for r in range(header_rows, rows)]
+        whole.append((header, cells))
         if (header, tuple(cells)) in seen:
             continue
         seen.add((header, tuple(cells)))
         columns.append({"index": len(columns), "header": header, "cells": cells})
+    # issue #11: the key is the first kept column equal to the original key column, else -1
+    key = t.get("keyColumn", -1)
+    key = next((c["index"] for c in columns if 0 <= key < cols
+                and (c["header"], c["cells"]) == whole[key]), -1)
     return {"id": t["_id"]["$oid"], "page": t["referenceContext"], "rows": rows,
-            "headerRows": header_rows, "keyColumn": t.get("keyColumn", -1), "columns": columns}
+            "headerRows": header_rows, "keyColumn": key, "columns": columns}
 
 
 def main(archive, sample):

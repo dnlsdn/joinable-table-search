@@ -75,7 +75,7 @@ the cell `type`, `headersCleaned`, `classe`, offsets.
 | 6 | **Spans**: the dump already copies the text of a merged cell into every position it covers. A wrong colspan can copy whole columns: `Ryan_Malcolm` has each of its 4 columns 130 times, `Vinnie_Jones` has a header cell copied over 28,988 columns | nothing to do for spans. A column identical to an earlier column of the same table (same header and same cells) is **dropped**: 150,203 columns (6.1%). A copy adds nothing to the join search (same set X, same table) and would fill the top-k with copies. The kept columns are numbered again from 0 |
 | 7 | `isHeader` is a boolean in the whole archive (0 strings) | a string "true"/"false" is accepted too (counted) |
 | 8 | `headersCleaned` is missing in 44,853 tables and is **sorted alphabetically**, not in column order (see the example) | not used: headers are rebuilt from the header cells of each column |
-| 9 | `keyColumn` (T2K heuristic) is present in every table | copied to `Table.keyColumn`; -1 if it were missing |
+| 9 | `keyColumn` (T2K heuristic) is present in every table. It counts the original columns, so it must follow the renumbering of row 6 (issue #11: before the fix 908 tables of the archive had a key past their last column, 10 in the sample) | renumbered like the kept columns: the new index of the key column, or of the earlier identical column kept in its place when the key column itself was a dropped copy; -1 if missing or outside the grid |
 | 10 | Cell `type`: WIKILINK, TEXT, EMPTY, NUMERIC, HEADER, DATE, LIST; every cell has a `cleanedText` (0 missing) | the type is not used; `cleanedText` is the text of the cell, unchanged in `Column.cells` |
 
 All the counts above are printed at the end of `jts sample` (class `ReadStats`).
@@ -84,8 +84,21 @@ All the counts above are printed at the end of `jts sample` (class `ReadStats`).
 
 `Normalizer.normalize` (docs/contracts.md section 2): NFKC, lower case (`Locale.ROOT`),
 invisible format characters removed (zero-width space, soft hyphen, direction marks), runs of
-whitespace (also non-breaking) collapsed to one space, trimmed; then null for "" and for the
+whitespace (also non-breaking) collapsed to one space, trimmed; image size markers of icons removed (below); then null for "" and for the
 placeholders below.
+
+**Image size markers** (issue #6, 10 Dec). Wikipedia icons (flags above all) leave their size in
+the text: `23x15px Spain`, `23x15px United Kingdom 23x15px United States`, `Southampton23x15px`,
+`SH 75 x20px →`, `Tetrahedral 40px`. On the sample 7.9% of the non-empty cells hold one (about
+26,000 with `<W>x<H>px`, 1,213 with a width only), in 910 of the 5,000 tables. With the marker,
+`23x15px spain` and `spain` are different values and a column of nations with flags cannot join
+one without. Removed, anywhere in the cell: `<digits>x<digits>px`; `x<digits>px` and
+`<digits>px` only when not glued to a letter or digit (so `18px12px` and `a12px` stay). A cell
+holding only the icon becomes null. Checked twice: `NormalizerTest` (cases written by hand) and
+the Python normalizer of `data/toy/verify_expected.py`, written as a character scan instead of
+a regex, gives the same result as Java on all 154,647 distinct texts of the sample (headers
+and cells): 0 differences. The comparison caught a bug of the first Java version (`18px12px`
+became `18p`: the "x" of "px" was taken for the separator).
 
 How the placeholders were chosen (sample, 5,000 tables, 356,728 data cells):
 `java -jar target/jts.jar shortcells data/sample/tables-sample.jsonl.gz --top 2000 --max-length 7`

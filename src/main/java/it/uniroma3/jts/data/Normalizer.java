@@ -2,6 +2,7 @@ package it.uniroma3.jts.data;
 
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Turns the text of a cell into a value of the set X (docs/contracts.md section 2), or into
@@ -17,6 +18,9 @@ import java.util.Set;
  *   <li>invisible format characters (Unicode category Cf: zero-width space, soft hyphen,
  *       left-to-right marks) removed;</li>
  *   <li>every run of whitespace collapsed to one space, then the string trimmed;</li>
+ *   <li>image size markers left by Wikipedia icons removed ({@link #IMAGE_SIZE}): "23x15px
+ *       spain" becomes "spain", so a column of nations with flags joins one without flags
+ *       (issue #6; 7% of the cells of the sample);</li>
  *   <li>null for the empty string and for the placeholders of {@link #PLACEHOLDERS}, chosen by
  *       counting the most frequent short cells of the sample (docs/dataset-format.md).</li>
  * </ol>
@@ -34,6 +38,18 @@ public final class Normalizer {
             "-", "--", "\u2013", "\u2014", "?", "n/a", "none", "unknown", "tba", "tbd");
 
     /**
+     * Image size markers of Wikipedia icons (flags, small pictures), counted on the 322,980
+     * non-empty cells of the sample: "23x15px" (width x height, anywhere in the cell, also glued
+     * to a word: about 26,000 cells), "x20px" (height only, not glued to a letter or digit before
+     * it, so the "x" of "18px12px" is not taken for one) and "40px" (width only, not glued to a
+     * letter or digit on either side: 1,213 cells). Applied after lower case, so "PX" is matched too.
+     */
+    static final Pattern IMAGE_SIZE = Pattern.compile(
+            "\\d+[x\u00d7]\\d+px"
+            + "|(?<![\\p{L}\\p{N}])[x\u00d7]\\d+px"
+            + "|(?<![\\p{L}\\p{N}])\\d+px(?![\\p{L}\\p{N}])");
+
+    /**
      * Normalized value of a cell, or null when the cell holds no value (empty, only spaces, or a
      * placeholder). Also null for a null argument.
      */
@@ -46,7 +62,7 @@ public final class Normalizer {
     }
 
     /**
-     * Rules 1-4 only (NFKC, lower case, format characters, spaces), without turning placeholders
+     * Rules 1-5 only (NFKC, lower case, format characters, spaces, image sizes), without turning placeholders
      * into null: used to count the most frequent short cells when choosing the placeholders.
      */
     public static String clean(String text) {
@@ -70,7 +86,11 @@ public final class Normalizer {
             }
             out.appendCodePoint(cp);
         }
-        return out.toString();
+        String result = out.toString();
+        if (result.contains("px")) {
+            result = IMAGE_SIZE.matcher(result).replaceAll("").replaceAll(" {2,}", " ").strip();
+        }
+        return result;
     }
 
     private Normalizer() {

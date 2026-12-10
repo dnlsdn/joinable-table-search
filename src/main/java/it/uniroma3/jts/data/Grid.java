@@ -23,6 +23,9 @@ import java.util.Set;
  *       dropped: a wrong colspan in the dump copies whole columns up to hundreds of times, and a
  *       copy adds nothing to the join search (same set X, same table). The remaining columns are
  *       numbered again from 0, so {@code Column.index} is the position in the cleaned table.</li>
+ *   <li>the key column is numbered again in the same way (issue #11): it becomes the new index
+ *       of the key column, or of the earlier identical column kept in its place when the key
+ *       column itself was a copy; -1 when the dump gives no key or one outside the grid.</li>
  * </ul>
  */
 final class Grid {
@@ -102,7 +105,9 @@ final class Grid {
         }
 
         List<Column> columns = new ArrayList<>(cols);
-        Set<List<String>> seen = new java.util.HashSet<>();
+        // whole column (header + cells) -> its index in the cleaned table
+        java.util.Map<List<String>, Integer> seen = new java.util.HashMap<>();
+        int newKey = -1;
         for (int k = 0; k < cols; k++) {
             List<String> parts = new ArrayList<>();
             for (int r = 0; r < headerRows; r++) {
@@ -120,19 +125,25 @@ final class Grid {
             List<String> whole = new ArrayList<>(data.size() + 1);
             whole.add(head);
             whole.addAll(data);
-            if (!seen.add(whole)) {
+            Integer kept = seen.get(whole);
+            if (kept != null) {
                 if (stats != null) {
                     stats.duplicateColumns++;
                 }
-                continue;
+            } else {
+                kept = columns.size();
+                seen.put(whole, kept);
+                columns.add(column(id, kept, head, data));
             }
-            columns.add(column(id, columns.size(), head, data));
+            if (k == keyColumn) {
+                newKey = kept;
+            }
         }
         if (stats != null) {
             stats.columns += columns.size();
             stats.maxGridCells = Math.max(stats.maxGridCells, (long) rows * cols);
         }
-        return new Table(id, page, rows, headerRows, keyColumn, List.copyOf(columns));
+        return new Table(id, page, rows, headerRows, newKey, List.copyOf(columns));
     }
 
     /** A column whose set X is computed from its cells with the {@link Normalizer}. */
