@@ -7,12 +7,17 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
+| Data, correctness, efficiency, deck | Daniel | D3 done (10 Dec): `BruteForceSearcher` and `BooleanQuerySearcher` pass the D2 cases; normalizer and keyColumn fixed (#6, #11, contract change: rebuild); next: D4 (E1-E3), late on the timeline |
 | System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
 | Dataset statistics, effectiveness | Fabio | F3 waits for approval (#10, 10 Dec); F4 prepared: 415 pairs to judge in `evaluation/judgments/judge-<name>.csv`, to fill as soon as F3 is approved |
 
 ## Contract changes
 
+- 10 Dec, Daniel (#6, #11, decided by Daniel): `Normalizer` removes image size markers of
+  icons (`23x15px spain` -> `spain`, rule in `docs/dataset-format.md` section 4; contracts.md
+  section 2 rule 3); `Table.keyColumn` renumbered like the kept columns. **Everyone rebuilds**
+  `index/sample` and `index/full`; Fabio reruns `jts stats`, F2, F3, F4 and updates the Python
+  normalizer of `analysis/verify_stats.py`. Sample regenerated (only 13 keyColumn changed).
 - 9 Dec, Gioia (#3): `docs/contracts.md` section 4 completed. Table store =
   second Lucene index in `index/<name>/tables/` (`TableStore.get(tableId)` returns the `Table`);
   column index in one segment; values over 32,766 UTF-8 bytes left out (0 in the whole archive).
@@ -21,6 +26,24 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 10 Dec 2026 21:25, Daniel: D3 oracles (done) and normalizer fix (contract change)
+
+Contract change (#6, #11, Daniel's decision; Fabio preferred the same): image size markers of
+icons removed by `Normalizer` (`<d>x<d>px` anywhere, `x<d>px` and `<d>px` not glued to a
+letter or digit; 7.9% of the sample cells had one); `keyColumn` renumbered after dropped copies
+(-> the kept identical column if the key was a copy; -1 if outside the grid). Checks:
+`NormalizerTest`, `TableReaderTest.keyColumnRenumberedAfterDroppedCopies`; Python normalizer of
+`data/toy/verify_expected.py` rewritten as a character scan = Java on all 154,647 distinct
+texts of the sample (it caught a first-version bug: `18px12px` -> `18p`); sample regenerated
+(seed 42, same tables, 13 keyColumn changed, 0 out of range), `verify_sample.py` (key rule
+added independently): 0 mismatches. D3: `verify.BruteForceSearcher` (columns in memory,
+`HashSet.contains` per query value, full sort) and `verify.BooleanQuerySearcher`
+(`ConstantScoreQuery(TermQuery)` SHOULD clauses worth 1 each, MUST_NOT on `table`, every hit
+collected, keys read only for overlap >= k-th, same order); clause limit raised above 1,024.
+`OraclesTest`: 18 D2 cases twice in both orders for both, candidates = D2 counters, empty
+query/k=0/absent values, 1,500-value query, 54 toy columns x k {1,3,100} oracles agree.
+Next: rebuild indices, D4 (E1-E3), then D5; judgments (#10) tonight if the pool is ready.
 
 ### 10 Dec 2026 18:15, Fabio: F4 judging pool prepared (work in progress, F3 not approved yet)
 

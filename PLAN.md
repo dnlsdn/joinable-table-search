@@ -65,7 +65,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 - [x] **D2 Hand-made tables** — done when `data/toy/` holds about 15 small tables (the slide
   examples plus edge cases) and `data/toy/expected.json` the top-k computed **by hand** for
   each test query, with the reasoning written in `data/toy/README.md`.
-- [ ] **D3 Oracles** — done when `BruteForceSearcher` (in memory, obviously correct) and
+- [x] **D3 Oracles** — done when `BruteForceSearcher` (in memory, obviously correct) and
   `BooleanQuerySearcher` (Lucene `BooleanQuery`, an independent second method) implement
   `JoinSearcher` and pass the D2 tests.
 - [ ] **D4 Correctness experiments E1-E3** — done when the three experiments run with one
