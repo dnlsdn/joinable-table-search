@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D4 done (10 Dec): E1-E3 all identical, mutation check catches 6 of 6 broken copies (`results/correctness/`); `index/full` rebuilt on Daniel's Mac after #12; next: D5 (E4-E5), then judgments (#10) and demo times (#7); late on the timeline |
+| Data, correctness, efficiency, deck | Daniel | D5 done (10 Dec): E4-E5 in `results/efficiency/` (MergeList median 0.31 ms, p95 8.7 ms on the full index; time = 15 ns x postings, R² 0.85); next: D6 slides, judgments (#10, when the new pool is pushed), demo times (#7); late on the timeline |
 | System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
 | Dataset statistics, effectiveness | Fabio | F3 waits for approval (#10, 10 Dec); F4 prepared: 415 pairs to judge in `evaluation/judgments/judge-<name>.csv`, to fill as soon as F3 is approved |
 
@@ -26,6 +26,24 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 10 Dec 2026 22:55, Daniel: D5 efficiency experiments E4-E5 (done)
+
+`jts bench e4|e5` (`bench.EfficiencyExperiments`), reports in `results/efficiency/`. Method: time of
+one `search` call, one warm-up pass, 5 repetitions in random order, median per query, then median
+and p95 (nearest rank) per group; Mac aarch64, 8 cores, 8 GB RAM, heap 3 GB. E4 (full index, 800 columns, 200
+per |Q| stratum 1-5/6-20/21-100/>100, own table excluded, k 10): median 0.29 ms, p95 9.2 ms, max
+16.5 ms; latency = 0.33 ms + 15 ns x postings read, R² 0.85 (against |Q|: R² 0.008); 920 values in
+>= 1,000 columns hold 21.2% of the postings but 98% of those read; slowest = election columns with
+"turnout" (342k columns). E5 (indices on 10/25/50/100%, nested, built and deleted one by one; 200
+queries drawn from the 10%): MergeList median 0.19 -> 0.31 ms, p95 1.8 -> 8.7 ms; BooleanQuery p95
+14 -> 98 ms; brute force (10% only) median 49 ms, p95 548 ms; same top-10 for all, 200/200 everywhere;
+column index 37 -> 295 MB, indexing 6 -> 55 s (+ ~48 s reading the archive, every fraction; one
+build each, no repetitions). Checks: `MeasuresTest` (median, p95, least squares by hand);
+`WorkloadAndExperimentsTest` (strata and values = `TableReader`'s, fraction filter = index, both
+experiments on the sample); postingsRead = sum of Lucene `docFreq` for every query;
+`bench/efficiency_figures.py` recomputes 1,693 numbers with pandas/numpy/scipy: 0 mismatches (its
+self-test caught a too-loose tolerance, fixed). Next: D6 slides.
 
 ### 10 Dec 2026 22:00, Daniel: D4 correctness experiments E1-E3 (done)
 
@@ -231,67 +249,3 @@ force in Python, independent of the Java code: 0 mismatches; `ToyCasesTest` (4 t
 reader gives each query column the set written by hand, and every expected list obeys the
 contract. Both fail on a deliberately broken `expected.json`. The slide's "X93" is a typo for X92.
 For Gioia: G2 can be checked on these cases now. Next: D3 (oracles).
-
-### 8 Dec 2026 18:30, Daniel: D1 reader and sample (done)
-
-`it.uniroma3.jts.data`: `TableReader.open(path)` streams tables from the archive (gzip + tar +
-Jackson streaming, never extracted), the sample (`.jsonl.gz`) and a directory of `.csv`
-(toy tables); `Normalizer.normalize` (NFKC, lower case, format characters removed, spaces
-collapsed, 10 placeholders such as "-", "—", "n/a" chosen on the sample); `jts sample`,
-`jts shortcells`. Every choice, with counts over the whole archive: `docs/dataset-format.md`.
-Numbers: 550,271 tables, 43.5 M cells, one pass in 42 s; holes in 5.0% of the tables (-> "");
-8.2% without header row; header rows = leading rows all of header cells.
-**Decision**: a column identical to an earlier one of the same table (same header and cells) is
-dropped and the rest renumbered from 0: a broken colspan copies whole columns (up to 130 times);
-150,203 columns (6.1%) dropped, 2,319,184 kept. `Column.index` = position in the cleaned table.
-Sample: `data/sample/tables-sample.jsonl.gz`, 5,000 tables, reservoir sampling, seed 42.
-Checks: 18 JUnit tests (hand-built tar.gz with holes, row headers, totals row, two header rows,
-duplicate column; normalizer rules; sampler uniformity over 20,000 seeds) and
-`data/sample/verify_sample.py`, an independent Python rebuild of all 5,000 sample tables from
-the archive: 0 mismatches (its first run found a header with U+2007 spaces left by
-`String.strip()`, fixed). For Gioia/Fabio: start G1/F1 with `TableReader.open` and
-`Normalizer::normalize`. Next: D2 (hand-made tables).
-
-### 8 Dec 2026 16:20, Fabio: F1 work in progress (exporter prepared, waits for D1)
-
-`it.uniroma3.jts.stats.StatsExporter` written against the `Table`/`Column` contract only: it
-consumes an iterator of tables and writes `tables.csv`, `columns.csv` and, on request,
-`values.csv`. The normalizer is passed in (the command will pass `Normalizer::normalize`), so
-nothing of D1 is imitated. Exact columns and definitions fixed in `docs/contracts.md` section 5:
-added `null_cells` next to `empty_cells` (empty = "" in the grid; null = what the normalizer
-drops, placeholders included), because the homework asks for null values while "share of empty
-cells" is a separate extra. `numeric_share` = share of non-null cells that are plain numbers.
-Check: `StatsExporterTest` (5 tests) compares every line of the three CSVs on 3 hand-made tables
-(quotes and commas in fields, an empty cell, placeholders, a header-only table) with values
-counted by hand, plus 24 cases of the number rule. Windows note: if Maven says "release version
-21 not supported", the shell lacks `JAVA_HOME`; reopen it or set it for the command.
-Next: when D1 is pushed, add `jts stats <input> <outdir> [--values]` to `Main`, run on the sample.
-
-### 8 Dec 2026 15:10, Fabio: step 0 (environment)
-
-Windows 11 laptop ready: Temurin JDK 21.0.13 installed (winget), `.\mvnw.cmd -q -DskipTests
-package` builds `target\jts.jar`, `.\mvnw.cmd -q test` passes, `uv sync` done (Python 3.12.16).
-Disk: 773 GB free, no constraint for the archive, the stats files or the full index.
-Windows note for anyone running Claude Code from the desktop app (packaged app): writes to
-`%APPDATA%` are virtualized, which broke uv's managed Python (a junction pointing to a folder
-that only exists inside the app). Fix: user variable `UV_PYTHON_INSTALL_DIR` outside AppData
-(here `C:\Users\LENOVO\.uv-python`), then `uv python install 3.12`. Nothing changes for the
-others. Next: F1, waits for D1; meanwhile planning the statistics and charts with Fabio.
-
-### 8 Dec 2026, Daniel: repository and team kit
-
-Repository created with the plan (`PLAN.md`), the course summary (`docs/course.md`), the
-contracts (`docs/contracts.md`), the three briefs (`docs/briefs/`), the session scripts and
-hooks, and the Java skeleton (Maven wrapper, Java 21, Lucene 10.6.1, Jackson, commons-compress,
-JUnit 5) with the contract classes in `it.uniroma3.jts.model` and `.search`. Python (uv) is
-only for analysis and figures. Roles rotate with respect to homework 4: Gioia builds the system,
-Fabio does the dataset and effectiveness, Daniel correctness and efficiency.
-
-Facts about the data found while planning: the archive is one file, `tables.json`, 15.3 GB
-uncompressed (never extract it); one JSON table per line; cells carry `Coordinates`,
-`isHeader`, `type` (WIKILINK, TEXT, EMPTY, NUMERIC, HEADER, DATE, LIST) and `cleanedText`; about
-4% of the first 3,000 tables have grid holes (fewer cells than rows x columns);
-`headersCleaned` is sorted alphabetically, not in column order, and is missing in some tables.
-D1 documents all of it in `docs/dataset-format.md`.
-
-Next: D1 (reader and sample), then an issue for Gioia and Fabio.

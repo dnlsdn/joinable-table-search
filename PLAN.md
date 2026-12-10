@@ -70,7 +70,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
   `JoinSearcher` and pass the D2 tests.
 - [x] **D4 Correctness experiments E1-E3** — done when the three experiments run with one
   command each and `results/correctness/` holds their reports, mutation check included.
-- [ ] **D5 Efficiency experiments E4-E5** — done when `results/efficiency/` holds the CSVs and
+- [x] **D5 Efficiency experiments E4-E5** — done when `results/efficiency/` holds the CSVs and
   figures, with repetitions and spread.
 - [ ] **D6 Slides** — done when `slides/daniel.md` holds content, figures and speech of the
   correctness and efficiency slides, with the oral questions in `slides/domande-daniel.md`.
