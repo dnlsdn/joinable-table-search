@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D2 done (8 Dec): hand-made tables and expected answers in `data/toy/`; next: D3 (oracles) |
 | System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
-| Dataset statistics, effectiveness | Fabio | F2 done (9 Dec): `results/dataset/summary.md` + 7 figures (archive; sample in `results/dataset/sample/`); next: F3 (effectiveness queries) |
+| Dataset statistics, effectiveness | Fabio | F3 waits for approval (10 Dec): 25 queries + guidelines in `evaluation/` (`queries.md`), issue for Daniel and Gioia; then F4 (judgments) |
 
 ## Contract changes
 
@@ -21,6 +21,24 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 10 Dec 2026 17:00, Fabio: F3 effectiveness queries (pushed, waits for approval)
+
+`evaluation/select_queries.py data/work/stats index/full evaluation` (~6 min, one `jts query`
+per column tried) draws 25 query columns: strata from `jts stats` (entity = key column, <= 20%
+numeric, distinct/non-null >= 0.9: 317,759 columns; categorical = not key, <= 20% numeric,
+ratio <= 0.5: 126,363; numeric = >= 80% numeric: 232,448; all >= 5 distinct), each sorted by
+key and shuffled with `Random(42)`, walked in order: skip a page already used or a column with
+fewer than 10 MergeList results (Fabio's choice: a full top-10 for every query). 10/8/7 queries,
+32 tried, 7 entity columns skipped (41% of the entity ones tried had < 10 joinable columns).
+Needs written by hand (`needs.csv`), guidelines in `evaluation/guidelines.md`, everything in
+`evaluation/queries.md`. Checks: `test_select_queries.py` (33 checks on hand-built rows; 6
+deliberate bugs caught); `verify_queries.py` (pandas, rules rewritten): strata sizes, quotas,
+pages, shuffle order, result rows counted from the saved outputs, own table absent, distinct
+values of the index = `jts stats`: 0 mismatches. `index/full` built on Windows: 192 s, same
+terms/postings/size as G1. Found: 9 of 25 queries are elections; footer words (majority,
+turnout, swing) inflate overlaps; 908 tables have `key_column` >= columns (issue for Daniel).
+Next: approval (issue), then F4 judgments.
 
 ### 9 Dec 2026 16:40, Fabio: F2 dataset statistics and charts (done)
 
