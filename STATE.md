@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D3 done (10 Dec): `BruteForceSearcher` and `BooleanQuerySearcher` pass the D2 cases; normalizer and keyColumn fixed (#6, #11, contract change: rebuild); next: D4 (E1-E3), late on the timeline |
+| Data, correctness, efficiency, deck | Daniel | D4 done (10 Dec): E1-E3 all identical, mutation check catches 6 of 6 broken copies (`results/correctness/`); `index/full` rebuilt on Daniel's Mac after #12; next: D5 (E4-E5), then judgments (#10) and demo times (#7); late on the timeline |
 | System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
 | Dataset statistics, effectiveness | Fabio | F3 waits for approval (#10, 10 Dec); F4 prepared: 415 pairs to judge in `evaluation/judgments/judge-<name>.csv`, to fill as soon as F3 is approved |
 
@@ -26,6 +26,22 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 ## Log
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
+### 10 Dec 2026 22:00, Daniel: D4 correctness experiments E1-E3 (done)
+
+`jts verify e1|e2|e3` (`verify.CorrectnessExperiments`), reports in `results/correctness/`, exit 1
+on any mismatch. E1: MergeList, brute force, BooleanQuery on the 18 D2 cases (twice, both orders):
+18/18 lists, 12/12 hand-made counters. E2: sample (own index built in a temp dir), 1,000 columns
+(seed 42) + 1,000 synthetic queries (sizes 1-500, values in no column, excluded tables), k in
+{1,5,10,50}: 16,000 comparisons identical, MergeList counters too (brute force now derives
+listsRead/postingsRead from their definition, checked on the D2 counters); 3,701 ties across the
+k-th place. Mutation check (`MutationCheckTest`, copy of MergeList in test code with one bug
+each): faithful copy passes, 6/6 broken copies caught (list early stop, no tie-break, no
+exclusion, value counted twice, no reset, threshold off by one: 123-2,000 queries each). E3:
+`index/full` rebuilt here (102 s, 2,297,528 columns, 9,161,484 terms after #12); 500 random
+columns, reference = `ArchiveBruteForce`, one pass over the raw archive with no index (checked
+against the in-memory brute force in `ArchiveBruteForceTest`): 1,500 lists + counters identical,
+21,035 results checked; BooleanQuery identical too (53 s vs MergeList 4.8 s). Next: D5 (E4-E5).
 
 ### 10 Dec 2026 21:25, Daniel: D3 oracles (done) and normalizer fix (contract change)
 

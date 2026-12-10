@@ -68,7 +68,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 - [x] **D3 Oracles** — done when `BruteForceSearcher` (in memory, obviously correct) and
   `BooleanQuerySearcher` (Lucene `BooleanQuery`, an independent second method) implement
   `JoinSearcher` and pass the D2 tests.
-- [ ] **D4 Correctness experiments E1-E3** — done when the three experiments run with one
+- [x] **D4 Correctness experiments E1-E3** — done when the three experiments run with one
   command each and `results/correctness/` holds their reports, mutation check included.
 - [ ] **D5 Efficiency experiments E4-E5** — done when `results/efficiency/` holds the CSVs and
   figures, with repetitions and spread.
