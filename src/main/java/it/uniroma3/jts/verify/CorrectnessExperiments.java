@@ -461,7 +461,7 @@ public final class CorrectnessExperiments {
 
     // ------------------------------------------------------------------ helpers
 
-    static Set<String> indexable(Set<String> values) {
+    public static Set<String> indexable(Set<String> values) {
         Set<String> out = new HashSet<>();
         for (String v : values) {
             if (v.getBytes(StandardCharsets.UTF_8).length <= BruteForceSearcher.MAX_TERM_BYTES) {
@@ -489,7 +489,7 @@ public final class CorrectnessExperiments {
         }
     }
 
-    static StringBuilder header(String title, String command, long startNanos) {
+    public static StringBuilder header(String title, String command, long startNanos) {
         StringBuilder b = new StringBuilder("# ").append(title).append("\n\n");
         b.append("Command: `").append(command.startsWith("./") ? command
                 : "java -Xmx3g -jar target/jts.jar " + command).append("`  \n");
@@ -501,7 +501,7 @@ public final class CorrectnessExperiments {
     }
 
     /** OS, CPU count, physical RAM, JVM heap and version: written next to every number. */
-    static String machine() {
+    public static String machine() {
         long ram = ((com.sun.management.OperatingSystemMXBean)
                 ManagementFactory.getOperatingSystemMXBean()).getTotalMemorySize();
         return String.format(Locale.ROOT, "%s %s, %d cores, %.0f GB RAM, JVM heap max %.1f GB, Java %s",
@@ -521,12 +521,12 @@ public final class CorrectnessExperiments {
         }
     }
 
-    static void write(Path file, String text) throws IOException {
+    public static void write(Path file, String text) throws IOException {
         Files.createDirectories(file.toAbsolutePath().getParent());
         Files.writeString(file, text, StandardCharsets.UTF_8);
     }
 
-    static void deleteTree(Path dir) throws IOException {
+    public static void deleteTree(Path dir) throws IOException {
         if (!Files.exists(dir)) {
             return;
         }

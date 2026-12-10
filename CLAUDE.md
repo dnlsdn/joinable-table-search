@@ -253,6 +253,9 @@ email and app, so they know to send their session the usual message.
 | correctness E2 (sample vs two oracles, ~40 s) | `java -Xmx3g -jar target/jts.jar verify e2` (`e2.md`, `e2-queries.csv`; builds its own index of the sample in a temp dir) |
 | mutation check of E2 (~40 s) | `./mvnw -q test -Dtest=MutationCheckTest -Djts.report=results/correctness` (`e2-mutation.md`; broken copies of MergeList, test code only) |
 | correctness E3 (full scale, ~5 min, needs `index/full`) | `java -Xmx3g -jar target/jts.jar verify e3` (`e3.md`, `e3-queries.csv`; two passes over the archive, reference computed without the index; `--queries 500 --seed 42`) |
+| efficiency E4 (~30 s, needs `index/full`) | `java -Xmx3g -jar target/jts.jar bench e4` (writes `results/efficiency/e4.md`, `e4-queries.csv`, `e4-strata.csv`, `e4-fit.csv`; `--per-stratum 200 --seed 42 --k 10`) |
+| efficiency E5 (builds 4 indices one after the other in `index/e5-<pct>`, deletes each after measuring; peak ~0.7 GB on disk) | `java -Xmx3g -jar target/jts.jar bench e5` (`e5.md`, `e5-build.csv`, `e5-summary.csv`, `e5-queries.csv`; `--fractions 0.1,0.25,0.5,1 --per-stratum 50 --keep`) |
+| check the efficiency numbers independently + figures | `uv run python bench/efficiency_figures.py results/efficiency` (0 mismatches expected; writes `fig-e4-*.png`, `fig-e5-*.png`) |
 
 Each person adds here the commands of their steps (`jts index`, `jts query`, `jts stats`, the
 experiments) when they push them.

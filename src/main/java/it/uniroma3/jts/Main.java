@@ -23,6 +23,7 @@ public final class Main {
             case "stats" -> it.uniroma3.jts.stats.StatsExporter.main(rest);
             case "dump" -> it.uniroma3.jts.stats.TableDump.main(rest);
             case "verify" -> it.uniroma3.jts.verify.CorrectnessExperiments.main(rest);
+            case "bench" -> it.uniroma3.jts.bench.EfficiencyExperiments.main(rest);
             default -> usage();
         }
     }
