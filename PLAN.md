@@ -100,7 +100,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 - [x] **F2 Dataset statistics and charts** — done when `analysis/` produces the statistics of
   slide 4 of the homework and the extra ones (`docs/course.md` section 4) as tables and figures
   in `results/dataset/`, with a one-line reading of each.
-- [ ] **F3 Effectiveness queries** — done when 25 query columns, chosen with a documented
+- [x] **F3 Effectiveness queries** — done when 25 query columns, chosen with a documented
   stratified procedure, and the judging guidelines are pushed and approved in an issue.
 - [ ] **F4 Judgments** — done when the pooled candidates are judged (split among the three, 20%
   judged twice) and the agreement (Cohen's kappa) is computed.

@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D6 done (11 Dec): `slides/daniel.md` (6 slides, about 6 min) and `slides/domande-daniel.md` (16 questions); demo rehearsal times posted in #7; next: D7 deck, waits for G5 and F6 (`slides/gioia.md`, `slides/fabio.md` not pushed yet); judgments (#10) when the new pool is pushed; late on the timeline |
 | System: index, MergeList, demo | Gioia | G5 done (11 Dec): `slides/gioia.md` (7 slides, about 7 min: 5 challenges, demo, limits) and `slides/domande-gioia.md` (17 questions); every step G1-G5 ticked; next: review of the slides with Gioia by 13:00, then the judgments (#10) when the new pool is pushed |
-| Dataset statistics, effectiveness | Fabio | 11 Dec: index, stats, F2 and F3 rerun after #12 (24 of 25 queries changed, needs await Fabio's confirmation); F4 pool being rebuilt; then F6 slides by 13:00, judgments, F5 |
+| Dataset statistics, effectiveness | Fabio | F3 done (11 Dec, redrawn after #12, needs confirmed by Fabio); F4 pool pushed: 413 pairs in `evaluation/judgments/judge-<name>.csv` (Daniel 168, Fabio 161, Gioia 167), to fill now; next: F6 slides (late, due 13:00), then F5 |
 
 ## Contract changes
 
@@ -24,6 +24,16 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 11 Dec 2026 12:10, Fabio: F3 done, F4 pool rebuilt
+
+F3: the 25 redrawn queries (entry below) and their needs confirmed by Fabio; procedure,
+strata, filter and guidelines approved by Daniel and Gioia in #10 (their approval covers the
+procedure; the changed queries are listed there). F4: `evaluation/build_pool.py` rerun on the
+rebuilt index: 413 pairs (plain 250, filter 185, jaccard 250), 83 judged twice; files: Daniel
+168, Fabio 161, Gioia 167 rows. Checks: overlap of every pair recomputed from the cells = `jts
+query`; every judging row carries the confirmed need of its query; `test_build_pool.py` 26 checks.
+Judgments start now (#10). Next: F6 slides (late), F5 when the files are filled.
 
 ### 11 Dec 2026 11:55, Fabio: rerun after #12, F2 updated, F3 redrawn (work in progress)
 
