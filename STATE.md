@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D6 done (11 Dec): `slides/daniel.md` (6 slides, about 6 min) and `slides/domande-daniel.md` (16 questions); demo rehearsal times posted in #7; next: D7 deck, waits for G5 and F6 (`slides/gioia.md`, `slides/fabio.md` not pushed yet); judgments (#10) when the new pool is pushed; late on the timeline |
+| Data, correctness, efficiency, deck | Daniel | D6 done (11 Dec); judgments (#10) done 11 Dec 22:30: `judge-daniel.csv` 168/168; next: D7 deck, waits for F6 (`slides/fabio.md` slides 7-8 need F5, which waits for `judge-gioia.csv`, 0/167); late on the timeline |
 | System: index, MergeList, demo | Gioia | G5 done (11 Dec): `slides/gioia.md` (7 slides, about 7 min: 5 challenges, demo, limits) and `slides/domande-gioia.md` (17 questions); every step G1-G5 ticked; next: review of the slides with Gioia by 13:00, then the judgments (#10) when the new pool is pushed |
 | Dataset statistics, effectiveness | Fabio | F6 drafted (11 Dec 19:00, not ticked): `slides/fabio.md` (9 slides, about 7 min; dataset 1-5 and slides 6, 9 complete; E6-E7 results on slides 7-8 marked DA COMPLETARE) and `slides/domande-fabio.md` (19 questions); F4 waits for `judge-daniel.csv` and `judge-gioia.csv` (#10, 0 judged); next: F5 code on a hand-computed example, then results into slides 7-8; late (deadline was 15:00) |
 
@@ -24,6 +24,25 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 11 Dec 2026 22:30, Daniel: judgments for #10 (F4 input)
+
+`evaluation/judgments/judge-daniel.csv`: 168 of 168 pairs judged, 34 useful (1), 134 not (0).
+Process (guideline rule 5, same as Fabio): Claude read every row and wrote a suggestion with a
+one-line reason (column `suggestion`); Daniel went through them query by query, Q01 row by row
+with the reasons explained from zero, Q02-Q25 in blocks (each pair listed with what the join would
+bring), and confirmed them; no final judgment differs from the suggestion. Daniel's reading of
+the guidelines: another season or another election is useful only when the need asks for it
+(Q04 yes, Q01 no: another schedule brings another game, not the conference or record); same name
+but different people is 0 (Q03 P035: the Agnes of Aquitaine and Bertha of Aragon married other
+kings); placeholders and footer rows are 0 ("Abandoned", "Upload Photo", "turnout",
+"non-album release"); numbers equal by chance are 0 (all of Q19-Q25). Borderline, noted for the
+discussion: Q03 P032 (Leonese consorts, same queens and same columns: 0, nothing new) and Q09 P122
+(same race, another round: 0). Check: only `judgment` and `suggestion` changed (other 15 fields
+equal to the pushed file, by script). Agreement with Fabio on the 23 pairs judged by both: 23/23;
+note for kappa: both files started from Claude's suggestions, so the agreement is likely higher
+than two independent judges would reach (say it on the slide). F4 now waits only for
+`judge-gioia.csv` (0/167). Next: D7 deck when F6 is complete.
 
 ### 11 Dec 2026 19:00, Fabio: F6 slides drafted (work in progress)
 
