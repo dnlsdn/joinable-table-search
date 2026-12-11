@@ -32,7 +32,7 @@ Deck redone for readability; content still only from the three `slides/<name>.md
    (Calibri, deck colours, Italian labels, exact size on the slide) into `slides/build/fig/`;
    the originals in `results/` are untouched. Same data and definitions: dataset histograms use
    Fabio's functions in `analysis/dataset_stats.py` on a fresh `jts stats` run (65 s, not
-   committed), whose distributions equal the committed `dist-*.csv`; 24 numbers stated on the
+   committed), whose 4 distributions equal the committed `dist-*.csv`; 19 numbers stated on the
    slides are recomputed and compared with the .md (a mismatch stops the build): all equal.
 2. Fixed in `slides/daniel.md`: E4 p95 is 9,15 ms (9,1497), not 9,2.
 3. Drawn slides: tiles (Fabio 1), bars of the mutation check (Daniel 2), side panels with the
