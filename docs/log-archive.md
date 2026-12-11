@@ -2,6 +2,109 @@
 
 Older entries of the log of `STATE.md`, newest first.
 
+### 9 Dec 2026 12:45, Gioia: G4 demo interface (work in progress)
+
+`jts serve <indexDir> [--port 8080]` (`it.uniroma3.jts.web`): JDK `HttpServer` on the loopback
+address only (not reachable from the classroom network), HTML built on the server, no JavaScript,
+no external file, so it works offline. Pages: `/` find a table by the words of its page (new
+`TableStore.findByPage`, a plain Lucene text search on `pageText`, used only to pick a table),
+or type values; `/table?id=`; `/query?column=<key>` (own table excluded) or `/query?values=a|b`,
+showing MergeList time, lists/postings/candidates, and for each of the top k: overlap, |X|,
+header, page, a preview of the table with the joining column highlighted and the cells whose
+value is in Q marked and shown first. Checks (`DemoServerTest`, 7, real HTTP on `data/toy`): the
+ranking on the page equals the hand-made one for 17 D2 cases; marked cells counted by hand
+(slide-x01: 3 of 4); own table excluded; tables found by page; errors give 400/404 pages; data
+text escaped. Three deliberate bugs (no escaping, every cell marked, no exclusion) are caught.
+`docs/demo.md`: 3-minute script with measured numbers on `index/full` (warm): Country of
+Martello tower 14,415 postings 2 ms; male|female 77 postings 0.08 ms (accidental join); years
+2001-2010 (accidental); Party of Lewisham Deptford 793,545 postings 9 ms (slow).
+Not ticked: the rehearsal on the class laptop is missing. Gioia chose Daniel's laptop (the
+brief's default, #7): Daniel builds `index/full` there and reports the times in #7.
+
+### 9 Dec 2026 12:30, Gioia: G3 command line (done)
+
+`jts query <indexDir> --column <tableId#index> [--k 10]` (query = set X of that column, read
+from the table store; its own table excluded) and `jts query <indexDir> --values "a|b|c"
+[--k 10]` (each piece normalized with `Normalizer`, nulls dropped, nothing excluded; a value
+cannot contain "|"). Output: `#` lines (query, first 10 values, opening time, search time,
+`SearchStats`), then TSV `rank overlap size column header page` (`size` = |X|; tabs and line
+breaks in header/page become spaces), so Fabio's scripts can parse it. Header/page/size come
+from the stored fields of the column index (new `index.ColumnCatalog`), not from the table store.
+Checks (`QueryCommandTest`, 6): on `data/toy`, the 5 column cases and every value case of D2
+give the hand-made top k and stats; header, page, size of every printed column equal what
+`TableReader` reads from the CSVs; "  ROMA |La   Spezia|milano|Vienna|-||n/a" gives case A4;
+bad arguments exit 2. Two deliberate bugs (no exclusion: the column finds itself at overlap 4;
+no normalization) are caught. Full index: open 5.0 s, then e.g. "Country" of Martello_tower (16
+values) 14,415 postings 11 ms. Found: 7.2% of the sample's cells (910 of 5,000 tables) start with
+an image size like "23x15px spain" (flag icons), so they do not join "spain": issue for Daniel.
+For Fabio: F3-F5 can use `jts query index/full`. Next: G4 (demo web page).
+
+### 9 Dec 2026 12:20, Gioia: G2 MergeList (done)
+
+`it.uniroma3.jts.search.MergeListSearcher.open(indexDir)` implements `JoinSearcher` as in slides
+19-23: for each query value `TermsEnum.seekExact` on `value`, then the whole posting list, +1 in
+`set2count` per column (columns of `excludeTableId`, found from the postings of `table`, are read
+but not counted); sort by count desc, key asc; top k. No scoring, no `BooleanQuery`. Choices:
+`set2count` = int array indexed by doc id + list of the ids met (a hash map whose hash is the
+dense id; reset after each query); only candidates with count >= the k-th best count get a key
+and are sorted (same answer as sorting all, without building 350k keys); table/column of every
+doc loaded at opening (full index: 5.1 s, 224 MB heap). Stats: `postingsRead` counts excluded
+columns too (they are read), `candidates` does not. Checks (`MergeListSearcherTest`, 4): the slide
+example rebuilt from its posting lists (k = 0, 2, 3, 4, 100, exclusion; 3 lists, 24 postings, 18
+candidates); all 18 D2 cases with their stats, twice and in reverse order (no leftover counts);
+600 queries on the sample against a brute force written in the test (400 columns with own table
+excluded, 200 random mixes, k in 1/5/10/50): identical. Five deliberate bugs (no reset, ties
+reversed, first posting only, exclusion ignored, top-k threshold off by one): all caught.
+Full index, warm: 1,532 postings 0.8 ms; "turnout"+"majority" 575,114 postings 38 ms.
+For Daniel: D4/D5 can start on `index/full`. Next: G3 (`jts query`).
+
+### 9 Dec 2026 12:15, Gioia: G1 column index (done)
+
+`it.uniroma3.jts.index.ColumnIndexer` + `jts index <input> <indexDir> [--limit N] [--fraction F
+--seed S]`: one document per column with >= 1 value, fields of contracts.md section 4, `value` a
+`StringField` (DOCS only, no norms, not stored); one commit, merged into one segment. Decisions:
+table store chosen with Gioia = second small Lucene index `<indexDir>/tables/` (one doc per table,
+table as compact JSON of the sample format; 4x smaller than repeating the table in every column
+doc, and ms lookups instead of re-reading the archive); `--fraction`: one draw of `Random(seed)`
+per table, so 10% is inside 25% inside 50% (for E5); terms over Lucene's 32,766-byte limit are
+left out and counted (0 found). Sample: 5,000 tables, 20,827 columns (218 without values),
+150,856 terms, 220,554 postings, 1.1 s, 7.9 MB. **Archive**: 550,271 tables, 2,299,351 columns
+(+19,833 without values = D1's 2,319,184), 9,297,442 terms, 24,902,598 postings, 62 s (53 add +
+9 merge), peak 1.5 GB RAM, 298 MB column index + 396 MB table store. Longest list: "turnout",
+341,967 columns (15%): the cost case for E4. Checks (`ColumnIndexerTest`, 7): posting lists of
+hand-built tables equal the ones written by hand (nulls, too-long values, skipped columns); on
+`data/toy` and on the whole sample every posting list equals an inverted index built in plain Java
+from `Column.values()`, and every stored table equals the reader's; fractions nested; field
+options. Two deliberately broken indexers fail 4 and 3 tests. `.gitignore` `index/` -> `/index/`
+(it hid `src/.../jts/index/`). Next: G2 (MergeList).
+
+### 9 Dec 2026 12:05, Gioia: step 0 (environment)
+
+macOS laptop ready: OpenJDK 21.0.7 (Homebrew, already installed), `./mvnw -q -DskipTests
+package` builds `target/jts.jar`, `./mvnw -q test` passes (23 tests), `uv sync` done (Python
+3.12.16), `data/toy/verify_expected.py` gives 0 mismatches. This Mac has 16 GB of RAM (not 8 as
+CLAUDE.md assumes) and 205 GB free on disk: no constraint for the archive (1 GB) or the full
+index; `-Xmx3g` kept anyway, as agreed. Issues #1 and #2 read and acknowledged.
+Next: G1 (column index), unblocked; index on the sample first, then measure and extrapolate
+before downloading the archive and building the full index.
+
+### 8 Dec 2026 22:25, Daniel: D2 hand-made tables (done)
+
+`data/toy/`: 35 CSV tables (54 columns), read as one collection by `TableReader.open`, and
+`expected.json` with 18 queries whose top-k (and, without exclusion, lists read, postings read,
+candidates) were computed by hand; the reasoning, group by group, is in `data/toy/README.md`.
+Groups, each with its own words so they cannot interfere: the slide example (one table per set
+X1..X92, Q = Roma, La Spezia, Milano, Vienna, k = 1, 2, 3, 4, 50), exercises 1 and 2 of slides
+55-56 (exercise 2 renamed w1..w8), normalization and duplicates, placeholders and empty cells,
+exclusion of the query's table (a sibling column with higher overlap must be skipped), ties
+decided by the key as a string ("t#10" < "t#2"), numbers not normalized.
+Java: `it.uniroma3.jts.verify.ToyCases.load()` returns the cases (values, k, exclude, expected
+`JoinResult` list, stats). Checks: `data/toy/verify_expected.py` recomputes everything by brute
+force in Python, independent of the Java code: 0 mismatches; `ToyCasesTest` (4 tests): the Java
+reader gives each query column the set written by hand, and every expected list obeys the
+contract. Both fail on a deliberately broken `expected.json`. The slide's "X93" is a typo for X92.
+For Gioia: G2 can be checked on these cases now. Next: D3 (oracles).
+
 ### 8 Dec 2026 18:30, Daniel: D1 reader and sample (done)
 
 `it.uniroma3.jts.data`: `TableReader.open(path)` streams tables from the archive (gzip + tar +
