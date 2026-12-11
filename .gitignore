@@ -16,3 +16,6 @@ __pycache__/
 # Course material: local only (see course/README.md)
 course/*
 !course/README.md
+
+# Deck generator (slides/build)
+slides/build/node_modules/
