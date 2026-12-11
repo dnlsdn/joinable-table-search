@@ -23,9 +23,10 @@ const W = 10, X0 = 0.45, CW = 9.1;
 const TOP = 1.32, FOOTY = 4.74; // content area between the line and the footnote
 const FOOT = "Joinable table search · Ingegneria dei Dati, homework 5";
 const SPK = { Daniel: "Daniel Sadun", Fabio: "Fabio Massimo Di Marco", Gioia: "Gioia Buratti" };
-// cover: alphabetical order by surname; emails still to be written by Daniel (TODO before submission)
+// cover: alphabetical order by surname, institutional emails in the same order (null = still missing):
+// Di Marco from his commits, Sadun from his homework 3 report; Buratti asked in #14
 const TEAM = "Gioia Buratti, Fabio Massimo Di Marco, Daniel Sadun";
-const EMAILS = null;
+const EMAILS = [null, "fab.dimarco@stud.uniroma3.it", "dan.sadun@stud.uniroma3.it"];
 const REPO = "github.com/dnlsdn/joinable-table-search";
 
 // order of the talk (PLAN.md, "Presentation"): [file, speaker, first slide, last slide, section]
@@ -296,10 +297,13 @@ function cover(s) {
   T(s, "Joinable table search", { x: 0.6, y: 1.15, w: 4.8, h: 0.7, fontSize: 32, bold: true, color: WH });
   T(s, "MergeList su Lucene: in 550.271 tabelle di Wikipedia, quelle con cui fare il join con la nostra", { x: 0.6, y: 1.9, w: 4.5, h: 0.95, fontSize: 15, color: SOFT });
   box(s, 0.6, 3.0, 4.5, 0.04, OR);
-  T(s, [{ text: "Presentato da ", options: { color: OR } }, { text: TEAM, options: { color: WH } }], { x: 0.6, y: 3.2, w: 4.6, h: 0.3, fontSize: 12 });
-  if (EMAILS) T(s, EMAILS, { x: 0.6, y: 3.52, w: 4.6, h: 0.5, fontSize: 10, color: SOFT });
-  else T(s, "EMAIL DA INSERIRE", { x: 0.6, y: 3.52, w: 4.6, h: 0.3, fontSize: 11, bold: true, color: OR });
-  T(s, [{ text: REPO, options: { hyperlink: { url: "https://" + REPO }, color: SOFT } }], { x: 0.6, y: 4.45, w: 4.6, h: 0.3, fontSize: 12 });
+  T(s, "Presentato da", { x: 0.6, y: 3.15, w: 4.6, h: 0.25, fontSize: 12, color: OR });
+  TEAM.split(", ").forEach((name, i) => {
+    const y = 3.43 + i * 0.27;
+    T(s, name, { x: 0.6, y, w: 2.3, h: 0.25, fontSize: 12, valign: "middle", color: WH });
+    T(s, EMAILS[i] || "EMAIL DA INSERIRE", { x: 2.9, y, w: 2.5, h: 0.25, fontSize: 10.5, valign: "middle", color: EMAILS[i] ? SOFT : OR, bold: !EMAILS[i] });
+  });
+  T(s, [{ text: REPO, options: { hyperlink: { url: "https://" + REPO }, color: SOFT } }], { x: 0.6, y: 4.5, w: 4.6, h: 0.3, fontSize: 12 });
   // one query of the demo (gioia.md slide 2 and 6)
   const px = 5.55, py = 0.85, pw = 3.95;
   box(s, px, py, pw, 3.6, WH);
