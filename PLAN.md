@@ -76,6 +76,8 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
   correctness and efficiency slides, with the oral questions in `slides/domande-daniel.md`.
 - [ ] **D7 Deck** — done when the final pptx and PDF are generated from the three
   `slides/<name>.md` and reviewed by all three.
+- [x] **D8 Online demo** (added 11 Dec, decided by the group) — done when the demo page runs
+  on the full index at a public HTTPS address (`deploy/`), with the same answers as on our laptops.
 
 ### Gioia
 

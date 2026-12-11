@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # step -> steps that must be ticked before it can be finished (and ticked)
 NEEDS = {
     "D1": [], "D2": [], "D3": ["D2", "G1"], "D4": ["D3", "G2"], "D5": ["G2"],
-    "D6": ["D4", "D5"], "D7": ["D6", "G5", "F6"],
+    "D6": ["D4", "D5"], "D7": ["D6", "G5", "F6"], "D8": ["G4"],
     "G1": ["D1"], "G2": ["G1", "D2"], "G3": ["G2"], "G4": ["G3"], "G5": ["G4"],
     "F1": ["D1"], "F2": ["F1"], "F3": ["G3"], "F4": ["F3"], "F5": ["F4"], "F6": ["F5"],
 }

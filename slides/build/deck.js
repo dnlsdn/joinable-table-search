@@ -28,6 +28,7 @@ const SPK = { Daniel: "Daniel Sadun", Fabio: "Fabio Massimo Di Marco", Gioia: "G
 const TEAM = "Gioia Buratti, Fabio Massimo Di Marco, Daniel Sadun";
 const EMAILS = ["gio.buratti2@stud.uniroma3.it", "fab.dimarco@stud.uniroma3.it", "dan.sadun@stud.uniroma3.it"];
 const REPO = "github.com/dnlsdn/joinable-table-search";
+const DEMO = "joinable-table-search.denmarkeast.cloudapp.azure.com"; // deploy/README.md
 
 // order of the talk (PLAN.md, "Presentation"): [file, speaker, first slide, last slide, section]
 const ORDER = [
@@ -393,7 +394,8 @@ function cover(s) {
     T(s, name, { x: 0.6, y, w: 2.3, h: 0.25, fontSize: 12, valign: "middle", color: WH });
     T(s, EMAILS[i] || "EMAIL DA INSERIRE", { x: 2.9, y, w: 2.5, h: 0.25, fontSize: 10.5, valign: "middle", color: EMAILS[i] ? SOFT : OR, bold: !EMAILS[i] });
   });
-  T(s, [{ text: REPO, options: { hyperlink: { url: "https://" + REPO }, color: SOFT } }], { x: 0.6, y: 4.5, w: 4.6, h: 0.3, fontSize: 12 });
+  T(s, [{ text: "Codice  ", options: { color: OR } }, { text: REPO, options: { hyperlink: { url: "https://" + REPO }, color: SOFT } }], { x: 0.6, y: 4.42, w: 4.8, h: 0.26, fontSize: 11.5 });
+  T(s, [{ text: "Demo  ", options: { color: OR } }, { text: DEMO, options: { hyperlink: { url: "https://" + DEMO }, color: SOFT } }], { x: 0.6, y: 4.72, w: 4.8, h: 0.26, fontSize: 11.5 });
   // one query of the demo (gioia.md slide 2 and 6)
   const px = 5.55, py = 0.85, pw = 3.95;
   box(s, px, py, pw, 3.6, WH);

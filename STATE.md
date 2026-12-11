@@ -25,6 +25,20 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 ## Log
 
+### 12 Dec 2026 00:45, Daniel: D8 online demo (done, added to the plan by the group)
+
+The group agreed (Daniel, 11 Dec) to have the demo also online, to open it from a link:
+https://joinable-table-search.denmarkeast.cloudapp.azure.com. `deploy/` (Dockerfile, compose,
+README): Azure VM of Daniel's student credit (B2als_v2, 4 GB, separate from homework 4); the image
+builds the jar, downloads the archive (SHA-256 checked) and builds `index/full` (176 s: 550,036
+tables with >= 1 column, 2,297,528 columns, 691.3 MB, as on our laptops); `jts serve` stays on
+loopback, Caddy is the only entry (HTTPS, http redirects). No code changed. Checks: the 4 queries
+of `docs/demo.md` online give the same postings and candidates as the demo table and the same
+top-10 (column ids, in order) as `jts query` on Daniel's `index/full`. Warm online times are
+higher than on a laptop (Country 3.5-5.5 ms, Party 13-18 ms; page 0.23 s). Local server stays the
+backup. Cover of the deck: code and demo links. Answer for #14: the demo's 550,036 tables are
+those with at least one column with values (21,656 columns have none).
+
 ### 11 Dec 2026 23:50, Daniel: D7 deck v2 (work in progress, waits for F6)
 
 Deck redone for readability; content still only from the three `slides/<name>.md`.

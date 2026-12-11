@@ -8,6 +8,9 @@ search), that is, the tables we can join with ours to get new attributes.
 Homework 5 of the course Ingegneria dei Dati (Roma Tre, prof. Paolo Merialdo), team GFD:
 Gioia Buratti, Fabio Massimo di Marco, Daniel Sadun.
 
+Online demo: https://joinable-table-search.denmarkeast.cloudapp.azure.com (how it is deployed:
+`deploy/README.md`).
+
 ## Requirements
 
 - JDK 21 or later (the Maven wrapper downloads Maven by itself)

@@ -1,0 +1,27 @@
+# Public demo on a Linux server with Docker: see deploy/README.md.
+#   DOMAIN=<host name of the server> docker compose -f deploy/compose.yaml up -d --build
+# Both services use the host network: `jts serve` listens on 127.0.0.1:8080 only (not reachable
+# from outside); Caddy listens on 80 and 443, gets and renews the HTTPS certificate from
+# Let's Encrypt by itself, and forwards to 127.0.0.1:8080.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    network_mode: host
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      - DOMAIN=${DOMAIN:?set DOMAIN, the public host name of the server}
+    command: caddy reverse-proxy --from ${DOMAIN} --to 127.0.0.1:8080
+    volumes:
+      - caddy_data:/data
+
+volumes:
+  caddy_data:
