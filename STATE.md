@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D6 done (11 Dec): `slides/daniel.md` (6 slides, about 6 min) and `slides/domande-daniel.md` (16 questions); demo rehearsal times posted in #7; next: D7 deck, waits for G5 and F6 (`slides/gioia.md`, `slides/fabio.md` not pushed yet); judgments (#10) when the new pool is pushed; late on the timeline |
 | System: index, MergeList, demo | Gioia | G5 done (11 Dec): `slides/gioia.md` (7 slides, about 7 min: 5 challenges, demo, limits) and `slides/domande-gioia.md` (17 questions); every step G1-G5 ticked; next: review of the slides with Gioia by 13:00, then the judgments (#10) when the new pool is pushed |
-| Dataset statistics, effectiveness | Fabio | F3 waits for approval (#10, 10 Dec); F4 prepared: 415 pairs to judge in `evaluation/judgments/judge-<name>.csv`, to fill as soon as F3 is approved |
+| Dataset statistics, effectiveness | Fabio | 11 Dec: index, stats, F2 and F3 rerun after #12 (24 of 25 queries changed, needs await Fabio's confirmation); F4 pool being rebuilt; then F6 slides by 13:00, judgments, F5 |
 
 ## Contract changes
 
@@ -24,6 +24,21 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 11 Dec 2026 11:55, Fabio: rerun after #12, F2 updated, F3 redrawn (work in progress)
+
+After the normalizer change (#12): `index/full` rebuilt here (206 s; 2,297,528 columns, 9,161,484
+terms, 24,892,563 postings: same as Daniel and Gioia), `jts stats` on sample and archive (173 s).
+`analysis/verify_stats.py` now strips icon size markers (`strip_sizes` copied from
+`data/toy/verify_expected.py`, 3 new asserts): sample 0 mismatches. F2 rerun; archive totals of
+`verify_dataset_stats.py` updated to the rebuilt index (null_cells dropped from that list: no
+other code counted it after #12, checked on the sample only): 0 mismatches. F2 before -> after:
+terms 9,297,442 -> 9,161,484 (-1.5%: "23x15px spain" variants merged into "spain"), null cells
+12.9% -> 13.0% (icon-only cells), values in >= 1,000 columns 913 -> 920 (20.7% -> 21.2% of the
+postings); rows, columns, top values unchanged. F3 rerun (same procedure, seed, filter): strata
+moved by a few hundred columns, so 24 of 25 queries changed (Q16 stayed); 26 tried, 1 skipped;
+`verify_queries.py` 0 mismatches. New needs in `evaluation/needs.csv`, to confirm by Fabio;
+`evaluation/queries.md` rewritten. Next: confirm needs, push F4 pool (#10), F6 slides.
 
 ### 11 Dec 2026 11:02, Gioia: G5 slides (done)
 

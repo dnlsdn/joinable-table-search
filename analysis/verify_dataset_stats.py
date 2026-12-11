@@ -27,10 +27,13 @@ NUMERIC_MIN, TEXT_MAX, REPETITIVE_MAX = 0.8, 0.2, 0.5
 
 # Numbers of the full archive measured by other steps with other code (STATE.md log):
 # D1 (reader: tables, columns), F1/D1 (cells), G1 (index: columns without values, terms,
-# postings, longest list "turnout").
+# postings, longest list "turnout"). After issue #12 (icon size markers stripped) the index
+# numbers are those of the rebuilt index (Daniel E3, Gioia G4, Fabio 11 Dec: same counts).
+# null_cells is left out: no other code counted it on the archive after #12; on the sample it
+# is checked against an independent Python normalizer (analysis/verify_stats.py).
 ARCHIVE = {"tables": 550_271, "columns": 2_319_184, "data_cells": 40_710_185,
-           "empty_cells": 4_269_937, "null_cells": 5_253_412, "columns_0_values": 19_833,
-           "distinct_values_total": 9_297_442, "postings": 24_902_598,
+           "empty_cells": 4_269_937, "columns_0_values": 21_656,
+           "distinct_values_total": 9_161_484, "postings": 24_892_563,
            "value_max_columns": 341_967, "most_frequent_value": "turnout"}
 
 

@@ -4,10 +4,10 @@
   "columns": 2319184,
   "data_cells": 40710185,
   "empty_cells": 4269937,
-  "null_cells": 5253412,
-  "placeholder_cells": 983475,
+  "null_cells": 5291071,
+  "placeholder_cells": 1021134,
   "empty_share": 0.10488620967946964,
-  "null_share": 0.12904416916798586,
+  "null_share": 0.12996922023321683,
   "rows_mean": 17.162507200997325,
   "rows_median": 9.0,
   "rows_max": 6101,
@@ -20,12 +20,12 @@
   "columns_max": 375,
   "tables_1_column": 57,
   "tables_over_40_columns": 136,
-  "nulls_per_table_mean": 9.546954137143334,
+  "nulls_per_table_mean": 9.615391325365138,
   "nulls_per_table_median": 1.0,
   "empty_per_table_mean": 7.7596984031504475,
-  "tables_without_nulls": 252956,
-  "tables_null_share_le_0_3": 507840,
-  "tables_null_share_gt_0_5": 11628,
+  "tables_without_nulls": 252155,
+  "tables_null_share_le_0_3": 507143,
+  "tables_null_share_gt_0_5": 11951,
   "tables_per_page_mean": 2.057126301426195,
   "tables_per_page_max": 586,
   "page_most_tables": "Constituency_election_results_in_the_United_Kingdom_general_election,_1929",
@@ -76,17 +76,17 @@
       21975
     ]
   ],
-  "distinct_mean": 10.73765514077365,
+  "distinct_mean": 10.73332818784538,
   "distinct_median": 6.0,
   "distinct_max": 5989,
-  "columns_0_values": 19833,
-  "columns_1_value": 127519,
-  "columns_100_values": 9972,
+  "columns_0_values": 21656,
+  "columns_1_value": 126549,
+  "columns_100_values": 9973,
   "columns_100_values_minor_planets": 9477,
-  "uniqueness_columns": 2237059,
-  "uniqueness_mean": 0.8178133560154985,
-  "columns_all_distinct": 1262501,
-  "columns_repetitive": 393250,
+  "uniqueness_columns": 2234862,
+  "uniqueness_mean": 0.8183687800142403,
+  "columns_all_distinct": 1263103,
+  "columns_repetitive": 391464,
   "top_headers_repetitive": [
     [
       "party",
@@ -94,11 +94,11 @@
     ],
     [
       "location",
-      8279
+      8283
     ],
     [
       "country",
-      8272
+      8271
     ],
     [
       "competition",
@@ -106,19 +106,19 @@
     ],
     [
       "club",
-      7401
+      7402
     ]
   ],
-  "columns_numeric": 342186,
-  "columns_mixed": 113203,
-  "columns_text": 1843962,
-  "numeric_cell_share": 0.13227128706834093,
-  "distinct_values_total": 9297442,
-  "postings": 24902598,
-  "postings_per_value_mean": 2.6784354234207646,
-  "values_in_1_column": 7329909,
-  "values_in_1000plus_columns": 913,
-  "postings_of_values_1000plus": 5155660,
+  "columns_numeric": 343213,
+  "columns_mixed": 113131,
+  "columns_text": 1841184,
+  "numeric_cell_share": 0.13299516752451798,
+  "distinct_values_total": 9161484,
+  "postings": 24892563,
+  "postings_per_value_mean": 2.7170885197201677,
+  "values_in_1_column": 7223737,
+  "values_in_1000plus_columns": 920,
+  "postings_of_values_1000plus": 5271904,
   "value_max_columns": 341967,
   "most_frequent_value": "turnout"
 }

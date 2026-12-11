@@ -1,26 +1,26 @@
 query_id,stratum,column_key,page,header,distinct_values,non_null_cells,numeric_share,position_in_stratum
-Q01,entity,5a709b99c868a712fd745100#1,Devon_County_Council_elections,Party,6,6,0.0000,2
-Q02,entity,5a70a287c868a712fd750124#2,Bristol_North_East_(UK_Parliament_constituency),Member,6,6,0.0000,3
-Q03,entity,5a70d5dbc868a712fd797f62#1,List_of_filename_extensions_(S–Z),Description,359,393,0.0000,4
-Q04,entity,5a7093cfc868a712fd73639d#1,Essex_East_(electoral_district),Candidate,5,5,0.0000,5
-Q05,entity,5a70e756c868a712fd7b062f#2,"Results_of_the_New_South_Wales_state_election,_1950_(A-K)",Candidate,6,6,0.0000,6
-Q06,entity,5a70c522c868a712fd77f7a5#2,Labpur_(Vidhan_Sabha_constituency),Candidate,5,5,0.0000,8
-Q07,entity,5a7099d0c868a712fd7420b1#0,Suicide_legislation,Country/region,42,42,0.0000,9
-Q08,entity,5a709151c868a712fd732432#0,List_of_United_Kingdom_county_name_etymologies,County name,6,6,0.0000,10
-Q09,entity,5a70d7c7c868a712fd79af1a#2,"Colchester_Borough_Council_election,_2003",Candidate,6,6,0.0000,11
-Q10,entity,5a70b757c868a712fd76dbf1#0,1957_Texas_A&M_Aggies_football_team,Opponent,11,11,0.0000,17
-Q11,categorical,5a70bf5dc868a712fd777d40#0,William_Naranjo,Tournament,6,15,0.0000,1
-Q12,categorical,5a70b848c868a712fd76eb7d#1,Louisiana_Tech_Lady_Techsters_basketball,Head coach,7,43,0.0000,2
-Q13,categorical,5a70ae82c868a712fd761f56#3,2008_West_Virginia_Mountaineers_football_team,TV,5,13,0.0000,3
-Q14,categorical,5a70d7b1c868a712fd79ad42#1,2013–14_Reading_F.C._season,Position,9,44,0.0000,4
-Q15,categorical,5a709897c868a712fd74027b#1,John_Robinson_(American_football_coach),Team,5,21,0.0000,5
+Q01,entity,5a70bb74c868a712fd7729c0#1,2009–10_Texas_Longhorns_men's_basketball_team,Opponent,34,34,0.0000,1
+Q02,entity,5a70cd08c868a712fd78bb1b#1,List_of_songs_recorded_by_f(x),Album / EP / Single,10,10,0.0000,2
+Q03,entity,5a70a3f4c868a712fd752944#0,List_of_Castilian_consorts,Name,7,7,0.0000,3
+Q04,entity,5a70e55cc868a712fd7ad894#2,"Wychavon_District_Council_election,_2011",Candidate,11,12,0.0000,4
+Q05,entity,5a70cbc8c868a712fd789256#1,Jimi_Manuwa,Event,18,18,0.0000,5
+Q06,entity,5a70e7fcc868a712fd7b1713#0,F-1_Tag_Team_Championship,Team,6,6,0.0000,6
+Q07,entity,5a70d692c868a712fd798fb2#0,"List_of_members_of_the_Løgting,_2002–04",Name,32,32,0.0000,7
+Q08,entity,5a70b269c868a712fd767e86#0,2008–09_Montenegrin_First_League,,13,13,0.0000,8
+Q09,entity,5a70e070c868a712fd7a5f16#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_50_metre_freestyle,Name,8,8,0.0000,9
+Q10,entity,5a7094fbc868a712fd738475#2,Birmingham_Yardley_(UK_Parliament_constituency),Candidate,7,7,0.0000,10
+Q11,categorical,5a70dcd7c868a712fd7a08cd#3,2013_International_Rugby_Union_matches,Tournament/Trophy,17,66,0.0000,1
+Q12,categorical,5a70d871c868a712fd79bdbf#2,2013–14_Portland_Pilots_men's_basketball_team,"Site City, State",17,37,0.0000,2
+Q13,categorical,5a70ae87c868a712fd762050#1,Stargate_SG-1_(season_8),Directed by,6,20,0.0000,3
+Q14,categorical,5a70d7d3c868a712fd79b02c#2,Historic_Sites_and_Monuments_in_Antarctica,Image,40,87,0.0000,4
+Q15,categorical,5a70989cc868a712fd7402fd#2,Karl_Bermingham,League,7,17,0.0000,5
 Q16,categorical,5a708a7fc868a712fd72a7b4#0,Batman_Returns,Awarding Body,7,15,0.0000,6
-Q17,categorical,5a70a458c868a712fd753308#16,Tennis_performance_timeline_comparison_(women),2009,13,33,0.0000,7
-Q18,categorical,5a709ff0c868a712fd74be86#12,Cyndi_Lauper_discography,Album,21,52,0.0000,8
-Q19,numeric,5a70ccb3c868a712fd78afa8#3,Electoral_results_for_the_district_of_Heysen,Votes,6,6,0.8333,1
-Q20,numeric,5a708af1c868a712fd72af11#5,Summer_Olympic_Games,Competitors / Total,32,33,0.8485,2
-Q21,numeric,5a70d16cc868a712fd7919a3#3,"Wigan_Metropolitan_Borough_Council_election,_1996",Votes,6,6,0.8333,3
-Q22,numeric,5a70c010c868a712fd778d18#1,Julieta_Venegas_discography,Peak chart positions / US Latin,6,6,1.0000,4
-Q23,numeric,5a70ab36c868a712fd75cc62#1,2006–07_Coventry_City_F.C._season,Championship,9,18,1.0000,5
-Q24,numeric,5a70cf4ec868a712fd78f58d#4,2012_Trophée_Éric_Bompard,FS,8,8,1.0000,6
-Q25,numeric,5a7099e5c868a712fd7421e4#3,Barnsley_(UK_Parliament_constituency),Votes,5,5,0.8000,7
+Q17,categorical,5a70a459c868a712fd753327#2,Zé_Roberto,League / Division,5,25,0.0000,7
+Q18,categorical,5a70a0d0c868a712fd74d2b3#2,List_of_awards_and_nominations_received_by_Usher,Award,7,14,0.0000,8
+Q19,numeric,5a70a180c868a712fd74e7b7#3,Bethnal_Green_(UK_Parliament_constituency),Votes,8,8,0.8750,1
+Q20,numeric,5a70ad90c868a712fd7607dc#9,1968_Golden_Helmet_(Poland),BYD,9,11,1.0000,2
+Q21,numeric,5a70c03fc868a712fd779184#0,Adrien_Théaux,Season,6,13,1.0000,3
+Q22,numeric,5a70c0dec868a712fd779f44#2,Yoshikazu_Nonomura,Cup / Apps / Emperor's Cup,5,9,1.0000,4
+Q23,numeric,5a709abfc868a712fd743c38#3,Boston_Borough_Council_elections,Votes,6,6,0.8333,6
+Q24,numeric,5a70c9cec868a712fd786691#2,Football_records_in_Romania,Cup,7,19,1.0000,7
+Q25,numeric,5a70c928c868a712fd7856eb#3,"Wakefield_Metropolitan_District_Council_election,_2011",Votes,7,7,0.8571,8

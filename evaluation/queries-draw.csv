@@ -1,33 +1,27 @@
 stratum,position_in_stratum,column_key,page,header,results,outcome
-entity,1,5a708d46c868a712fd72d380#0,Cricket_at_the_1900_Summer_Olympics,23x15px Great Britain / Bowler,3,fewer than 10 results
-entity,2,5a709b99c868a712fd745100#1,Devon_County_Council_elections,Party,10,accepted
-entity,3,5a70a287c868a712fd750124#2,Bristol_North_East_(UK_Parliament_constituency),Member,10,accepted
-entity,4,5a70d5dbc868a712fd797f62#1,List_of_filename_extensions_(S–Z),Description,10,accepted
-entity,5,5a7093cfc868a712fd73639d#1,Essex_East_(electoral_district),Candidate,10,accepted
-entity,6,5a70e756c868a712fd7b062f#2,"Results_of_the_New_South_Wales_state_election,_1950_(A-K)",Candidate,10,accepted
-entity,7,5a709ae2c868a712fd7440c4#0,South_Central_Cartel,Title,2,fewer than 10 results
-entity,8,5a70c522c868a712fd77f7a5#2,Labpur_(Vidhan_Sabha_constituency),Candidate,10,accepted
-entity,9,5a7099d0c868a712fd7420b1#0,Suicide_legislation,Country/region,10,accepted
-entity,10,5a709151c868a712fd732432#0,List_of_United_Kingdom_county_name_etymologies,County name,10,accepted
-entity,11,5a70d7c7c868a712fd79af1a#2,"Colchester_Borough_Council_election,_2003",Candidate,10,accepted
-entity,12,5a70de5cc868a712fd7a2b6b#0,List_of_regional_dishes_of_the_United_States,Name,6,fewer than 10 results
-entity,13,5a708c8fc868a712fd72c5a6#1,William_Courtenay,,0,fewer than 10 results
-entity,14,5a70a401c868a712fd752a6f#0,TV_JOJ,Title,4,fewer than 10 results
-entity,15,5a708d66c868a712fd72d5ff#1,Alan_Milburn,,0,fewer than 10 results
-entity,16,5a709bb8c868a712fd745478#0,HC_Košice,Player,3,fewer than 10 results
-entity,17,5a70b757c868a712fd76dbf1#0,1957_Texas_A&M_Aggies_football_team,Opponent,10,accepted
-categorical,1,5a70bf5dc868a712fd777d40#0,William_Naranjo,Tournament,10,accepted
-categorical,2,5a70b848c868a712fd76eb7d#1,Louisiana_Tech_Lady_Techsters_basketball,Head coach,10,accepted
-categorical,3,5a70ae82c868a712fd761f56#3,2008_West_Virginia_Mountaineers_football_team,TV,10,accepted
-categorical,4,5a70d7b1c868a712fd79ad42#1,2013–14_Reading_F.C._season,Position,10,accepted
-categorical,5,5a709897c868a712fd74027b#1,John_Robinson_(American_football_coach),Team,10,accepted
+entity,1,5a70bb74c868a712fd7729c0#1,2009–10_Texas_Longhorns_men's_basketball_team,Opponent,10,accepted
+entity,2,5a70cd08c868a712fd78bb1b#1,List_of_songs_recorded_by_f(x),Album / EP / Single,10,accepted
+entity,3,5a70a3f4c868a712fd752944#0,List_of_Castilian_consorts,Name,10,accepted
+entity,4,5a70e55cc868a712fd7ad894#2,"Wychavon_District_Council_election,_2011",Candidate,10,accepted
+entity,5,5a70cbc8c868a712fd789256#1,Jimi_Manuwa,Event,10,accepted
+entity,6,5a70e7fcc868a712fd7b1713#0,F-1_Tag_Team_Championship,Team,10,accepted
+entity,7,5a70d692c868a712fd798fb2#0,"List_of_members_of_the_Løgting,_2002–04",Name,10,accepted
+entity,8,5a70b269c868a712fd767e86#0,2008–09_Montenegrin_First_League,,10,accepted
+entity,9,5a70e070c868a712fd7a5f16#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_50_metre_freestyle,Name,10,accepted
+entity,10,5a7094fbc868a712fd738475#2,Birmingham_Yardley_(UK_Parliament_constituency),Candidate,10,accepted
+categorical,1,5a70dcd7c868a712fd7a08cd#3,2013_International_Rugby_Union_matches,Tournament/Trophy,10,accepted
+categorical,2,5a70d871c868a712fd79bdbf#2,2013–14_Portland_Pilots_men's_basketball_team,"Site City, State",10,accepted
+categorical,3,5a70ae87c868a712fd762050#1,Stargate_SG-1_(season_8),Directed by,10,accepted
+categorical,4,5a70d7d3c868a712fd79b02c#2,Historic_Sites_and_Monuments_in_Antarctica,Image,10,accepted
+categorical,5,5a70989cc868a712fd7402fd#2,Karl_Bermingham,League,10,accepted
 categorical,6,5a708a7fc868a712fd72a7b4#0,Batman_Returns,Awarding Body,10,accepted
-categorical,7,5a70a458c868a712fd753308#16,Tennis_performance_timeline_comparison_(women),2009,10,accepted
-categorical,8,5a709ff0c868a712fd74be86#12,Cyndi_Lauper_discography,Album,10,accepted
-numeric,1,5a70ccb3c868a712fd78afa8#3,Electoral_results_for_the_district_of_Heysen,Votes,10,accepted
-numeric,2,5a708af1c868a712fd72af11#5,Summer_Olympic_Games,Competitors / Total,10,accepted
-numeric,3,5a70d16cc868a712fd7919a3#3,"Wigan_Metropolitan_Borough_Council_election,_1996",Votes,10,accepted
-numeric,4,5a70c010c868a712fd778d18#1,Julieta_Venegas_discography,Peak chart positions / US Latin,10,accepted
-numeric,5,5a70ab36c868a712fd75cc62#1,2006–07_Coventry_City_F.C._season,Championship,10,accepted
-numeric,6,5a70cf4ec868a712fd78f58d#4,2012_Trophée_Éric_Bompard,FS,10,accepted
-numeric,7,5a7099e5c868a712fd7421e4#3,Barnsley_(UK_Parliament_constituency),Votes,10,accepted
+categorical,7,5a70a459c868a712fd753327#2,Zé_Roberto,League / Division,10,accepted
+categorical,8,5a70a0d0c868a712fd74d2b3#2,List_of_awards_and_nominations_received_by_Usher,Award,10,accepted
+numeric,1,5a70a180c868a712fd74e7b7#3,Bethnal_Green_(UK_Parliament_constituency),Votes,10,accepted
+numeric,2,5a70ad90c868a712fd7607dc#9,1968_Golden_Helmet_(Poland),BYD,10,accepted
+numeric,3,5a70c03fc868a712fd779184#0,Adrien_Théaux,Season,10,accepted
+numeric,4,5a70c0dec868a712fd779f44#2,Yoshikazu_Nonomura,Cup / Apps / Emperor's Cup,10,accepted
+numeric,5,5a70e486c868a712fd7aba89#0,List_of_minor_planets:_430001–431000,Designation / Permanent,1,fewer than 10 results
+numeric,6,5a709abfc868a712fd743c38#3,Boston_Borough_Council_elections,Votes,10,accepted
+numeric,7,5a70c9cec868a712fd786691#2,Football_records_in_Romania,Cup,10,accepted
+numeric,8,5a70c928c868a712fd7856eb#3,"Wakefield_Metropolitan_District_Council_election,_2011",Votes,10,accepted
