@@ -6,7 +6,10 @@ installed here (`npm install` in slides/build) and LibreOffice (`soffice`) for t
 If Microsoft PowerPoint is installed on a Mac, its fonts (Calibri) are given to LibreOffice
 so that the PDF looks like the pptx.
 
-Usage: uv run python slides/build/build.py
+The figures of the deck (slides/build/fig/) are committed. To redraw them from the results
+(needs data/work/stats from `jts stats`, see figures.py), add --figures.
+
+Usage: uv run python slides/build/build.py [--figures]
 """
 
 import os
@@ -47,6 +50,8 @@ def pdf(pptx: Path, outdir: Path) -> None:
 
 
 def main() -> int:
+    if "--figures" in sys.argv[1:]:
+        subprocess.run([sys.executable, str(HERE / "figures.py")], check=True)
     node(DECK, notes=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmpdir = Path(tmp)

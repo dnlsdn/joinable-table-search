@@ -103,7 +103,7 @@ ricostruzione indipendente in Python sul campione.
 
 ## Slide 4. Efficienza: quanto ci mette (E4)
 
-**Riga:** mediana 0,29 ms per query, il 95% sotto 9,2 ms; il numero di valori della query non
+**Riga:** mediana 0,29 ms per query, il 95% sotto 9,15 ms; il numero di valori della query non
 conta.
 
 **Figura:** `results/efficiency/fig-e4-latency-by-stratum.png` (box plot della latenza per
@@ -119,7 +119,7 @@ mediana per query; variazione tipica tra le ripetizioni 10-20%.
 Per misurare il tempo abbiamo preso 800 colonne vere dell'indice completo, 200 per fascia di
 grandezza della query. Prima un giro di riscaldamento, perché la prima esecuzione in Java è
 sempre più lenta, poi cinque ripetizioni in ordine casuale, e per ogni query teniamo la
-mediana. Su tutte le 800: mediana 0,29 millisecondi, novantacinquesimo percentile 9,2, massimo
+mediana. Su tutte le 800: mediana 0,29 millisecondi, novantacinquesimo percentile 9,15, massimo
 16,5. La cosa interessante è il grafico: le mediane delle quattro fasce sono tutte tra 0,14 e
 0,43 millisecondi, e la fascia con più valori non è la più lenta: il novantacinquesimo
 percentile più alto, 14 millisecondi, è delle query con 1-5 valori. Quindi il tempo non
