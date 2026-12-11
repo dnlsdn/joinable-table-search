@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D6 done (11 Dec): `slides/daniel.md` (6 slides, about 6 min) and `slides/domande-daniel.md` (16 questions); demo rehearsal times posted in #7; next: D7 deck, waits for G5 and F6 (`slides/gioia.md`, `slides/fabio.md` not pushed yet); judgments (#10) when the new pool is pushed; late on the timeline |
 | System: index, MergeList, demo | Gioia | G5 done (11 Dec): `slides/gioia.md` (7 slides, about 7 min: 5 challenges, demo, limits) and `slides/domande-gioia.md` (17 questions); every step G1-G5 ticked; next: review of the slides with Gioia by 13:00, then the judgments (#10) when the new pool is pushed |
-| Dataset statistics, effectiveness | Fabio | F3 done (11 Dec, redrawn after #12, needs confirmed by Fabio); F4 pool pushed: 413 pairs in `evaluation/judgments/judge-<name>.csv` (Daniel 168, Fabio 161, Gioia 167), to fill now; next: F6 slides (late, due 13:00), then F5 |
+| Dataset statistics, effectiveness | Fabio | F4: Fabio's 161 pairs judged and pushed (39 useful, 122 not); waits for `judge-daniel.csv` and `judge-gioia.csv` (#10); next: F6 slides (late, due 13:00), then F5 |
 
 ## Contract changes
 
@@ -24,6 +24,19 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 11 Dec 2026 13:30, Fabio: F4 own judgments pushed (work in progress)
+
+`evaluation/judgments/judge-fabio.csv`: 161 of 161 pairs judged, 39 useful (1), 122 not (0).
+Process (brief F4): Claude pre-filled a suggestion with a one-line reason (column `suggestion`);
+Fabio checked every row and decided; 5 final judgments differ from the suggestion (P124, P154,
+P156, P260, P264). Fabio's reading of guideline rule 2 (meaningless multiplication): a join that
+multiplies rows counts as useful only when the need asks for "other X of the same entity"
+(other matches of the same competition, other nominees of the same award category). Most 0s:
+footer rows of election tables ("turnout", "majority"), numbers equal by chance (votes, years,
+small integers), placeholders ("abandoned", "upload photo"), homonyms ("alberta"). Check: only
+`judgment` and `suggestion` changed in the file (other 15 fields equal to the pool, by script).
+Waits for Daniel's and Gioia's files (#10, 0 judged so far). Next: F6 slides, then F5.
 
 ### 11 Dec 2026 12:10, Fabio: F3 done, F4 pool rebuilt
 
