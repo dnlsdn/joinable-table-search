@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D6 done (11 Dec): `slides/daniel.md` (6 slides, about 6 min) and `slides/domande-daniel.md` (16 questions); demo rehearsal times posted in #7; next: D7 deck, waits for G5 and F6 (`slides/gioia.md`, `slides/fabio.md` not pushed yet); judgments (#10) when the new pool is pushed; late on the timeline |
-| System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
+| System: index, MergeList, demo | Gioia | G4 done (11 Dec): demo rehearsed on Daniel's laptop and on Gioia's Mac, `docs/demo.md` updated after #12; F3 approved (#10); next: G5 slides (`slides/gioia.md`, due 13:00 for the deck, #13), then the judgments when the new pool is pushed |
 | Dataset statistics, effectiveness | Fabio | F3 waits for approval (#10, 10 Dec); F4 prepared: 415 pairs to judge in `evaluation/judgments/judge-<name>.csv`, to fill as soon as F3 is approved |
 
 ## Contract changes
@@ -24,6 +24,20 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 11 Dec 2026 10:35, Gioia: G4 demo interface (done)
+
+Rehearsal recorded in `docs/demo.md`: Daniel's laptop (class laptop, #7, 10:20) and Gioia's
+Mac, both with `index/full` rebuilt after #12 (here: 550,271 tables, 2,297,528 columns,
+9,161,484 terms, 66.8 s, 295 MB + 396 MB, same counts as Daniel's E3 build). The four demo
+queries give the same postings, candidates and top 10 on both laptops; warm times: Country of
+Martello tower 74,422 postings 2-3 ms (was 14,415 before #12: the flag values "23x15px spain"
+now join every list of countries, top = countries by external debt, overlap 15 of 16);
+male|female 80 postings 0.07-0.2 ms; years 2001-2010 106,843 postings 2.3-3.1 ms; Party of
+Lewisham Deptford 793,545 postings 8.8-10 ms. Script and table updated with these numbers.
+Checks: `./mvnw -q test` 68 tests pass (`DemoServerTest` unchanged); numbers read from the
+page by a script, five runs after a warm-up. Issues: approved F3 in #10 (Gioia's decision).
+`index/sample` rebuilt too (20,807 columns). Next: G5 slides by 13:00 (#13).
 
 ### 11 Dec 2026 10:55, Daniel: D6 slides (done)
 

@@ -87,7 +87,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
   `SearchStats`, and passes Daniel's hand-made tests (D2).
 - [x] **G3 Command line** — done when `jts query` answers a query given as a column key or as a
   list of values, printing the top-k with overlap, header, page and time.
-- [ ] **G4 Demo interface** — done when a minimal web page (JDK built-in HTTP server, no new
+- [x] **G4 Demo interface** — done when a minimal web page (JDK built-in HTTP server, no new
   dependency) lets you pick a table and a column and shows the joinable tables, and
   `docs/demo.md` holds the demo script, rehearsed on the laptop used in class.
 - [ ] **G5 Slides** — done when `slides/gioia.md` holds the challenges and demo slides with
