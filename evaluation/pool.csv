@@ -1,416 +1,414 @@
 pair_id,query_id,stratum,candidate,c_page,c_header,overlap,size,jaccard,rank_plain,rank_filter,rank_jaccard,judges
-P001,Q01,entity,5a708beec868a712fd72bfda#1,Beckenham_(UK_Parliament_constituency),Party,6,8,0.7500,1,1,,daniel
-P002,Q01,entity,5a708beec868a712fd72bfdb#1,Beckenham_(UK_Parliament_constituency),Party,6,10,0.6000,2,2,,daniel
-P003,Q01,entity,5a708beec868a712fd72bfdc#1,Beckenham_(UK_Parliament_constituency),Party,6,8,0.7500,3,3,,gioia
-P004,Q01,entity,5a708beec868a712fd72bfdd#1,Beckenham_(UK_Parliament_constituency),Party,6,9,0.6667,4,4,,fabio
-P005,Q01,entity,5a708beec868a712fd72bfde#1,Beckenham_(UK_Parliament_constituency),Party,6,11,0.5455,5,5,,gioia
-P006,Q01,entity,5a708beec868a712fd72bfdf#1,Beckenham_(UK_Parliament_constituency),Party,6,10,0.6000,6,6,,fabio
-P007,Q01,entity,5a708beec868a712fd72bfe0#1,Beckenham_(UK_Parliament_constituency),Party,6,8,0.7500,7,7,,gioia
-P008,Q01,entity,5a708beec868a712fd72bff2#1,Bromley_and_Chislehurst_(UK_Parliament_constituency),Party,6,8,0.7500,8,8,,fabio
-P009,Q01,entity,5a708beec868a712fd72bff3#1,Bromley_and_Chislehurst_(UK_Parliament_constituency),Party,6,10,0.6000,9,9,,daniel
-P010,Q01,entity,5a708beec868a712fd72bff4#1,Bromley_and_Chislehurst_(UK_Parliament_constituency),Party,6,13,0.4615,10,10,,gioia+daniel
-P011,Q01,entity,5a70930ec868a712fd734fe9#1,Ilford_North_(UK_Parliament_constituency),Party,6,6,1.0000,,,1,daniel+fabio
-P012,Q01,entity,5a7093c3c868a712fd7362af#1,Aldridge-Brownhills_(UK_Parliament_constituency),Party,6,6,1.0000,,,2,fabio+gioia
-P013,Q01,entity,5a7093c3c868a712fd7362b0#1,Aldridge-Brownhills_(UK_Parliament_constituency),Party,6,6,1.0000,,,3,fabio
-P014,Q01,entity,5a709431c868a712fd737116#1,Bosworth_(UK_Parliament_constituency),Party,6,6,1.0000,,,4,fabio
-P015,Q01,entity,5a708beec868a712fd72bff6#1,Bromley_and_Chislehurst_(UK_Parliament_constituency),Party,6,7,0.8571,,,5,gioia
-P016,Q01,entity,5a708bf6c868a712fd72c07b#1,North_Norfolk_(UK_Parliament_constituency),Party,6,7,0.8571,,,6,fabio
-P017,Q01,entity,5a708d94c868a712fd72d944#1,Doug_Henning,Party,6,7,0.8571,,,7,gioia
-P018,Q01,entity,5a7091bfc868a712fd732d51#1,"Eddisbury_by-election,_1999",Party,6,7,0.8571,,,8,gioia+daniel
-P019,Q01,entity,5a7091dcc868a712fd73314b#1,Epsom_and_Ewell_(UK_Parliament_constituency),Party,6,7,0.8571,,,9,daniel
-P020,Q01,entity,5a7091dcc868a712fd73314c#1,Epsom_and_Ewell_(UK_Parliament_constituency),Party,6,7,0.8571,,,10,daniel
-P021,Q02,entity,5a70a135c868a712fd74db77#1,Bristol_North_(UK_Parliament_constituency),Member,2,11,0.1333,1,1,6,fabio
-P022,Q02,entity,5a70a287c868a712fd750128#2,Bristol_North_East_(UK_Parliament_constituency),Candidate,2,6,0.2000,2,2,3,daniel
-P023,Q02,entity,5a70a287c868a712fd750129#2,Bristol_North_East_(UK_Parliament_constituency),Candidate,2,6,0.2000,3,3,4,gioia
-P024,Q02,entity,5a70a287c868a712fd75012a#2,Bristol_North_East_(UK_Parliament_constituency),Candidate,2,5,0.2222,4,4,1,daniel
-P025,Q02,entity,5a70a287c868a712fd75012b#2,Bristol_North_East_(UK_Parliament_constituency),Candidate,2,5,0.2222,5,5,2,daniel+fabio
-P026,Q02,entity,5a70a287c868a712fd75012f#2,Bristol_Central_(UK_Parliament_constituency),Member,2,7,0.1818,6,6,5,fabio
-P027,Q02,entity,5a708a76c868a712fd72a6ff#2,Ann_Widdecombe,,1,4,0.1111,7,7,7,fabio+gioia
-P028,Q02,entity,5a708a88c868a712fd72a82b#2,Clement_Attlee,,1,14,0.0526,8,8,,daniel
-P029,Q02,entity,5a708a93c868a712fd72a932#2,Donald_Dewar,,1,7,0.0833,9,9,,gioia
-P030,Q02,entity,5a708aa6c868a712fd72aa51#2,Gordon_Brown,,1,9,0.0714,10,10,,gioia+daniel
-P031,Q02,entity,5a708b3bc868a712fd72b3e9#2,Junichirō_Koizumi,,1,4,0.1111,,,8,daniel
-P032,Q02,entity,5a708ba0c868a712fd72ba5b#2,Tam_Dalyell,,1,4,0.1111,,,9,daniel
-P033,Q02,entity,5a708babc868a712fd72bb93#2,Nick_Raynsford,,1,4,0.1111,,,10,fabio
-P034,Q03,entity,5a70d524c868a712fd796fd6#1,List_of_filename_extensions_(A–E),Description,16,217,0.0286,1,1,1,gioia+daniel
-P035,Q03,entity,5a70d5dcc868a712fd797f6a#1,List_of_filename_extensions_(M–R),Description,16,339,0.0235,2,2,2,daniel
-P036,Q03,entity,5a70d524c868a712fd796fd7#1,List_of_filename_extensions_(A–E),Description,13,220,0.0230,3,3,3,fabio
-P037,Q03,entity,5a70d5dcc868a712fd797f67#1,List_of_filename_extensions_(M–R),Description,13,229,0.0226,4,4,4,daniel+fabio
-P038,Q03,entity,5a70d5dbc868a712fd797f63#1,List_of_filename_extensions_(S–Z),Description,11,163,0.0215,5,5,5,daniel
-P039,Q03,entity,5a70d5dbc868a712fd797f59#1,List_of_filename_extensions_(F–L),Description,10,117,0.0215,6,6,6,fabio
-P040,Q03,entity,5a70d5dbc868a712fd797f65#1,List_of_filename_extensions_(S–Z),Description,10,119,0.0214,7,7,7,fabio
-P041,Q03,entity,5a70d5dcc868a712fd797f6c#1,List_of_filename_extensions_(M–R),Description,10,131,0.0208,8,8,9,daniel
-P042,Q03,entity,5a70d523c868a712fd796fd5#1,List_of_filename_extensions_(A–E),Description,9,140,0.0184,9,9,10,gioia+daniel
-P043,Q03,entity,5a70d5dcc868a712fd797f69#1,List_of_filename_extensions_(M–R),Description,9,81,0.0209,10,10,8,gioia
-P044,Q04,entity,5a708f2ec868a712fd72f804#1,Paul_Joseph_James_Martin,Candidate,2,5,0.2500,1,1,4,daniel
-P045,Q04,entity,5a7093cfc868a712fd736398#1,Essex_East_(electoral_district),Candidate,2,4,0.2857,2,2,1,gioia
-P046,Q04,entity,5a7093cfc868a712fd736399#1,Essex_East_(electoral_district),Candidate,2,5,0.2500,3,3,5,fabio
-P047,Q04,entity,5a7093cfc868a712fd73639a#1,Essex_East_(electoral_district),Candidate,2,5,0.2500,4,4,6,fabio
-P048,Q04,entity,5a7093cfc868a712fd73639b#1,Essex_East_(electoral_district),Candidate,2,4,0.2857,5,5,2,daniel
-P049,Q04,entity,5a7093cfc868a712fd73639c#1,Essex_East_(electoral_district),Candidate,2,4,0.2857,6,6,3,fabio
-P050,Q04,entity,5a7093cfc868a712fd73639e#1,Essex_East_(electoral_district),Candidate,2,5,0.2500,7,7,7,fabio+gioia
-P051,Q04,entity,5a7093cfc868a712fd73639f#1,Essex_East_(electoral_district),Candidate,2,5,0.2500,8,8,8,daniel+fabio
-P052,Q04,entity,5a708ae7c868a712fd72ae7e#0,R._B._Bennett,Party,1,4,0.1250,9,9,,daniel+fabio
-P053,Q04,entity,5a708ae7c868a712fd72ae7e#1,R._B._Bennett,Candidate,1,4,0.1250,10,10,,daniel
-P054,Q04,entity,5a708ae7c868a712fd72ae7f#0,R._B._Bennett,Party,1,3,0.1429,,,9,fabio+gioia
-P055,Q04,entity,5a708ae7c868a712fd72ae7f#1,R._B._Bennett,Candidate,1,3,0.1429,,,10,fabio
-P056,Q05,entity,5a70afc9c868a712fd764005#2,Electoral_results_for_the_Division_of_Kingsford_Smith,Candidate,5,7,0.6250,1,1,6,fabio
-P057,Q05,entity,5a70baa6c868a712fd771a4f#2,Electoral_results_for_the_Division_of_Watson_(1934–69),Candidate,5,6,0.7143,2,2,1,gioia
-P058,Q05,entity,5a70baa6c868a712fd771a53#2,Electoral_results_for_the_Division_of_Watson_(1934–69),Candidate,5,11,0.4167,3,3,,gioia
-P059,Q05,entity,5a70cc09c868a712fd78984b#2,Electoral_results_for_the_district_of_Kogarah,Candidate,5,7,0.6250,4,4,7,daniel+fabio
-P060,Q05,entity,5a70cc41c868a712fd789ed5#2,Electoral_results_for_the_district_of_Goulburn,Candidate,5,7,0.6250,5,5,8,fabio
-P061,Q05,entity,5a70cc41c868a712fd789ed6#2,Electoral_results_for_the_district_of_Goulburn,Candidate,5,7,0.6250,6,6,9,gioia
-P062,Q05,entity,5a70cc41c868a712fd789ed7#2,Electoral_results_for_the_district_of_Goulburn,Candidate,5,6,0.7143,7,7,2,daniel
-P063,Q05,entity,5a70dfc1c868a712fd7a4d54#2,"Results_of_the_New_South_Wales_state_election,_1965_(A–K)",Candidate,5,7,0.6250,8,8,10,fabio+gioia
-P064,Q05,entity,5a70e0acc868a712fd7a6461#2,"Results_of_the_New_South_Wales_state_election,_1962_(A–K)",Candidate,5,7,0.6250,9,9,,gioia
-P065,Q05,entity,5a70e28dc868a712fd7a9382#2,"Results_of_the_New_South_Wales_state_election,_1956_(A–K)",Candidate,5,6,0.7143,10,10,3,gioia
-P066,Q05,entity,5a70e561c868a712fd7ad914#2,"Results_of_the_New_South_Wales_state_election,_1953_(A–K)",Candidate,5,6,0.7143,,,4,fabio
-P067,Q05,entity,5a70e8d2c868a712fd7b2e14#2,"Results_of_the_New_South_Wales_state_election,_1947_(A-K)",Candidate,5,6,0.7143,,,5,fabio
-P068,Q06,entity,5a70c875c868a712fd784204#2,Bankura_(Vidhan_Sabha_constituency),Candidate,3,10,0.2500,1,1,1,fabio+gioia
-P069,Q06,entity,5a70ab5bc868a712fd75cfa5#1,Barrackpore_(Lok_Sabha_constituency),Party,2,9,0.1667,2,2,,fabio+gioia
-P070,Q06,entity,5a70ab5bc868a712fd75cfa5#2,Barrackpore_(Lok_Sabha_constituency),Candidate,2,13,0.1250,3,3,,fabio
-P071,Q06,entity,5a70abf6c868a712fd75de60#1,Bolpur_(Lok_Sabha_constituency),Party,2,11,0.1429,4,4,,fabio
-P072,Q06,entity,5a70abf6c868a712fd75de60#2,Bolpur_(Lok_Sabha_constituency),Candidate,2,11,0.1429,5,5,,gioia
-P073,Q06,entity,5a70abffc868a712fd75df7a#1,Birbhum_(Lok_Sabha_constituency),Party,2,9,0.1667,6,6,,fabio
-P074,Q06,entity,5a70abffc868a712fd75df7a#2,Birbhum_(Lok_Sabha_constituency),Candidate,2,9,0.1667,7,7,,daniel
-P075,Q06,entity,5a70ac58c868a712fd75e82a#1,Krishnanagar_(Lok_Sabha_constituency),Party,2,11,0.1429,8,8,,daniel
-P076,Q06,entity,5a70ac58c868a712fd75e82a#2,Krishnanagar_(Lok_Sabha_constituency),Candidate,2,11,0.1429,9,9,,daniel
-P077,Q06,entity,5a70afb7c868a712fd763dd8#1,Bankura_(Lok_Sabha_constituency),Party,2,16,0.1053,10,10,,daniel
-P078,Q06,entity,5a70c42dc868a712fd77e9d4#1,Durgapur_Purba_(Vidhan_Sabha_constituency),Party,2,5,0.2500,,,2,gioia
-P079,Q06,entity,5a70c42dc868a712fd77e9d4#2,Durgapur_Purba_(Vidhan_Sabha_constituency),Candidate,2,5,0.2500,,,3,fabio+gioia
-P080,Q06,entity,5a70c522c868a712fd77f79a#1,Nanoor_(Vidhan_Sabha_constituency),Party,2,5,0.2500,,,4,fabio
-P081,Q06,entity,5a70c522c868a712fd77f79a#2,Nanoor_(Vidhan_Sabha_constituency),Candidate,2,5,0.2500,,,5,gioia+daniel
-P082,Q06,entity,5a70b489c868a712fd76aa67#1,Kanthi_(Lok_Sabha_constituency),Party,2,6,0.2222,,,6,daniel
-P083,Q06,entity,5a70b489c868a712fd76aa67#2,Kanthi_(Lok_Sabha_constituency),Candidate,2,6,0.2222,,,7,fabio+gioia
-P084,Q06,entity,5a70c42bc868a712fd77e9aa#1,Raniganj_(Vidhan_Sabha_constituency),Party,2,6,0.2222,,,8,daniel
-P085,Q06,entity,5a70c42bc868a712fd77e9aa#2,Raniganj_(Vidhan_Sabha_constituency),Candidate,2,6,0.2222,,,9,gioia
-P086,Q06,entity,5a70c42bc868a712fd77e9b7#1,Asansol_Dakshin_(Vidhan_Sabha_constituency),Party,2,6,0.2222,,,10,gioia
-P087,Q07,entity,5a708de8c868a712fd72e001#0,Foreign_minister,"Country, territory, partially recognised country or other entity",42,209,0.2010,1,1,,gioia
-P088,Q07,entity,5a7092adc868a712fd73466d#0,Legal_drinking_age,Country/region,42,42,1.0000,2,2,1,daniel+fabio
-P089,Q07,entity,5a7099acc868a712fd741ccc#0,List_of_countries_by_external_debt,Country/Region,42,202,0.2079,3,3,,gioia+daniel
-P090,Q07,entity,5a70abe9c868a712fd75dd14#0,Religions_by_country,Country,42,265,0.1585,4,4,,daniel
-P091,Q07,entity,5a70b341c868a712fd769054#0,List_of_most_recent_executions_by_jurisdiction,Country,42,50,0.8400,5,5,5,daniel
-P092,Q07,entity,5a7093fcc868a712fd7367ce#0,Geography_of_Asia,"Name of region and territory, with flag / Central Asia",41,58,0.6949,6,6,,daniel
-P093,Q07,entity,5a70a98ec868a712fd75a86f#0,Smoking_age,Country,41,41,0.9762,7,7,2,gioia+daniel
-P094,Q07,entity,5a70b6bcc868a712fd76d3f9#0,List_of_countries_by_GDP_growth_1980–2010,Country or Area,41,211,0.1934,8,8,,gioia+daniel
-P095,Q07,entity,5a70d850c868a712fd79bb18#0,List_of_countries_by_population_(United_Nations),Country or area,41,234,0.1745,9,9,,gioia
-P096,Q07,entity,5a70df5ac868a712fd7a4364#1,List_of_currencies_in_Asia,Country or dependency (administrating country),41,60,0.6721,10,10,,fabio
-P097,Q07,entity,5a70a101c868a712fd74d73f#0,FIBA_Asia,Country,40,44,0.8696,,,3,gioia
-P098,Q07,entity,5a70939bc868a712fd735d61#0,Economy_of_Asia,Country,40,45,0.8511,,,4,fabio
-P099,Q07,entity,5a70e2a5c868a712fd7a9652#0,2015_in_association_football,Nation,40,47,0.8163,,,6,gioia
-P100,Q07,entity,5a70e384c868a712fd7aa5bd#0,2016_in_association_football,Nation,40,47,0.8163,,,7,gioia
-P101,Q07,entity,5a70ae2ac868a712fd761688#0,2013_in_association_football,Nation,39,45,0.8125,,,8,gioia
-P102,Q07,entity,5a7090c7c868a712fd731c74#1,Asian_Football_Confederation,Association,39,47,0.7800,,,9,gioia
-P103,Q07,entity,5a7091d0c868a712fd732f3c#0,Geography_of_association_football,Country,39,47,0.7800,,,10,fabio
-P104,Q08,entity,5a70900ac868a712fd73085a#0,Vice-county,County,6,31,0.1935,1,1,8,gioia
-P105,Q08,entity,5a7094fdc868a712fd7384fa#3,List_of_postcode_districts_in_the_United_Kingdom,Former postal county,6,183,0.0328,2,2,,gioia
-P106,Q08,entity,5a709fb1c868a712fd74b471#2,List_of_localities_in_Northern_Ireland_by_population,County,6,8,0.7500,3,3,3,fabio+gioia
-P107,Q08,entity,5a70dbddc868a712fd79efeb#1,History_of_telephone_numbers_in_the_United_Kingdom,Region,6,7,0.8571,4,4,1,daniel
-P108,Q08,entity,5a70e866c868a712fd7b22b1#1,Beer_in_Northern_Ireland,County,6,7,0.8571,5,5,2,daniel
-P109,Q08,entity,5a70c8f5c868a712fd7850f3#3,List_of_former_Royal_Air_Force_stations,County,5,108,0.0459,6,6,,fabio+gioia
-P110,Q08,entity,5a708d79c868a712fd72d72e#1,List_of_airports_in_the_United_Kingdom_and_the_British_Crown_Dependencies,County,4,4,0.6667,7,7,4,daniel
-P111,Q08,entity,5a70cd97c868a712fd78d0ad#2,List_of_settlements_on_the_island_of_Ireland_by_population,County,4,18,0.2000,8,8,7,daniel+fabio
-P112,Q08,entity,5a70d569c868a712fd7975ec#0,List_of_United_Kingdom_by-elections_(1818–32),Constituency,4,145,0.0272,9,9,,gioia
-P113,Q08,entity,5a708c6ec868a712fd72c35e#1,List_of_bridges_in_the_United_Kingdom,County,3,5,0.3750,10,10,6,gioia
-P114,Q08,entity,5a709084c868a712fd731538#2,List_of_prisons_in_the_United_Kingdom,County,3,3,0.5000,,,5,gioia
-P115,Q08,entity,5a708cccc868a712fd72ca90#2,The_Open_Championship,County,1,3,0.1250,,,9,daniel
-P116,Q08,entity,5a70bacbc868a712fd771d44#1,Irish_Sea,County,2,13,0.1176,,,10,fabio
-P117,Q09,entity,5a70df7ac868a712fd7a45a9#2,"Colchester_Borough_Council_election,_2007",Candidate,5,7,0.6250,1,1,1,fabio
-P118,Q09,entity,5a70df88c868a712fd7a4767#2,"Colchester_Borough_Council_election,_2011",Candidate,4,7,0.4444,2,2,2,fabio+gioia
-P119,Q09,entity,5a70e8b6c868a712fd7b2b50#2,"Colchester_Borough_Council_election,_2016",Candidate,4,17,0.2105,3,3,,gioia
-P120,Q09,entity,5a708bf6c868a712fd72c077#1,North_Norfolk_(UK_Parliament_constituency),Party,3,8,0.2727,4,4,,fabio
-P121,Q09,entity,5a708bf6c868a712fd72c077#2,North_Norfolk_(UK_Parliament_constituency),Candidate,3,8,0.2727,5,5,,daniel
-P122,Q09,entity,5a708bf6c868a712fd72c078#1,North_Norfolk_(UK_Parliament_constituency),Party,3,9,0.2500,6,6,,fabio
-P123,Q09,entity,5a708bf6c868a712fd72c078#2,North_Norfolk_(UK_Parliament_constituency),Candidate,3,9,0.2500,7,7,,fabio
-P124,Q09,entity,5a708bf6c868a712fd72c079#1,North_Norfolk_(UK_Parliament_constituency),Party,3,8,0.2727,8,8,,daniel+fabio
-P125,Q09,entity,5a708bf6c868a712fd72c079#2,North_Norfolk_(UK_Parliament_constituency),Candidate,3,8,0.2727,9,9,,fabio
-P126,Q09,entity,5a708d6cc868a712fd72d678#1,Sedgemoor,Party,3,7,0.3000,10,10,5,fabio
-P127,Q09,entity,5a7095bbc868a712fd73a403#1,North_Devon_(UK_Parliament_constituency),Party,3,6,0.3333,,,3,daniel
-P128,Q09,entity,5a7095bbc868a712fd73a403#2,North_Devon_(UK_Parliament_constituency),Candidate,3,6,0.3333,,,4,gioia
-P129,Q09,entity,5a708ddec868a712fd72df1e#1,Sheffield_Hallam_(UK_Parliament_constituency),Party,3,7,0.3000,,,6,gioia
-P130,Q09,entity,5a708ddec868a712fd72df1e#2,Sheffield_Hallam_(UK_Parliament_constituency),Candidate,3,7,0.3000,,,7,gioia
-P131,Q09,entity,5a709311c868a712fd735065#1,Cheadle_(UK_Parliament_constituency),Party,3,7,0.3000,,,8,daniel
-P132,Q09,entity,5a709311c868a712fd735065#2,Cheadle_(UK_Parliament_constituency),Candidate,3,7,0.3000,,,9,daniel+fabio
-P133,Q09,entity,5a7094f0c868a712fd73831d#1,Caithness_and_Sutherland_(UK_Parliament_constituency),Party,3,7,0.3000,,,10,gioia
-P134,Q10,entity,5a70e9a9c868a712fd7b4219#0,1965_Texas_A&M_Aggies_football_team,Opponent,5,10,0.3125,1,1,1,gioia
-P135,Q10,entity,5a70b60cc868a712fd76c920#0,1989_Houston_Cougars_football_team,Opponent,4,11,0.2222,2,2,7,daniel
-P136,Q10,entity,5a70bab0c868a712fd771b8d#0,1993_Texas_A&M_Aggies_football_team,Opponent,4,12,0.2105,3,3,10,daniel
-P137,Q10,entity,5a70bc0ac868a712fd77351c#0,1976_Baylor_Bears_football_team,Opponent,4,11,0.2222,4,4,8,gioia
-P138,Q10,entity,5a70bd29c868a712fd774c13#0,"Texas_Tech_Red_Raiders_football,_1925–80",Opponent,4,10,0.2353,5,5,2,daniel
-P139,Q10,entity,5a70e90fc868a712fd7b34f7#0,1967_Texas_A&M_Aggies_football_team,Opponent,4,11,0.2222,6,6,9,daniel
-P140,Q10,entity,5a70e99fc868a712fd7b414f#0,1953_Texas_A&M_Aggies_football_team,Opponent,4,10,0.2353,7,7,3,daniel
-P141,Q10,entity,5a70e99fc868a712fd7b4153#0,1959_Texas_A&M_Aggies_football_team,Opponent,4,10,0.2353,8,8,4,gioia
-P142,Q10,entity,5a70e99fc868a712fd7b4157#0,1961_Texas_A&M_Aggies_football_team,Opponent,4,10,0.2353,9,9,5,gioia+daniel
-P143,Q10,entity,5a70e99fc868a712fd7b4158#0,1963_Texas_A&M_Aggies_football_team,Opponent,4,10,0.2353,10,10,6,gioia
-P144,Q11,categorical,5a70bf03c868a712fd77760d#0,Diego_Colorado,Competition,6,11,0.5455,1,1,5,daniel
-P145,Q11,categorical,5a709f73c868a712fd74ae60#0,Marieta_Riera,Competition,5,8,0.5556,2,2,2,gioia
-P146,Q11,categorical,5a70a09dc868a712fd74cded#0,Rosa_Rodríguez,Competition,5,17,0.2778,3,3,,gioia
-P147,Q11,categorical,5a70a0b1c868a712fd74d086#0,Gilmar_Mayo,Competition,5,9,0.5000,4,4,6,fabio
-P148,Q11,categorical,5a70a0fbc868a712fd74d6ee#0,Paulo_Villar,Competition,5,11,0.4167,5,5,,daniel
-P149,Q11,categorical,5a70ab9cc868a712fd75d512#0,Caterine_Ibargüen,Competition,5,18,0.2632,6,6,,daniel+fabio
-P150,Q11,categorical,5a70ae2fc868a712fd76176c#0,Bertha_Sánchez,Competition,5,9,0.5000,7,7,7,daniel
-P151,Q11,categorical,5a70b1f0c868a712fd76709c#0,Zuleima_Araméndiz,Competition,5,14,0.3333,8,8,,fabio+gioia
-P152,Q11,categorical,5a70b384c868a712fd769571#0,Daniel_Grueso,Competition,5,12,0.3846,9,9,,fabio
-P153,Q11,categorical,5a70b3cbc868a712fd769ca2#0,Yomara_Hinestroza,Competition,5,15,0.3125,10,10,,daniel
-P154,Q11,categorical,5a70b6c2c868a712fd76d440#0,Noraldo_Palacios,Competition,4,5,0.5714,,,1,gioia
-P155,Q11,categorical,5a70bf5ac868a712fd777cfb#0,Luz_Dary_Castro,Competition,5,8,0.5556,,,3,gioia
-P156,Q11,categorical,5a70e76fc868a712fd7b089a#0,Yosiri_Urrutia,Competition,5,8,0.5556,,,4,gioia
-P157,Q11,categorical,5a70b9b3c868a712fd77068a#0,Aldo_Bello,Competition,5,9,0.5000,,,8,gioia
-P158,Q11,categorical,5a70d01bc868a712fd790aeb#0,Manuel_Fuenmayor,Competition,5,9,0.5000,,,9,gioia
-P159,Q11,categorical,5a70b531c868a712fd76b796#0,Néstor_Nieves,Competition,5,10,0.4545,,,10,gioia
-P160,Q12,categorical,5a7091a7c868a712fd732aa4#1,Giovanni_Ribisi,Role,1,51,0.0175,1,1,,daniel+fabio
-P161,Q12,categorical,5a7093d0c868a712fd7363be#1,Ted_Hendricks_Award,Winner,1,13,0.0526,2,2,,daniel
-P162,Q12,categorical,5a7094d6c868a712fd73805e#1,List_of_Charmed_episodes,Directed by,1,13,0.0526,3,3,,gioia+daniel
-P163,Q12,categorical,5a7094d6c868a712fd73805f#1,List_of_Charmed_episodes,Directed by,1,15,0.0476,4,4,,daniel
-P164,Q12,categorical,5a709539c868a712fd738cc3#2,List_of_Monk_episodes,Directed by,1,11,0.0588,5,5,,fabio
-P165,Q12,categorical,5a709964c868a712fd74153f#1,Smallville_(season_1),Directed by,1,15,0.0476,6,6,,gioia
-P166,Q12,categorical,5a7099eec868a712fd7422a9#1,List_of_Commander_in_Chief_episodes,Directed by,1,13,0.0526,7,7,,gioia+daniel
-P167,Q12,categorical,5a709e39c868a712fd748f0f#0,List_of_Weeds_episodes,Directed by,1,6,0.0833,8,8,5,daniel
-P168,Q12,categorical,5a709e86c868a712fd749632#1,List_of_Smallville_episodes,Directed by,1,15,0.0476,9,9,,fabio
-P169,Q12,categorical,5a70a0cfc868a712fd74d29b#1,List_of_Supernatural_episodes,Directed by,1,14,0.0500,10,10,,gioia
-P170,Q12,categorical,5a70b848c868a712fd76eb7e#0,Louisiana_Tech_Lady_Techsters_basketball,Name,1,4,0.1000,,,1,daniel
-P171,Q12,categorical,5a70a1d7c868a712fd74f193#1,1997_WNBA_season,Winner,1,5,0.0909,,,2,gioia
-P172,Q12,categorical,5a70d7e0c868a712fd79b181#2,"Northamptonshire_County_Council_election,_2013",Candidate,1,5,0.0909,,,3,daniel
-P173,Q12,categorical,5a70ebbbc868a712fd7b7a62#1,2016–17_Fleetwood_Town_F.C._season,Name,1,5,0.0909,,,4,gioia+daniel
-P174,Q12,categorical,5a70cbedc868a712fd7895dd#0,Weeds_(season_2),Directed by,1,6,0.0833,,,6,daniel
-P175,Q12,categorical,5a70eb41c868a712fd7b688a#1,"Daventry_District_Council_election,_2016",Candidate,1,6,0.0833,,,7,daniel+fabio
-P176,Q12,categorical,5a70ab9fc868a712fd75d55a#1,1998_WNBA_season,Winner,1,7,0.0769,,,8,daniel
-P177,Q12,categorical,5a70ba79c868a712fd77154f#2,"Northamptonshire_County_Council_election,_2009",Candidate,1,7,0.0769,,,9,gioia
-P178,Q12,categorical,5a70acc4c868a712fd75f347#0,2008_St._Louis_Rams_season,Player,1,8,0.0714,,,10,fabio
-P179,Q13,categorical,5a70a0e9c868a712fd74d51f#3,2006_Penn_State_Nittany_Lions_football_team,TV,5,6,0.8333,1,1,9,gioia
-P180,Q13,categorical,5a70a152c868a712fd74dfaf#3,2006_Minnesota_Golden_Gophers_football_team,TV,5,8,0.6250,2,2,,fabio
-P181,Q13,categorical,5a70a273c868a712fd74ff48#3,2006_Purdue_Boilermakers_football_team,TV,5,8,0.6250,3,3,,fabio
-P182,Q13,categorical,5a70a396c868a712fd751f30#3,2006_Louisville_Cardinals_football_team,TV,5,8,0.6250,4,4,,fabio
-P183,Q13,categorical,5a70a522c868a712fd75476f#3,2005_Penn_State_Nittany_Lions_football_team,TV,5,5,1.0000,5,5,1,daniel
-P184,Q13,categorical,5a70a56cc868a712fd754e17#3,2006_Wisconsin_Badgers_football_team,TV,5,6,0.8333,6,6,10,daniel
-P185,Q13,categorical,5a70a596c868a712fd75513c#3,2006_Iowa_Hawkeyes_football_team,TV,5,5,1.0000,7,7,2,daniel
-P186,Q13,categorical,5a70a8a3c868a712fd759038#3,2007_South_Florida_Bulls_football_team,TV,5,7,0.7143,8,8,,fabio+gioia
-P187,Q13,categorical,5a70ab33c868a712fd75cc35#3,2005_Louisville_Cardinals_football_team,TV,5,7,0.7143,9,9,,fabio
-P188,Q13,categorical,5a70ac94c868a712fd75edfb#3,2007_Connecticut_Huskies_football_team,TV,5,5,1.0000,10,10,3,gioia
-P189,Q13,categorical,5a70b574c868a712fd76bdcd#3,2007_Rutgers_Scarlet_Knights_football_team,TV,5,5,1.0000,,,4,daniel
-P190,Q13,categorical,5a70bbbcc868a712fd772fc2#3,2006_Michigan_State_Spartans_football_team,TV,5,5,1.0000,,,5,gioia
-P191,Q13,categorical,5a70bd18c868a712fd774a95#3,2005_Iowa_Hawkeyes_football_team,TV,5,5,1.0000,,,6,gioia
-P192,Q13,categorical,5a70bf99c868a712fd778243#3,2010_West_Virginia_Mountaineers_football_team,TV,5,5,1.0000,,,7,gioia
-P193,Q13,categorical,5a70c3a2c868a712fd77dbe0#2,2005_Connecticut_Huskies_football_team,TV,5,5,1.0000,,,8,fabio
-P194,Q14,categorical,5a70ac81c868a712fd75ec88#0,2006–07_Real_Madrid_C.F._season,P,9,13,0.6923,1,1,,fabio
-P195,Q14,categorical,5a70b385c868a712fd769578#0,2008–09_FC_Schalke_04_season,P,9,13,0.6923,2,2,,gioia
-P196,Q14,categorical,5a70c5c3c868a712fd780582#1,2011_Vancouver_Whitecaps_FC_season,Position,9,10,0.9000,3,3,2,gioia
-P197,Q14,categorical,5a70c996c868a712fd78624e#1,2011–12_Reading_F.C._season,Position,9,10,0.9000,4,4,3,gioia
-P198,Q14,categorical,5a70ca5ec868a712fd787664#0,2011–12_Athletic_Bilbao_season,P,9,14,0.6429,5,5,,daniel
-P199,Q14,categorical,5a70cb0ec868a712fd788485#2,2012_Vancouver_Whitecaps_FC_season,Position,9,10,0.9000,6,6,4,daniel+fabio
-P200,Q14,categorical,5a70cf97c868a712fd78fdfe#1,2012–13_Reading_F.C._season,Position,9,9,1.0000,7,7,1,daniel
-P201,Q14,categorical,5a70d135c868a712fd791556#1,2011–12_A.C._Siena_season,Position,9,11,0.8182,8,8,,fabio
-P202,Q14,categorical,5a70d7d2c868a712fd79b015#0,2013–14_S.L._Benfica_season,P,9,10,0.9000,9,9,5,gioia
-P203,Q14,categorical,5a70d7f5c868a712fd79b35b#0,2013–14_Panionios_G.S.S._season,P,9,14,0.6429,10,10,,gioia
-P204,Q14,categorical,5a70d877c868a712fd79be3e#1,2013–14_Oldham_Athletic_A.F.C._season,Position,9,10,0.9000,,,6,gioia
-P205,Q14,categorical,5a70df04c868a712fd7a3a25#1,2014–15_Reading_F.C._season,Position,9,10,0.9000,,,7,fabio
-P206,Q14,categorical,5a70e28dc868a712fd7a9390#0,2015_Djurgårdens_IF_season,P,9,10,0.9000,,,8,fabio
-P207,Q14,categorical,5a70e532c868a712fd7ad396#1,2015–16_Reading_F.C._season,Position,9,10,0.9000,,,9,gioia
-P208,Q14,categorical,5a70c5c3c868a712fd780585#0,2011_Vancouver_Whitecaps_FC_season,Pos,8,8,0.8889,,,10,daniel
-P209,Q15,categorical,5a70900cc868a712fd730895#1,Pete_Carroll,Team,3,3,0.6000,1,1,1,daniel
-P210,Q15,categorical,5a70907ac868a712fd731464#1,Kevin_O'Neill_(basketball),Team,3,11,0.2308,2,2,,gioia
-P211,Q15,categorical,5a709426c868a712fd737014#1,Michael_Cooper,Team,3,3,0.6000,3,3,2,daniel
-P212,Q15,categorical,5a7098acc868a712fd740467#1,Steve_Sarkisian,Team,3,5,0.4286,4,4,7,fabio
-P213,Q15,categorical,5a709937c868a712fd74107a#1,John_McKay_(American_football),Team,3,3,0.6000,5,5,3,daniel
-P214,Q15,categorical,5a709b20c868a712fd7446e6#1,Paul_Hackett_(American_football),,3,6,0.3750,6,6,,fabio
-P215,Q15,categorical,5a709b45c868a712fd744a05#1,Howard_Jones_(American_football_coach),Team,3,13,0.2000,7,7,,daniel
-P216,Q15,categorical,5a709b52c868a712fd744ba9#1,Ron_Meyer,Team,3,5,0.4286,8,8,8,fabio
-P217,Q15,categorical,5a709b56c868a712fd744bfd#1,Lon_Kruger,Team,3,13,0.2000,9,9,,daniel
-P218,Q15,categorical,5a709bf8c868a712fd745ccd#1,Lane_Kiffin,Team,3,5,0.4286,10,10,9,gioia
-P219,Q15,categorical,5a70a025c868a712fd74c43c#1,Jess_Hill,Team,3,3,0.6000,,,4,daniel
-P220,Q15,categorical,5a70c896c868a712fd78464e#1,Dave_Rice_(basketball),Team,3,3,0.6000,,,5,gioia
-P221,Q15,categorical,5a70dc3bc868a712fd79f926#1,Clay_Helton,Team,3,3,0.6000,,,6,gioia
-P222,Q15,categorical,5a70a087c868a712fd74cc1b#1,Ted_Tollner,Team,3,5,0.4286,,,10,fabio
-P223,Q16,categorical,5a70b75dc868a712fd76dc5f#0,List_of_Pixar_awards_and_nominations_(feature_films),Association,5,34,0.1389,1,1,,daniel
+P001,Q01,entity,5a70acd4c868a712fd75f56e#1,2007–08_Texas_A&M_Aggies_men's_basketball_team,Opponent,11,38,0.1803,1,1,2,gioia
+P002,Q01,entity,5a70ba20c868a712fd770e42#1,2009–10_Baylor_Lady_Bears_basketball_team,Opponent,11,35,0.1897,2,2,1,gioia
+P003,Q01,entity,5a70b56fc868a712fd76bd16#1,2008–09_Oklahoma_Sooners_men's_basketball_team,Opponent,10,36,0.1667,3,3,3,gioia
+P004,Q01,entity,5a70c62dc868a712fd7810a5#1,2010–11_Baylor_Bears_basketball_team,Opponent,9,32,0.1579,4,4,4,gioia
+P005,Q01,entity,5a70d3e2c868a712fd794e34#3,List_of_NCAA_Division_I_basketball_arenas,Team,9,351,0.0239,5,5,,fabio
+P006,Q01,entity,5a70ec74c868a712fd7b9243#1,2016–17_Baylor_Lady_Bears_basketball_team,Opponent,9,33,0.1552,6,6,6,daniel
+P007,Q01,entity,5a70a6bbc868a712fd75680a#0,NCAA_Men's_Division_I_Tournament_bids_by_school,School,8,316,0.0234,7,7,,gioia
+P008,Q01,entity,5a70a6f1c868a712fd756c31#0,NCAA_Women's_Division_I_Tournament_bids_by_school,School,8,274,0.0267,8,8,,gioia
+P009,Q01,entity,5a70c637c868a712fd78113e#1,2011–12_Kansas_Jayhawks_men's_basketball_team,Opponent,8,41,0.1194,9,9,,gioia
+P010,Q01,entity,5a70cc21c868a712fd789b1a#1,2011–12_Texas_Longhorns_men's_basketball_team,Opponent,8,34,0.1333,10,10,,gioia+daniel
+P011,Q01,entity,5a70d3cac868a712fd794b66#1,2012–13_Big_12_Conference_men's_basketball_season,Opponent,7,18,0.1556,,,5,daniel+fabio
+P012,Q01,entity,5a70d3c9c868a712fd794b5d#1,2012–13_Big_12_Conference_men's_basketball_season,Opponent,7,19,0.1522,,,7,fabio+gioia
+P013,Q01,entity,5a70d3cac868a712fd794b63#1,2012–13_Big_12_Conference_men's_basketball_season,Opponent,7,19,0.1522,,,8,gioia
+P014,Q01,entity,5a70d3cac868a712fd794b64#1,2012–13_Big_12_Conference_men's_basketball_season,Opponent,7,19,0.1522,,,9,gioia
+P015,Q01,entity,5a70ec86c868a712fd7b945d#1,2016–17_Texas_Longhorns_men's_basketball_team,Opponent,8,33,0.1356,,,10,fabio
+P016,Q02,entity,5a70cd08c868a712fd78bb17#0,List_of_songs_recorded_by_f(x),Album / EP /Single,2,12,0.1000,1,1,4,gioia
+P017,Q02,entity,5a70cd08c868a712fd78bb19#0,List_of_songs_recorded_by_f(x),Album / EP / Single,2,6,0.1429,2,2,1,daniel
+P018,Q02,entity,5a70cd08c868a712fd78bb1a#1,List_of_songs_recorded_by_f(x),Album / EP / Single,2,6,0.1429,3,3,2,fabio+gioia
+P019,Q02,entity,5a70cd08c868a712fd78bb1c#0,List_of_songs_recorded_by_f(x),Album / EP / Single,2,11,0.1053,4,4,3,gioia
+P020,Q02,entity,5a70d4f9c868a712fd796b07#2,List_of_songs_written_by_Kenzie,Album Name,2,77,0.0235,5,5,,gioia
+P021,Q02,entity,5a70e92bc868a712fd7b37e3#0,2016_in_South_Korean_music,Single / Album,2,224,0.0086,6,6,,daniel
+P022,Q02,entity,5a708abfc868a712fd72abe9#2,List_of_Latin_words_with_English_derivatives,Meaning,1,622,0.0016,7,7,,gioia
+P023,Q02,entity,5a708cb3c868a712fd72c80b#0,2000_in_film,Title,1,35,0.0227,8,8,,daniel
+P024,Q02,entity,5a708cdcc868a712fd72cbe8#0,Kathleen_Turner,Title,1,36,0.0222,9,9,,fabio
+P025,Q02,entity,5a708d2ec868a712fd72d155#0,Minnie_Driver,Title,1,40,0.0204,10,10,,gioia+daniel
+P026,Q02,entity,5a70966fc868a712fd73cf99#11,Mandy_Smith,Album,1,2,0.0909,,,5,daniel
+P027,Q02,entity,5a70d834c868a712fd79b8bd#4,Flavel_&_Neto,Album,1,2,0.0909,,,6,fabio+gioia
+P028,Q02,entity,5a70bdc5c868a712fd775b7b#2,Daesung,Album,1,3,0.0833,,,7,gioia
+P029,Q02,entity,5a70bffec868a712fd778b63#3,Salyu_discography,Album,1,3,0.0833,,,8,fabio
+P030,Q02,entity,5a70d4b5c868a712fd7964b8#4,David_Carreira,Album,1,3,0.0833,,,9,fabio+gioia
+P031,Q02,entity,5a7094efc868a712fd7382dd#3,Hum_(band),Album,1,4,0.0769,,,10,gioia
+P032,Q03,entity,5a70a40ec868a712fd752be0#0,List_of_Leonese_consorts,Name,7,9,0.7778,1,1,1,daniel
+P033,Q03,entity,5a70a262c868a712fd74fd3f#0,List_of_mountains_of_Alberta,Peak,2,194,0.0101,2,2,,daniel
+P034,Q03,entity,5a70ae73c868a712fd761d79#0,List_of_United_States_hurricanes,Name,2,25,0.0667,3,3,,fabio+gioia
+P035,Q03,entity,5a70b7d6c868a712fd76e3ab#0,List_of_Aragonese_consorts,Name,2,11,0.1250,4,4,2,daniel
+P036,Q03,entity,5a70d680c868a712fd798e43#2,Obie_Award_for_Distinguished_Performance_by_an_Actress,Character,2,17,0.0909,5,5,10,gioia
+P037,Q03,entity,5a708a7dc868a712fd72a781#1,Blythe_Danner,Role,1,44,0.0200,6,6,,gioia+daniel
+P038,Q03,entity,5a708a82c868a712fd72a7ec#0,Demographics_of_Canada,Province/territory,1,14,0.0500,7,7,,daniel
+P039,Q03,entity,5a708a82c868a712fd72a7ee#0,Demographics_of_Canada,Province/territory,1,14,0.0500,8,8,,gioia
+P040,Q03,entity,5a708b62c868a712fd72b5de#1,List_of_counties_in_Nebraska,County seat,1,93,0.0101,9,9,,fabio
+P041,Q03,entity,5a708be9c868a712fd72bf9d#2,"Barber_County,_Kansas",Population center,1,7,0.0769,10,10,,fabio
+P042,Q03,entity,5a708f64c868a712fd72fc99#1,Scotties_Tournament_of_Hearts,Winning Locale,1,2,0.1250,,,3,daniel+fabio
+P043,Q03,entity,5a708f80c868a712fd72fe84#1,Tim_Hortons_Brier,Winning province,1,2,0.1250,,,4,fabio
+P044,Q03,entity,5a708f80c868a712fd72fe85#1,Tim_Hortons_Brier,Winning province,1,3,0.1111,,,5,daniel
+P045,Q03,entity,5a7092fac868a712fd734df4#1,Naucalpan,State/Province,1,3,0.1111,,,6,daniel
+P046,Q03,entity,5a708f64c868a712fd72fc9c#3,Scotties_Tournament_of_Hearts,Finalist Locale,1,4,0.1000,,,7,daniel
+P047,Q03,entity,5a708f80c868a712fd72fe84#3,Tim_Hortons_Brier,Finalist province,1,4,0.1000,,,8,daniel
+P048,Q03,entity,5a7092c2c868a712fd7347e1#1,List_of_World_War_II_prisoner-of-war_camps_in_Canada,Province,1,4,0.1000,,,9,fabio
+P049,Q04,entity,5a70e54bc868a712fd7ad6f0#2,"Wychavon_District_Council_election,_2007",Candidate,5,13,0.2632,1,1,2,daniel
+P050,Q04,entity,5a70e5b9c868a712fd7ae137#2,"Wychavon_District_Council_election,_2015",Candidate,5,12,0.2778,2,2,1,gioia+daniel
+P051,Q04,entity,5a70e544c868a712fd7ad626#2,"Wychavon_District_Council_election,_2003",Candidate,4,13,0.2000,3,3,,daniel+fabio
+P052,Q04,entity,5a709617c868a712fd73c226#2,Kingston_and_Surbiton_(UK_Parliament_constituency),Candidate,3,10,0.1667,4,4,,fabio+gioia
+P053,Q04,entity,5a709fc5c868a712fd74b5e2#1,"Barnet_London_Borough_Council_election,_2006",Party,3,7,0.2000,5,5,,fabio
+P054,Q04,entity,5a709fc5c868a712fd74b5e2#2,"Barnet_London_Borough_Council_election,_2006",Candidate,3,13,0.1429,6,6,,gioia+daniel
+P055,Q04,entity,5a70a853c868a712fd75887b#1,"Fylde_Borough_Council_election,_2007",Party,3,7,0.2000,7,7,,daniel
+P056,Q04,entity,5a70a853c868a712fd75887b#2,"Fylde_Borough_Council_election,_2007",Candidate,3,10,0.1667,8,8,,fabio
+P057,Q04,entity,5a70a894c868a712fd758ef1#1,"Northampton_Borough_Council_election,_2007",Party,3,8,0.1875,9,9,,fabio
+P058,Q04,entity,5a70a894c868a712fd758ef1#2,"Northampton_Borough_Council_election,_2007",Candidate,3,11,0.1579,10,10,,daniel
+P059,Q04,entity,5a70ab65c868a712fd75d097#1,"Epping_Forest_District_Council_election,_2006",Party,3,5,0.2308,,,3,gioia+daniel
+P060,Q04,entity,5a70cae0c868a712fd7880b4#1,"North_Devon_District_Council_election,_2007",Party,3,5,0.2308,,,4,gioia
+P061,Q04,entity,5a70cb72c868a712fd788bd8#1,"East_Hampshire_District_Council_election,_2007",Party,3,5,0.2308,,,5,fabio
+P062,Q04,entity,5a70ab63c868a712fd75d07b#1,"Epping_Forest_District_Council_election,_2004",Party,3,6,0.2143,,,6,gioia
+P063,Q04,entity,5a70b01fc868a712fd764790#1,"Babergh_District_Council_election,_2011",Party,3,6,0.2143,,,7,daniel+fabio
+P064,Q04,entity,5a70c4c2c868a712fd77f152#1,"High_Peak_Borough_Council_election,_1999",Party,3,6,0.2143,,,8,daniel
+P065,Q04,entity,5a70c60fc868a712fd780d22#1,"Windsor_and_Maidenhead_Borough_Council_election,_2007",Party,3,6,0.2143,,,9,gioia
+P066,Q04,entity,5a70c91bc868a712fd785530#1,"Blackpool_Borough_Council_election,_2011",Party,3,6,0.2143,,,10,fabio
+P067,Q05,entity,5a70ce68c868a712fd78e3db#0,Ultimate_Challenge_MMA,Event,6,58,0.0857,1,1,4,fabio
+P068,Q05,entity,5a70a0efc868a712fd74d5ac#1,Brad_Pickett,Event,4,37,0.0784,2,2,7,daniel+fabio
+P069,Q05,entity,5a70e66dc868a712fd7af00a#0,2009_in_Ultimate_Challenge_MMA,Event,4,8,0.1818,3,3,1,fabio+gioia
+P070,Q05,entity,5a70bd45c868a712fd774f3d#1,Gunnar_Nelson_(fighter),Event,3,18,0.0909,4,4,3,fabio
+P071,Q05,entity,5a70d103c868a712fd7910ee#1,Andy_Ogle,Event,3,15,0.1000,5,5,2,daniel
+P072,Q05,entity,5a70d2e1c868a712fd793746#1,Phil_Harris_(fighter),Event,3,32,0.0638,6,6,,daniel
+P073,Q05,entity,5a70a141c868a712fd74ddea#1,Melvin_Guillard,Event,2,51,0.0299,7,7,,fabio
+P074,Q05,entity,5a70b336c868a712fd768f34#1,Cyrille_Diabaté,Event,2,30,0.0435,8,8,,gioia
+P075,Q05,entity,5a70b644c868a712fd76cca6#1,Stefan_Struve,Event,2,35,0.0392,9,9,,daniel
+P076,Q05,entity,5a70b6e4c868a712fd76d676#0,List_of_UFC_bonus_award_recipients,Event,2,305,0.0062,10,10,,daniel
+P077,Q05,entity,5a70e7bdc868a712fd7b0fca#0,2010_in_Ultimate_Challenge_MMA,Event,2,8,0.0833,,,5,daniel
+P078,Q05,entity,5a70ecf8c868a712fd7ba193#1,Damian_Stasiak,Event,2,9,0.0800,,,6,gioia
+P079,Q05,entity,5a70d49fc868a712fd796290#1,Brad_Scott_(fighter),Event,2,11,0.0741,,,8,daniel+fabio
+P080,Q05,entity,5a70db3dc868a712fd79e2ea#1,Luke_Barnatt,Event,2,14,0.0667,,,9,gioia
+P081,Q05,entity,5a70e501c868a712fd7acdab#1,Leon_Edwards,Event,2,15,0.0645,,,10,fabio+gioia
+P082,Q06,entity,5a708af2c868a712fd72af30#2,Semi-Automatic_Ground_Environment,Blockhouse use,1,4,0.1111,1,1,8,fabio
+P083,Q06,entity,5a708b73c868a712fd72b724#0,Raymond_Burr,Title,1,73,0.0128,2,2,,daniel+fabio
+P084,Q06,entity,5a708e59c868a712fd72e8a1#0,Mimi_Rogers,Film,1,102,0.0093,3,3,,fabio
+P085,Q06,entity,5a708f50c868a712fd72fb24#5,List_of_closed_railway_stations_in_Melbourne,Current status,1,29,0.0294,4,4,,fabio
+P086,Q06,entity,5a70913cc868a712fd73224a#2,List_of_ancient_Greek_cities,,1,40,0.0222,5,5,,daniel
+P087,Q06,entity,5a70913cc868a712fd73224b#2,List_of_ancient_Greek_cities,,1,9,0.0714,6,6,,fabio
+P088,Q06,entity,5a70913cc868a712fd73224c#2,List_of_ancient_Greek_cities,,1,12,0.0588,7,7,,gioia+daniel
+P089,Q06,entity,5a70913cc868a712fd73224d#2,List_of_ancient_Greek_cities,,1,5,0.1000,8,8,10,fabio+gioia
+P090,Q06,entity,5a70913cc868a712fd73224f#2,List_of_ancient_Greek_cities,,1,9,0.0714,9,9,,daniel
+P091,Q06,entity,5a70913cc868a712fd732250#2,List_of_ancient_Greek_cities,,1,18,0.0435,10,10,,gioia
+P092,Q06,entity,5a7096b3c868a712fd73d5d4#0,WCW_Cruiserweight_Tag_Team_Championship,Wrestler,1,3,0.1250,,,1,gioia
+P093,Q06,entity,5a709d29c868a712fd7476fe#1,Honduran_Supercup,Champion,1,3,0.1250,,,2,fabio+gioia
+P094,Q06,entity,5a709d29c868a712fd7476fe#2,Honduran_Supercup,Runners-up,1,3,0.1250,,,3,gioia+daniel
+P095,Q06,entity,5a70a19dc868a712fd74eba8#0,NWA_Tennessee_Heavyweight_Championship,Wrestler,1,3,0.1250,,,4,gioia
+P096,Q06,entity,5a70b124c868a712fd76605a#2,Titwood,Winner,1,3,0.1250,,,5,daniel
+P097,Q06,entity,5a70b8fdc868a712fd76f876#0,IWRG_Intercontinental_Women's_Championship,Champion,1,3,0.1250,,,6,daniel
+P098,Q06,entity,5a70be2dc868a712fd77647e#1,Jay_Park,Nominated work,1,3,0.1250,,,7,daniel
+P099,Q06,entity,5a70a51cc868a712fd7546da#3,List_of_crossings_of_the_James_River_(Virginia),Notes,1,4,0.1111,,,9,daniel
+P100,Q07,entity,5a70d2dbc868a712fd7936d3#0,"List_of_members_of_the_Løgting,_2004–08",Name,24,32,0.6000,1,1,1,fabio
+P101,Q07,entity,5a70d2dbc868a712fd7936bf#0,"List_of_members_of_the_Løgting,_2008–11",Name,17,33,0.3542,2,2,2,gioia
+P102,Q07,entity,5a70d536c868a712fd79722f#0,"List_of_members_of_the_Løgting,_2011–15",Name,13,33,0.2500,3,3,3,daniel
+P103,Q07,entity,5a70d692c868a712fd798fd5#0,"List_of_members_of_the_Løgting,_1994–98",Name,12,32,0.2308,4,4,4,daniel
+P104,Q07,entity,5a70e79ac868a712fd7b0ccd#0,"List_of_members_of_the_Løgting,_2015–19",Name,12,33,0.2264,5,5,5,fabio
+P105,Q07,entity,5a70d6cdc868a712fd799525#0,"List_of_members_of_the_Løgting,_1990–94",Name,9,32,0.1636,6,6,7,fabio
+P106,Q07,entity,5a70dac7c868a712fd79daf9#0,List_of_Faroese_members_of_the_Folketing,Name,8,19,0.1860,7,7,6,daniel+fabio
+P107,Q07,entity,5a70dd7cc868a712fd7a1762#0,"List_of_members_of_the_Løgting,_1988–90",Name,8,32,0.1429,8,8,9,gioia
+P108,Q07,entity,5a70dd84c868a712fd7a182e#1,Cabinet_of_Anfinn_Kallsberg_II,Minister,6,12,0.1579,9,9,8,fabio
+P109,Q07,entity,5a70dd87c868a712fd7a1893#0,"List_of_members_of_the_Løgting,_1984–88",Name,6,31,0.1053,10,10,,daniel+fabio
+P110,Q07,entity,5a70dd76c868a712fd7a16bc#1,Cabinet_of_Jóannes_Eidesgaard_I,Minister,5,12,0.1282,,,10,daniel
+P111,Q08,entity,5a70b269c868a712fd767e85#0,2008–09_Montenegrin_First_League,,13,13,1.0000,1,1,1,fabio+gioia
+P112,Q08,entity,5a70bb54c868a712fd77272a#0,2009–10_Montenegrin_First_League,,11,13,0.7333,2,2,2,daniel
+P113,Q08,entity,5a70bb54c868a712fd77272b#0,2009–10_Montenegrin_First_League,,11,13,0.7333,3,3,3,daniel
+P114,Q08,entity,5a70c326c868a712fd77d3f9#0,2010–11_Montenegrin_First_League,,10,13,0.6250,4,4,4,fabio
+P115,Q08,entity,5a70c326c868a712fd77d3fa#0,2010–11_Montenegrin_First_League,,10,13,0.6250,5,5,5,fabio
+P116,Q08,entity,5a70cacac868a712fd787e80#0,2011–12_Montenegrin_First_League,,10,13,0.6250,6,6,6,daniel
+P117,Q08,entity,5a70cacac868a712fd787e81#0,2011–12_Montenegrin_First_League,,10,13,0.6250,7,7,7,gioia
+P118,Q08,entity,5a70d2b9c868a712fd793403#0,2012–13_Montenegrin_First_League,,10,13,0.6250,8,8,8,daniel+fabio
+P119,Q08,entity,5a70d2b9c868a712fd793404#0,2012–13_Montenegrin_First_League,,10,13,0.6250,9,9,9,fabio
+P120,Q08,entity,5a70d892c868a712fd79bf81#0,2013–14_Montenegrin_First_League,,10,13,0.6250,10,10,10,gioia
+P121,Q09,entity,5a70e070c868a712fd7a5f14#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_50_metre_freestyle,Name,8,57,0.1404,1,1,5,gioia
+P122,Q09,entity,5a70e070c868a712fd7a5f15#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_50_metre_freestyle,Name,8,16,0.5000,2,2,1,daniel
+P123,Q09,entity,5a70e070c868a712fd7a5f18#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_100_metre_freestyle,Name,6,47,0.1224,3,3,6,fabio
+P124,Q09,entity,5a70e070c868a712fd7a5f19#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_100_metre_freestyle,Name,5,8,0.4545,4,4,2,fabio+gioia
+P125,Q09,entity,5a70e074c868a712fd7a5f54#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_50_metre_butterfly,Name,4,47,0.0784,5,5,,daniel
+P126,Q09,entity,5a70e074c868a712fd7a5f55#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_50_metre_butterfly,Name,4,16,0.2000,6,6,4,gioia
+P127,Q09,entity,5a70e074c868a712fd7a5f56#0,Swimming_at_the_2014_Commonwealth_Games_–_Women's_50_metre_butterfly,Name,3,8,0.2308,7,7,3,gioia
+P128,Q09,entity,5a70abc7c868a712fd75d94c#0,List_of_Commonwealth_Games_records_in_swimming,Name,2,17,0.0870,8,8,10,fabio
+P129,Q09,entity,5a70b016c868a712fd764700#0,List_of_Commonwealth_records_in_swimming,Name,2,16,0.0909,9,9,9,fabio
+P130,Q09,entity,5a70b016c868a712fd764703#0,List_of_Commonwealth_records_in_swimming,Name,2,19,0.0800,10,10,,gioia
+P131,Q09,entity,5a70baa7c868a712fd771a7e#0,List_of_Bahamian_records_in_swimming,Name,1,3,0.1000,,,7,fabio
+P132,Q09,entity,5a70e51bc868a712fd7ad111#0,Australia_at_the_2015_World_Aquatics_Championships,Name,2,15,0.0952,,,8,gioia+daniel
+P133,Q10,entity,5a7094fbc868a712fd738473#2,Birmingham_Yardley_(UK_Parliament_constituency),Candidate,4,8,0.3636,1,1,1,fabio
+P134,Q10,entity,5a7094fbc868a712fd738474#2,Birmingham_Yardley_(UK_Parliament_constituency),Candidate,4,8,0.3636,2,2,2,gioia
+P135,Q10,entity,5a708bf6c868a712fd72c089#1,North_Norfolk_(UK_Parliament_constituency),Party,3,5,0.3333,3,3,3,gioia
+P136,Q10,entity,5a708bf6c868a712fd72c089#2,North_Norfolk_(UK_Parliament_constituency),Candidate,3,5,0.3333,4,4,4,fabio
+P137,Q10,entity,5a708dbdc868a712fd72dc0b#1,Warrington_South_(UK_Parliament_constituency),Party,3,7,0.2727,5,5,,daniel
+P138,Q10,entity,5a708dbdc868a712fd72dc0b#2,Warrington_South_(UK_Parliament_constituency),Candidate,3,7,0.2727,6,6,,gioia
+P139,Q10,entity,5a70909dc868a712fd7318b6#1,Warwick_and_Leamington_(UK_Parliament_constituency),Party,3,10,0.2143,7,7,,gioia
+P140,Q10,entity,5a70909dc868a712fd7318b6#2,Warwick_and_Leamington_(UK_Parliament_constituency),Candidate,3,11,0.2000,8,8,,daniel
+P141,Q10,entity,5a7091f3c868a712fd733344#1,Leicester_South_(UK_Parliament_constituency),Party,3,9,0.2308,9,9,,daniel
+P142,Q10,entity,5a7091f3c868a712fd733344#2,Leicester_South_(UK_Parliament_constituency),Candidate,3,9,0.2308,10,10,,fabio+gioia
+P143,Q10,entity,5a70930fc868a712fd735025#1,Blaydon_(UK_Parliament_constituency),Party,3,5,0.3333,,,5,daniel
+P144,Q10,entity,5a70930fc868a712fd735025#2,Blaydon_(UK_Parliament_constituency),Candidate,3,5,0.3333,,,6,gioia
+P145,Q10,entity,5a709378c868a712fd735a45#1,Sheffield_Attercliffe_(UK_Parliament_constituency),Party,3,5,0.3333,,,7,gioia
+P146,Q10,entity,5a709378c868a712fd735a45#2,Sheffield_Attercliffe_(UK_Parliament_constituency),Candidate,3,5,0.3333,,,8,fabio
+P147,Q10,entity,5a709379c868a712fd735a64#1,Sheffield_Brightside_(UK_Parliament_constituency),Party,3,5,0.3333,,,9,daniel
+P148,Q10,entity,5a709379c868a712fd735a64#2,Sheffield_Brightside_(UK_Parliament_constituency),Candidate,3,5,0.3333,,,10,gioia
+P149,Q11,categorical,5a70dcd7c868a712fd7a08cc#3,2013_International_Rugby_Union_matches,Tournament/Trophy,7,12,0.3182,1,1,1,fabio+gioia
+P150,Q11,categorical,5a70dcd7c868a712fd7a08cc#4,2013_International_Rugby_Union_matches,Tournament/Trophy,6,12,0.2609,2,2,2,daniel
+P151,Q11,categorical,5a70dcd7c868a712fd7a08c5#3,2013_International_Rugby_Union_matches,Tournament/Trophy,5,9,0.2381,3,3,3,gioia+daniel
+P152,Q11,categorical,5a70dcd7c868a712fd7a08c5#4,2013_International_Rugby_Union_matches,Tournament/Trophy,4,9,0.1818,4,4,4,fabio
+P153,Q11,categorical,5a70dcd7c868a712fd7a08c6#3,2013_International_Rugby_Union_matches,Tournament/Trophy,4,14,0.1481,5,5,5,gioia
+P154,Q11,categorical,5a70dcd7c868a712fd7a08c8#3,2013_International_Rugby_Union_matches,Tournament/Trophy,4,25,0.1053,6,6,7,fabio
+P155,Q11,categorical,5a70dcd7c868a712fd7a08c6#4,2013_International_Rugby_Union_matches,Tournament/Trophy,3,13,0.1111,7,7,6,gioia
+P156,Q11,categorical,5a70dcd7c868a712fd7a08c8#4,2013_International_Rugby_Union_matches,Tournament/Trophy,3,27,0.0732,8,8,,fabio
+P157,Q11,categorical,5a70dcd7c868a712fd7a08c7#3,2013_International_Rugby_Union_matches,Tournament/Trophy,2,9,0.0833,9,9,,gioia
+P158,Q11,categorical,5a70dcd7c868a712fd7a08cb#3,2013_International_Rugby_Union_matches,Tournament/Trophy,2,5,0.1000,10,10,9,fabio
+P159,Q11,categorical,5a70dcd7c868a712fd7a08ce#3,2013_International_Rugby_Union_matches,Tournament/Trophy,2,4,0.1053,,,8,fabio
+P160,Q11,categorical,5a70dcd7c868a712fd7a08cb#4,2013_International_Rugby_Union_matches,Tournament/Trophy,2,8,0.0870,,,10,gioia+daniel
+P161,Q12,categorical,5a70d6c7c868a712fd7994ba#2,2013–14_Pacific_Tigers_men's_basketball_team,"Site City, State",12,17,0.5455,1,1,7,fabio
+P162,Q12,categorical,5a70d46fc868a712fd795ee3#2,2013–14_BYU_Cougars_men's_basketball_team,"Site City, State",11,18,0.4583,2,2,,fabio+gioia
+P163,Q12,categorical,5a70d792c868a712fd79aae6#2,2013–14_San_Francisco_Dons_men's_basketball_team,"Site City, State",11,14,0.5500,3,3,1,gioia
+P164,Q12,categorical,5a70d95dc868a712fd79ca10#2,2013–14_Pepperdine_Waves_men's_basketball_team,"Site City, State",11,16,0.5000,4,4,,daniel
+P165,Q12,categorical,5a70d998c868a712fd79ceea#2,2013–14_Santa_Clara_Broncos_men's_basketball_team,"Site City, State",11,15,0.5238,5,5,8,daniel
+P166,Q12,categorical,5a70da78c868a712fd79d70e#2,2013–14_Saint_Mary's_Gaels_men's_basketball_team,"Site City, State",11,14,0.5500,6,6,2,daniel+fabio
+P167,Q12,categorical,5a70da7ac868a712fd79d764#2,2013–14_Loyola_Marymount_Lions_men's_basketball_team,"Site City, State",11,16,0.5000,7,7,,gioia
+P168,Q12,categorical,5a70da7bc868a712fd79d768#2,2013–14_San_Diego_Toreros_men's_basketball_team,"Site City, State",11,16,0.5000,8,8,,fabio
+P169,Q12,categorical,5a70dadec868a712fd79dc4d#2,2013–14_Saint_Mary's_Gaels_women's_basketball_team,"Site City, State",11,17,0.4783,9,9,,fabio
+P170,Q12,categorical,5a70dadec868a712fd79dc4f#2,2013–14_Loyola_Marymount_Lions_women's_basketball_team,"Site City, State",11,16,0.5000,10,10,,daniel
+P171,Q12,categorical,5a70eb2ac868a712fd7b64b6#2,2016–17_Gonzaga_Bulldogs_women's_basketball_team,"Site (Attendance) City, State",11,14,0.5500,,,3,fabio
+P172,Q12,categorical,5a70ecadc868a712fd7b9869#2,2016–17_Saint_Mary's_Gaels_men's_basketball_team,"Site (Attendance) City, State",11,14,0.5500,,,4,gioia
+P173,Q12,categorical,5a70ecfec868a712fd7ba257#2,2016–17_San_Francisco_Dons_men's_basketball_team,"Site (Attendance) City, State",11,14,0.5500,,,5,daniel+fabio
+P174,Q12,categorical,5a70ed03c868a712fd7ba29e#2,2016–17_Santa_Clara_Broncos_men's_basketball_team,"Site (Attendance) City, State",11,14,0.5500,,,6,fabio
+P175,Q12,categorical,5a70ecf6c868a712fd7ba17a#2,2016–17_BYU_Cougars_men's_basketball_team,"Site City, State",11,15,0.5238,,,9,fabio+gioia
+P176,Q12,categorical,5a70ecfec868a712fd7ba253#2,2016–17_San_Diego_Toreros_men's_basketball_team,"Site (Attendance) City, State",11,15,0.5238,,,10,gioia
+P177,Q13,categorical,5a70905fc868a712fd7311a4#1,List_of_Stargate_SG-1_episodes,Directed by,6,6,1.0000,1,1,1,daniel
+P178,Q13,categorical,5a70905fc868a712fd7311a5#1,List_of_Stargate_SG-1_episodes,Directed by,6,6,1.0000,2,2,2,daniel
+P179,Q13,categorical,5a70905fc868a712fd7311a7#1,List_of_Stargate_SG-1_episodes,Directed by,6,6,1.0000,3,3,3,gioia
+P180,Q13,categorical,5a70aeb6c868a712fd76274a#1,Stargate_SG-1_(season_5),Directed by,6,6,1.0000,4,4,4,fabio
+P181,Q13,categorical,5a70aeb6c868a712fd76274d#1,Stargate_SG-1_(season_6),Directed by,6,6,1.0000,5,5,5,gioia
+P182,Q13,categorical,5a70905fc868a712fd7311a2#1,List_of_Stargate_SG-1_episodes,Directed by,5,9,0.5000,6,6,,gioia
+P183,Q13,categorical,5a70905fc868a712fd7311a3#1,List_of_Stargate_SG-1_episodes,Directed by,5,8,0.5556,7,7,,gioia
+P184,Q13,categorical,5a70905fc868a712fd7311a6#1,List_of_Stargate_SG-1_episodes,Directed by,5,6,0.7143,8,8,6,fabio
+P185,Q13,categorical,5a70905fc868a712fd7311a9#1,List_of_Stargate_SG-1_episodes,Directed by,5,6,0.7143,9,9,7,daniel
+P186,Q13,categorical,5a70aeb5c868a712fd762747#1,Stargate_SG-1_(season_3),Directed by,5,9,0.5000,10,10,,gioia+daniel
+P187,Q13,categorical,5a70aeb7c868a712fd76274e#1,Stargate_SG-1_(season_7),Directed by,5,6,0.7143,,,8,gioia
+P188,Q13,categorical,5a70aeb7c868a712fd76274f#1,Stargate_SG-1_(season_10),Directed by,5,6,0.7143,,,9,fabio
+P189,Q13,categorical,5a70988bc868a712fd740129#1,List_of_Stargate_Atlantis_episodes,Directed by,4,5,0.5714,,,10,fabio
+P190,Q14,categorical,5a709b43c868a712fd7449f5#1,List_of_Gold_Coast_suburbs,Photo,1,58,0.0103,1,1,,daniel
+P191,Q14,categorical,5a70ba69c868a712fd77132d#3,List_of_Category_A_listed_buildings_in_Clackmannanshire,Image,1,11,0.0200,2,2,,fabio
+P192,Q14,categorical,5a70ba76c868a712fd77146f#3,List_of_Category_A_listed_buildings_in_the_Western_Isles,Image,1,12,0.0196,3,3,,fabio
+P193,Q14,categorical,5a70ba87c868a712fd77179a#3,List_of_Category_A_listed_buildings_in_West_Lothian,Image,1,34,0.0137,4,4,,fabio
+P194,Q14,categorical,5a70c203c868a712fd77b953#3,List_of_Category_A_listed_buildings_in_North_Lanarkshire,Image,1,6,0.0222,5,5,,gioia
+P195,Q14,categorical,5a70c227c868a712fd77bc8f#3,List_of_Category_A_listed_buildings_in_East_Renfrewshire,Image,1,4,0.0233,6,6,,daniel
+P196,Q14,categorical,5a70c26ac868a712fd77c3d3#3,List_of_Category_A_listed_buildings_in_Shetland,Image,1,10,0.0204,7,7,,fabio
+P197,Q14,categorical,5a70c2fac868a712fd77d177#2,List_of_Grade_A_listed_buildings_in_County_Fermanagh,Image,1,7,0.0217,8,8,,fabio
+P198,Q14,categorical,5a70c2fac868a712fd77d178#2,List_of_Grade_A_listed_buildings_in_County_Armagh,Image,1,13,0.0192,9,9,,gioia
+P199,Q14,categorical,5a70c2fac868a712fd77d179#2,List_of_Grade_A_listed_buildings_in_County_Tyrone,Image,1,10,0.0204,10,10,,daniel+fabio
+P200,Q14,categorical,5a70d2bbc868a712fd793424#2,List_of_historic_places_in_Yukon,Image,1,2,0.0244,,,1,daniel
+P201,Q14,categorical,5a70d2bdc868a712fd793430#2,List_of_historic_places_in_Saskatchewan,Image,1,2,0.0244,,,2,daniel
+P202,Q14,categorical,5a70d31ac868a712fd793948#3,"List_of_historic_places_in_Kingston,_Ontario",Image,1,2,0.0244,,,3,gioia
+P203,Q14,categorical,5a70d329c868a712fd793ac9#3,List_of_historic_places_in_the_Columbia-Shuswap_Regional_District,Image,1,2,0.0244,,,4,fabio
+P204,Q14,categorical,5a70d32ac868a712fd793acd#2,List_of_historic_places_in_the_Fraser_Valley_Regional_District,Image,1,2,0.0244,,,5,gioia
+P205,Q14,categorical,5a70d32cc868a712fd793ad9#2,List_of_historic_places_in_the_Central_Okanagan_Regional_District,Image,1,2,0.0244,,,6,daniel
+P206,Q14,categorical,5a70d32dc868a712fd793ae2#3,List_of_historic_places_in_the_Capital_Regional_District,Image,1,2,0.0244,,,7,daniel
+P207,Q14,categorical,5a70d342c868a712fd793c82#2,List_of_historic_places_in_Greater_Vancouver_North_Shore,Image,1,2,0.0244,,,8,fabio
+P208,Q14,categorical,5a70d344c868a712fd793ca2#2,List_of_historic_places_in_rural_municipalities_of_Saskatchewan,Image,1,2,0.0244,,,9,fabio
+P209,Q14,categorical,5a70d345c868a712fd793ca4#2,"List_of_historic_places_in_Victoria,_British_Columbia",Image,1,2,0.0244,,,10,gioia
+P210,Q15,categorical,5a709790c868a712fd73edff#2,Dean_Delany,League,4,6,0.4444,1,1,2,fabio
+P211,Q15,categorical,5a7097dcc868a712fd73f4b2#2,Daryl_Murphy,League / Division,4,10,0.3077,2,2,10,daniel
+P212,Q15,categorical,5a70a6fbc868a712fd756d31#2,Pádraig_Amond,League / Division,4,7,0.4000,3,3,5,gioia
+P213,Q15,categorical,5a70c03ac868a712fd779106#2,James_McClean,League / Division,4,6,0.4444,4,4,3,gioia
+P214,Q15,categorical,5a70c0afc868a712fd779bb2#2,David_McDaid,League / Division,4,6,0.4444,5,5,4,fabio
+P215,Q15,categorical,5a70c5b7c868a712fd7803f0#2,David_McAllister_(footballer),League,4,7,0.4000,6,6,6,fabio
+P216,Q15,categorical,5a70eb36c868a712fd7b6603#2,Jake_Keegan,League / Division,4,5,0.5000,7,7,1,daniel
+P217,Q15,categorical,5a709bd5c868a712fd74590f#2,Glenn_Cronin,League,3,6,0.3000,8,8,,fabio
+P218,Q15,categorical,5a709e6ec868a712fd7493e4#2,Richard_Rose_(footballer),League / Division,3,11,0.2000,9,9,,fabio
+P219,Q15,categorical,5a70a101c868a712fd74d738#2,Matthew_Blinkhorn,League / Division,3,9,0.2308,10,10,,daniel
+P220,Q15,categorical,5a70cb1ec868a712fd788593#2,David_da_Silva,Division,3,4,0.3750,,,7,fabio
+P221,Q15,categorical,5a70a568c868a712fd754dd2#2,Stephen_Ward_(footballer),League / Division,3,5,0.3333,,,8,daniel
+P222,Q15,categorical,5a70ad7cc868a712fd76064d#2,Mark_Salmon_(footballer),Division,3,5,0.3333,,,9,fabio+gioia
+P223,Q16,categorical,5a70b75dc868a712fd76dc5f#0,List_of_Pixar_awards_and_nominations_(feature_films),Association,5,34,0.1389,1,1,,gioia
 P224,Q16,categorical,5a708b45c868a712fd72b486#0,Independence_Day_(1996_film),Award,4,16,0.2105,2,2,,fabio
-P225,Q16,categorical,5a708c71c868a712fd72c38b#0,Spider-Man_(2002_film),Award,4,15,0.2222,3,3,,fabio+gioia
-P226,Q16,categorical,5a709020c868a712fd730a90#0,Spider-Man_2,Award,4,16,0.2105,4,4,,fabio
-P227,Q16,categorical,5a7090b9c868a712fd731aec#0,The_Mask_of_Zorro,Awarding Body,4,5,0.5000,5,5,1,gioia
+P225,Q16,categorical,5a708c71c868a712fd72c38b#0,Spider-Man_(2002_film),Award,4,15,0.2222,3,3,,daniel
+P226,Q16,categorical,5a709020c868a712fd730a90#0,Spider-Man_2,Award,4,16,0.2105,4,4,,daniel
+P227,Q16,categorical,5a7090b9c868a712fd731aec#0,The_Mask_of_Zorro,Awarding Body,4,5,0.5000,5,5,1,daniel
 P228,Q16,categorical,5a709ff7c868a712fd74bf70#0,Iron_Man_(2008_film),Award,4,15,0.2222,6,6,,gioia+daniel
 P229,Q16,categorical,5a70b75dc868a712fd76dc60#0,List_of_Pixar_awards_and_nominations_(feature_films),Association,4,39,0.0952,7,7,,fabio
-P230,Q16,categorical,5a70ca00c868a712fd786b11#0,List_of_accolades_received_by_the_Pirates_of_the_Caribbean_franchise,Award,4,33,0.1111,8,8,,fabio
-P231,Q16,categorical,5a70ca24c868a712fd786f1c#0,List_of_accolades_received_by_Sam_Raimi's_Spider-Man_film_trilogy,Award,4,15,0.2222,9,9,,gioia
-P232,Q16,categorical,5a70ca24c868a712fd786f1d#0,List_of_accolades_received_by_Sam_Raimi's_Spider-Man_film_trilogy,Award,4,16,0.2105,10,10,,fabio
-P233,Q16,categorical,5a70cba2c868a712fd788f5d#0,List_of_accolades_received_by_the_Alien_franchise,Organization,4,6,0.4444,,,2,daniel+fabio
-P234,Q16,categorical,5a708b4ac868a712fd72b4f0#0,Raiders_of_the_Lost_Ark,Association,3,5,0.3333,,,3,fabio
-P235,Q16,categorical,5a70cba2c868a712fd788f57#0,List_of_accolades_received_by_the_Predator_franchise,Organization,3,5,0.3333,,,4,fabio
-P236,Q16,categorical,5a709080c868a712fd7314f2#0,The_Cell,Award,3,6,0.3000,,,5,fabio
-P237,Q16,categorical,5a708e19c868a712fd72e325#0,Bram_Stoker's_Dracula,Award,2,2,0.2857,,,6,gioia+daniel
-P238,Q16,categorical,5a709fa8c868a712fd74b3e2#0,The_Witches_of_Eastwick_(film),Awarding body,3,7,0.2727,,,7,daniel+fabio
-P239,Q16,categorical,5a70c178c868a712fd77adeb#0,Captain_America:_The_First_Avenger,Award,3,8,0.2500,,,8,daniel
-P240,Q16,categorical,5a70cba2c868a712fd788f5b#0,List_of_accolades_received_by_the_Alien_franchise,Organization,3,8,0.2500,,,9,fabio
-P241,Q16,categorical,5a708afac868a712fd72afba#0,The_Matrix,Award,2,3,0.2500,,,10,daniel
-P242,Q17,categorical,5a70a3edc868a712fd752862#15,Tennis_performance_timeline_comparison_(men),2006,12,14,0.8000,1,1,,daniel
-P243,Q17,categorical,5a70a3edc868a712fd752862#16,Tennis_performance_timeline_comparison_(men),2006,12,13,0.8571,2,2,6,gioia
-P244,Q17,categorical,5a70a3edc868a712fd752862#20,Tennis_performance_timeline_comparison_(men),2007,12,13,0.8571,3,3,7,fabio
-P245,Q17,categorical,5a70a3edc868a712fd752863#15,Tennis_performance_timeline_comparison_(men),2012,12,13,0.8571,4,4,8,daniel
-P246,Q17,categorical,5a70a458c868a712fd753307#12,Tennis_performance_timeline_comparison_(women),2001,12,12,0.9231,5,5,1,daniel
-P247,Q17,categorical,5a70a458c868a712fd753307#16,Tennis_performance_timeline_comparison_(women),2002,12,12,0.9231,6,6,2,daniel
-P248,Q17,categorical,5a70a458c868a712fd753307#20,Tennis_performance_timeline_comparison_(women),2003,12,12,0.9231,7,7,3,daniel+fabio
-P249,Q17,categorical,5a70a458c868a712fd753307#7,Tennis_performance_timeline_comparison_(women),2000,12,12,0.9231,8,8,4,daniel
-P250,Q17,categorical,5a70a458c868a712fd753309#15,Tennis_performance_timeline_comparison_(women),2016,12,12,0.9231,9,9,5,fabio
-P251,Q17,categorical,5a70a3edc868a712fd752861#11,Tennis_performance_timeline_comparison_(men),1999,11,12,0.7857,10,10,,fabio+gioia
-P252,Q17,categorical,5a70a457c868a712fd753304#10,Tennis_performance_timeline_comparison_(women),1980,11,11,0.8462,,,9,fabio
-P253,Q17,categorical,5a70a457c868a712fd753304#14,Tennis_performance_timeline_comparison_(women),1981,11,11,0.8462,,,10,gioia
-P254,Q18,categorical,5a709ff0c868a712fd74be84#0,Cyndi_Lauper_discography,Title,10,11,0.4545,1,1,1,gioia
-P255,Q18,categorical,5a708bc6c868a712fd72bcae#1,Cyndi_Lauper,Nominee/Work,4,14,0.1290,2,2,2,daniel+fabio
-P256,Q18,categorical,5a709ff0c868a712fd74be85#0,Cyndi_Lauper_discography,Title,3,12,0.1000,3,3,3,daniel
-P257,Q18,categorical,5a7092ddc868a712fd734ab3#0,2005_in_music,Album,2,182,0.0100,4,4,,fabio
-P258,Q18,categorical,5a70acfdc868a712fd75f962#1,George_Benson_discography,Title,2,116,0.0148,5,5,,daniel
-P259,Q18,categorical,5a70e12ac868a712fd7a70d9#2,List_of_UK_Independent_Singles_Breakers_Chart_number_ones_of_the_2010s,Record label,2,161,0.0111,6,6,,daniel
-P260,Q18,categorical,5a708ab8c868a712fd72ab5e#0,James_Spader,Title,1,41,0.0164,7,7,,gioia
-P261,Q18,categorical,5a708ad0c868a712fd72acbe#0,Mandy_Patinkin,Title,1,35,0.0182,8,8,,daniel
-P262,Q18,categorical,5a708afdc868a712fd72afd2#6,Tricky_(musician),Album,1,7,0.0370,9,9,,gioia
-P263,Q18,categorical,5a708affc868a712fd72b00e#0,Trevor_Jones_(composer),Title,1,62,0.0122,10,10,,daniel
-P264,Q18,categorical,5a70995bc868a712fd741434#8,Dobie_Gray,Album,1,2,0.0455,,,4,gioia
-P265,Q18,categorical,5a70996ac868a712fd7415dd#2,Sibel_Redžep,Album,1,2,0.0455,,,5,fabio
-P266,Q18,categorical,5a709644c868a712fd73cc0d#2,Selwyn_(singer),Album,1,3,0.0435,,,6,fabio
-P267,Q18,categorical,5a7098bbc868a712fd74055a#11,Paradisio,Album,1,3,0.0435,,,7,fabio
-P268,Q18,categorical,5a709231c868a712fd733a94#0,Andrew_Wood_(singer),Title,1,4,0.0417,,,8,fabio+gioia
-P269,Q18,categorical,5a7093eac868a712fd736633#2,Jerry_Mitchell,Work,1,4,0.0417,,,9,daniel
-P270,Q18,categorical,5a708b70c868a712fd72b6b6#0,Academy_Award_for_Best_Picture,Film,1,5,0.0400,,,10,daniel+fabio
-P271,Q19,numeric,5a70e3bac868a712fd7aaaad#3,"Results_of_the_South_Australian_state_election,_1970_(House_of_Assembly)",Votes,6,6,1.0000,1,,1,daniel+fabio
-P272,Q19,numeric,5a708badc868a712fd72bbbb#4,"San_Bernardino_County,_California",,2,53,0.0351,2,,,daniel
-P273,Q19,numeric,5a708d5bc868a712fd72d514#2,Peter_MacKay,Votes,2,9,0.1538,3,,,fabio
-P274,Q19,numeric,5a709044c868a712fd730e13#2,Vancouver_East,Votes,2,14,0.1111,4,,,gioia+daniel
-P275,Q19,numeric,5a709055c868a712fd731054#2,Vancouver_Centre,Votes,2,12,0.1250,5,,,daniel
-P276,Q19,numeric,5a709099c868a712fd731809#2,Central_Nova,Votes,2,9,0.1538,6,,,fabio
-P277,Q19,numeric,5a7091b6c868a712fd732c10#2,Richmond_Centre_(electoral_district),Votes,2,9,0.1538,7,,,fabio
-P278,Q19,numeric,5a709300c868a712fd734eac#2,South_Shore—St._Margarets,Votes,2,11,0.1333,8,,,fabio
-P279,Q19,numeric,5a7094fbc868a712fd738495#3,Canterbury_(UK_Parliament_constituency),Votes,2,8,0.1667,9,,,daniel+fabio
-P280,Q19,numeric,5a709590c868a712fd73988d#2,Bathurst_(electoral_district),Votes,2,8,0.1667,10,,,daniel
-P281,Q19,numeric,5a709747c868a712fd73e4cf#3,Greenock_(UK_Parliament_constituency),Votes,2,3,0.2857,,,2,fabio
-P282,Q19,numeric,5a7095fbc868a712fd73b604#3,North_Dorset_(UK_Parliament_constituency),Votes,2,4,0.2500,,,3,gioia+daniel
-P283,Q19,numeric,5a70961cc868a712fd73c421#3,Chichester_(UK_Parliament_constituency),Votes,2,4,0.2500,,,4,gioia
-P284,Q19,numeric,5a709e90c868a712fd7496e8#2,Berkshire_(UK_Parliament_constituency),Votes,2,4,0.2500,,,5,fabio
-P285,Q19,numeric,5a70a472c868a712fd7535bc#3,Heywood_(UK_Parliament_constituency),Votes,2,4,0.2500,,,6,fabio
-P286,Q19,numeric,5a709591c868a712fd739944#2,Miramichi_Bay-Neguac,Votes,2,5,0.2222,,,7,gioia
-P287,Q19,numeric,5a7095e4c868a712fd73ac8e#3,Swansea_East_(UK_Parliament_constituency),Votes,2,5,0.2222,,,8,daniel
-P288,Q19,numeric,5a70961fc868a712fd73c67c#3,Gloucester_(UK_Parliament_constituency),Votes,2,5,0.2222,,,9,daniel
-P289,Q19,numeric,5a709e8ac868a712fd749652#3,"Lyttelton_by-election,_1913",Votes,2,5,0.2222,,,10,daniel+fabio
-P290,Q20,numeric,5a70ab46c868a712fd75cdb2#0,Septuagint_manuscripts,Symbol,4,2229,0.0018,1,,,fabio+gioia
-P291,Q20,numeric,5a70e58ec868a712fd7adcc6#6,"Results_of_the_United_Kingdom_general_election,_2015_by_parliamentary_constituency",LD & Alliance,4,619,0.0062,2,,,daniel
-P292,Q20,numeric,5a7091c3c868a712fd732dd8#3,List_of_lakes_in_Minnesota,Size (acres),3,1031,0.0028,3,,,fabio
-P293,Q20,numeric,5a70c476c868a712fd77ee79#1,List_of_townlands_of_County_Galway,Acres,3,1033,0.0028,4,,,fabio
-P294,Q20,numeric,5a708b87c868a712fd72b8c4#1,List_of_rivers_of_Europe,,2,98,0.0156,5,,,daniel
-P295,Q20,numeric,5a708c6ec868a712fd72c359#3,List_of_bridges_in_the_United_Kingdom,Date,2,187,0.0092,6,,,gioia+daniel
-P296,Q20,numeric,5a708d3ac868a712fd72d229#3,Table_of_bases,,2,256,0.0070,7,,,daniel
-P297,Q20,numeric,5a7091c3c868a712fd732dd8#4,List_of_lakes_in_Minnesota,Littoral zone (acres),2,794,0.0024,8,,,fabio+gioia
-P298,Q20,numeric,5a7094edc868a712fd73829d#7,Southeast_Asian_Games,,2,23,0.0377,9,,3,gioia
-P299,Q20,numeric,5a70a898c868a712fd758f55#0,List_of_New_Testament_minuscules_(1–1000),#,2,503,0.0038,10,,,daniel
-P300,Q20,numeric,5a708a77c868a712fd72a701#3,Automated_theorem_proving,Last update (YYYY-mm-dd format),1,22,0.0189,,1,,gioia
-P301,Q20,numeric,5a708a93c868a712fd72a927#1,David_Beckham,Season,1,29,0.0167,,2,,daniel+fabio
-P302,Q20,numeric,5a708a94c868a712fd72a937#3,Dance_Dance_Revolution,Order of sequence of generation of arcade cabinet / Second,1,11,0.0238,,3,,daniel+fabio
-P303,Q20,numeric,5a70cec9c868a712fd78eb31#3,"Fareham_Borough_Council_election,_2012",Votes,2,6,0.0556,,,1,fabio
-P304,Q20,numeric,5a70d2c2c868a712fd793483#2,Athletics_at_the_2012_Summer_Paralympics_–_Women's_shot_put,Score,2,18,0.0417,,,2,fabio+gioia
-P305,Q20,numeric,5a708a7bc868a712fd72a760#0,Blade_Runner,Year,1,3,0.0294,,,4,gioia
-P306,Q20,numeric,5a708ab5c868a712fd72ab45#0,John_Lynch_(New_Hampshire),Year,1,4,0.0286,,,5,daniel
-P307,Q20,numeric,5a708ad2c868a712fd72acd5#0,New_Hampshire,Year,1,4,0.0286,,,6,daniel+fabio
-P308,Q20,numeric,5a708a93c868a712fd72a923#0,Ducati,Year,1,5,0.0278,,,7,fabio
-P309,Q20,numeric,5a708a9ec868a712fd72a9dc#0,Miami_Marlins,Team season,1,5,0.0278,,,8,gioia
-P310,Q20,numeric,5a708addc868a712fd72adce#5,"Portland,_Oregon",Founded,1,5,0.0278,,,9,fabio
-P311,Q20,numeric,5a708af1c868a712fd72af24#0,St._Louis,Year,1,5,0.0278,,,10,fabio
-P312,Q21,numeric,5a709a90c868a712fd74373c#3,Kirklees_Metropolitan_Borough_Council_elections,Votes,3,9,0.2500,1,,1,gioia+daniel
-P313,Q21,numeric,5a709ffdc868a712fd74c058#3,Walsall_Metropolitan_Borough_Council_elections,Votes,3,10,0.2308,2,,3,gioia
-P314,Q21,numeric,5a70dcc5c868a712fd7a06a0#3,Seelampur_(Delhi_Assembly_constituency),Votes,3,21,0.1250,3,,,daniel
-P315,Q21,numeric,5a70dccdc868a712fd7a07c6#3,Krishna_Nagar_(Delhi_Assembly_constituency),Votes,3,21,0.1250,4,,,gioia+daniel
-P316,Q21,numeric,5a708a81c868a712fd72a7e6#3,Politics_of_Canada,Seats,2,8,0.1667,5,,,daniel
-P317,Q21,numeric,5a708a87c868a712fd72a821#0,Chemical_element,Atomic no.,2,118,0.0164,6,,,gioia
-P318,Q21,numeric,5a708b76c868a712fd72b75b#2,Symbol_(chemistry),Atomic number,2,118,0.0164,7,,,fabio
-P319,Q21,numeric,5a708bd4c868a712fd72bd86#0,Uncle_Scrooge,Number,2,154,0.0127,8,,,gioia
-P320,Q21,numeric,5a708cdac868a712fd72cba1#2,Marc_Garneau,Votes,2,14,0.1111,9,,,gioia+daniel
-P321,Q21,numeric,5a708d12c868a712fd72cfce#3,Borth,Votes,2,5,0.2222,10,,4,gioia
-P322,Q21,numeric,5a708d3ac868a712fd72d229#13,Table_of_bases,,2,256,0.0077,,1,,daniel
-P323,Q21,numeric,5a70916dc868a712fd73256e#2,Ohio's_19th_congressional_district,Cong ress,2,26,0.0667,,2,,fabio+gioia
-P324,Q21,numeric,5a7095f1c868a712fd73b2e1#3,Tynemouth_(UK_Parliament_constituency),Votes,2,4,0.2500,,,2,gioia+daniel
-P325,Q21,numeric,5a7091d8c868a712fd733061#3,Belfast_West_(UK_Parliament_constituency),Votes,2,5,0.2222,,,5,gioia
-P326,Q21,numeric,5a70958dc868a712fd73973f#2,Evangeline-Miscouche,Votes,2,5,0.2222,,,6,gioia
-P327,Q21,numeric,5a709591c868a712fd73991c#2,Madawaska_les_Lacs-Edmundston,Votes,2,5,0.2222,,,7,daniel
-P328,Q21,numeric,5a709592c868a712fd73999a#2,Carrot_River_Valley_(electoral_district),Votes,2,5,0.2222,,,8,daniel
-P329,Q21,numeric,5a709594c868a712fd739a16#2,Meadow_Lake_(provincial_electoral_district),Votes,2,5,0.2222,,,9,daniel
-P330,Q21,numeric,5a70960fc868a712fd73bd6f#3,Stafford_(UK_Parliament_constituency),Votes,2,5,0.2222,,,10,gioia
-P331,Q22,numeric,5a708a87c868a712fd72a821#0,Chemical_element,Atomic no.,6,118,0.0508,1,,,gioia+daniel
-P332,Q22,numeric,5a708b08c868a712fd72b084#0,UEFA,Top men's national teams Rankings are calculated by FIFA.,6,53,0.1132,2,,,fabio
-P333,Q22,numeric,5a708b08c868a712fd72b084#4,UEFA,Top women's national teams Rankings are calculated by FIFA.,6,49,0.1224,3,,,daniel
-P334,Q22,numeric,5a708b76c868a712fd72b75b#2,Symbol_(chemistry),Atomic number,6,118,0.0508,4,,,gioia
-P335,Q22,numeric,5a708bc7c868a712fd72bcc7#2,Interstate_4,Old exit,6,68,0.0882,5,,,gioia+daniel
-P336,Q22,numeric,5a708bd4c868a712fd72bd86#0,Uncle_Scrooge,Number,6,154,0.0390,6,,,daniel
-P337,Q22,numeric,5a708bdac868a712fd72be81#3,Interstate_91,Exit,6,61,0.0984,7,,,daniel+fabio
-P338,Q22,numeric,5a708be0c868a712fd72bf16#2,Interstate_87,Exit,6,54,0.1111,8,,,daniel
-P339,Q22,numeric,5a708d1bc868a712fd72d069#4,List_of_Prime_Ministers_of_Thailand,,6,70,0.0857,9,,,gioia
-P340,Q22,numeric,5a708d2ac868a712fd72d10e#4,List_of_Governors_of_Mississippi,Term,6,57,0.1053,10,,,fabio
-P341,Q22,numeric,5a708d3ac868a712fd72d229#13,Table_of_bases,,6,256,0.0234,,1,,fabio
-P342,Q22,numeric,5a708d3ac868a712fd72d229#14,Table_of_bases,,6,256,0.0234,,2,,fabio
-P343,Q22,numeric,5a708d3ac868a712fd72d229#15,Table_of_bases,,6,256,0.0234,,3,,fabio
-P344,Q22,numeric,5a708d3ac868a712fd72d229#16,Table_of_bases,,6,256,0.0234,,4,,daniel
-P345,Q22,numeric,5a708d3ac868a712fd72d229#17,Table_of_bases,,6,256,0.0234,,5,,fabio
-P346,Q22,numeric,5a708d3ac868a712fd72d229#18,Table_of_bases,,6,256,0.0234,,6,,daniel
-P347,Q22,numeric,5a708d3ac868a712fd72d229#19,Table_of_bases,,6,256,0.0234,,7,,gioia
-P348,Q22,numeric,5a708d3ac868a712fd72d229#20,Table_of_bases,,6,256,0.0234,,8,,fabio
-P349,Q22,numeric,5a708d3ac868a712fd72d229#21,Table_of_bases,,6,256,0.0234,,9,,gioia
-P350,Q22,numeric,5a708d3ac868a712fd72d229#22,Table_of_bases,,6,256,0.0234,,10,,daniel
-P351,Q22,numeric,5a7097e4c868a712fd73f53e#2,List_of_Australia_Test_cricketers,Batting / Inn,6,36,0.1667,,,1,gioia
-P352,Q22,numeric,5a709488c868a712fd73795a#0,Senate_of_Virginia,District,6,40,0.1500,,,2,fabio
-P353,Q22,numeric,5a708ed4c868a712fd72f07c#12,List_of_United_States_Senators_from_Tennessee,,6,41,0.1463,,,3,daniel
-P354,Q22,numeric,5a708eccc868a712fd72f056#7,List_of_United_States_Senators_from_Georgia,,6,42,0.1429,,,4,fabio
-P355,Q22,numeric,5a708ed2c868a712fd72f074#7,List_of_United_States_Senators_from_Pennsylvania,,6,42,0.1429,,,5,gioia
-P356,Q22,numeric,5a708ed3c868a712fd72f079#7,List_of_United_States_Senators_from_South_Carolina,,6,42,0.1429,,,6,fabio
-P357,Q22,numeric,5a708ed4c868a712fd72f07c#7,List_of_United_States_Senators_from_Tennessee,,6,42,0.1429,,,7,gioia
-P358,Q22,numeric,5a709448c868a712fd737341#0,Watchdog_(TV_series),Series,6,42,0.1429,,,8,gioia
-P359,Q22,numeric,5a708ecac868a712fd72f04f#5,List_of_United_States_Senators_from_Connecticut,,6,43,0.1395,,,9,fabio
-P360,Q22,numeric,5a708ed1c868a712fd72f070#7,List_of_United_States_Senators_from_North_Carolina,,6,43,0.1395,,,10,gioia
-P361,Q23,numeric,5a708a6fc868a712fd72a671#2,ASCII,Dec,9,33,0.2727,1,,,gioia
-P362,Q23,numeric,5a708a87c868a712fd72a821#0,Chemical_element,Atomic no.,9,118,0.0763,2,,,gioia
-P363,Q23,numeric,5a708a87c868a712fd72a821#3,Chemical_element,Group,9,18,0.5000,3,,,fabio
-P364,Q23,numeric,5a708a88c868a712fd72a830#0,Cheers,Season,9,12,0.7500,4,,2,gioia
-P365,Q23,numeric,5a708a8ac868a712fd72a85b#0,Chromosome,Chromosome,9,25,0.3600,5,,,daniel
-P366,Q23,numeric,5a708aa4c868a712fd72aa28#7,Gheorghe_Hagi,Continental / Apps / Europe,9,16,0.5625,6,,,gioia+daniel
-P367,Q23,numeric,5a708aa8c868a712fd72aa6f#0,Hebrew_numerals,Arabic numerals,9,43,0.2093,7,,,fabio
-P368,Q23,numeric,5a708ab3c868a712fd72ab39#0,Ian_Botham,No,9,14,0.6429,8,,,fabio+gioia
-P369,Q23,numeric,5a708ad3c868a712fd72acde#1,North_Korea,,9,15,0.6000,9,,,gioia
-P370,Q23,numeric,5a708adcc868a712fd72adc4#0,Paraguay,ISO 3166-2:PY,9,18,0.5000,10,,,gioia
-P371,Q23,numeric,5a708bd3c868a712fd72bd84#3,Buzzkill_(TV_series),#,9,47,0.1915,,1,,daniel
-P372,Q23,numeric,5a708c8dc868a712fd72c58b#0,United_States_federal_judicial_district,Circuit,9,11,0.8182,,,1,daniel
-P373,Q23,numeric,5a708c91c868a712fd72c5e2#1,European_Women's_Handball_Championship,1994,9,12,0.7500,,,3,fabio+gioia
-P374,Q23,numeric,5a708c91c868a712fd72c5e2#2,European_Women's_Handball_Championship,1996,9,12,0.7500,,,4,gioia
-P375,Q23,numeric,5a708c91c868a712fd72c5e2#3,European_Women's_Handball_Championship,1998,9,12,0.7500,,,5,fabio+gioia
-P376,Q23,numeric,5a708c91c868a712fd72c5e2#4,European_Women's_Handball_Championship,2000,9,12,0.7500,,,6,daniel
-P377,Q23,numeric,5a708cc9c868a712fd72ca19#0,The_Bachelorette,Season,9,12,0.7500,,,7,gioia
-P378,Q23,numeric,5a708cf6c868a712fd72cd89#1,List_of_Prime_Ministers_of_France,Term of office,9,12,0.7500,,,8,fabio
-P379,Q23,numeric,5a708b3bc868a712fd72b3d2#0,Interval_(music),Number of semitones,9,13,0.6923,,,9,daniel
-P380,Q23,numeric,5a708b3bc868a712fd72b3d8#0,Interval_(music),Specific interval / Number of semitones,9,13,0.6923,,,10,daniel
-P381,Q24,numeric,5a708a6fc868a712fd72a671#2,ASCII,Dec,8,33,0.2424,1,,,gioia
-P382,Q24,numeric,5a708a87c868a712fd72a81a#4,Chinese_numerals,Value,8,13,0.6154,2,,,fabio
-P383,Q24,numeric,5a708a87c868a712fd72a821#0,Chemical_element,Atomic no.,8,118,0.0678,3,,,daniel
-P384,Q24,numeric,5a708a87c868a712fd72a821#3,Chemical_element,Group,8,18,0.4444,4,,,fabio
-P385,Q24,numeric,5a708a88c868a712fd72a830#0,Cheers,Season,8,12,0.6667,5,,,daniel
-P386,Q24,numeric,5a708a8ac868a712fd72a85b#0,Chromosome,Chromosome,8,25,0.3200,6,,,gioia
-P387,Q24,numeric,5a708a98c868a712fd72a97f#2,European_People's_Party_Group,MEPs 2009–14,8,17,0.4706,7,,,gioia
-P388,Q24,numeric,5a708a9ec868a712fd72a9e5#0,Friends,Season,8,10,0.8000,8,,6,fabio+gioia
-P389,Q24,numeric,5a708aa8c868a712fd72aa6f#0,Hebrew_numerals,Arabic numerals,8,43,0.1860,9,,,fabio
-P390,Q24,numeric,5a708ab3c868a712fd72ab39#0,Ian_Botham,No,8,14,0.5714,10,,,fabio
-P391,Q24,numeric,5a708bd3c868a712fd72bd84#3,Buzzkill_(TV_series),#,8,47,0.1702,,1,,gioia
-P392,Q24,numeric,5a708bdac868a712fd72be87#0,IBM_1620,BCD character,8,51,0.1569,,2,,gioia+daniel
-P393,Q24,numeric,5a708ba0c868a712fd72ba53#5,Serial_port,"8P8C (""RJ45"") / EIA/TIA-561",8,8,1.0000,,,1,fabio
-P394,Q24,numeric,5a708ba0c868a712fd72ba53#8,Serial_port,"8P8C (""RJ45"") / Cyclades",8,8,1.0000,,,2,fabio
-P395,Q24,numeric,5a708ba0c868a712fd72ba53#9,Serial_port,"8P8C (""RJ45"") / Digi (ALTPIN option)",8,8,1.0000,,,3,fabio
-P396,Q24,numeric,5a708af5c868a712fd72af64#0,Seinfeld,Season,8,9,0.8889,,,4,fabio
-P397,Q24,numeric,5a708ba0c868a712fd72ba53#3,Serial_port,DE-9 (TIA-574),8,9,0.8889,,,5,daniel+fabio
-P398,Q24,numeric,5a708af5c868a712fd72af63#0,Seinfeld,Season,8,10,0.8000,,,7,daniel
-P399,Q24,numeric,5a708ba0c868a712fd72ba53#11,Serial_port,"10P10C (""RJ50"") / Cyclades",8,10,0.8000,,,8,daniel
-P400,Q24,numeric,5a708ba0c868a712fd72ba53#12,Serial_port,"10P10C (""RJ50"") / Digi",8,10,0.8000,,,9,fabio
-P401,Q24,numeric,5a708ba0c868a712fd72ba53#2,Serial_port,DB-25,8,10,0.8000,,,10,daniel
-P402,Q25,numeric,5a709503c868a712fd7385b9#3,City_of_York_(UK_Parliament_constituency),Votes,2,9,0.1667,1,,,fabio
-P403,Q25,numeric,5a709515c868a712fd7388a3#3,Sheffield_Heeley_(UK_Parliament_constituency),Votes,2,5,0.2500,2,,3,fabio
-P404,Q25,numeric,5a709542c868a712fd738db5#3,Carmarthen_West_and_South_Pembrokeshire_(UK_Parliament_constituency),Votes,2,9,0.1667,3,,,daniel+fabio
-P405,Q25,numeric,5a7095d7c868a712fd73a832#3,Aberdeen_North_(UK_Parliament_constituency),Votes,2,6,0.2222,4,,5,gioia+daniel
-P406,Q25,numeric,5a709620c868a712fd73c6a9#3,Edmonton_(UK_Parliament_constituency),Votes,2,7,0.2000,5,,10,fabio
-P407,Q25,numeric,5a70a15fc868a712fd74e0fa#3,Peckham_(UK_Parliament_constituency),Votes,2,5,0.2500,6,,4,gioia
-P408,Q25,numeric,5a70a30cc868a712fd75133f#3,Denbigh_(UK_Parliament_constituency),Votes,2,4,0.2857,7,,1,fabio
-P409,Q25,numeric,5a70c50ac868a712fd77f5b5#3,"United_States_Senate_election_in_Kansas,_1996",Votes,2,7,0.2000,8,,,fabio
-P410,Q25,numeric,5a70ccb9c868a712fd78b0f5#3,Electoral_results_for_the_district_of_Torrens,Votes,2,9,0.1667,9,,,fabio+gioia
-P411,Q25,numeric,5a70ccffc868a712fd78b8d7#3,Electoral_results_for_the_district_of_Murray_Valley,Votes,2,6,0.2222,10,,6,daniel+fabio
-P412,Q25,numeric,5a70e81ac868a712fd7b1adb#3,"Constituency_election_results_in_the_United_Kingdom_general_election,_1923",Votes,2,4,0.2857,,,2,fabio
-P413,Q25,numeric,5a70e3bac868a712fd7aaaa7#3,"Results_of_the_South_Australian_state_election,_1970_(House_of_Assembly)",Votes,2,6,0.2222,,,7,gioia+daniel
-P414,Q25,numeric,5a70e79ac868a712fd7b0ced#3,"Results_of_the_Western_Australian_state_election,_1959_(Legislative_Assembly)",Votes,2,6,0.2222,,,8,gioia
-P415,Q25,numeric,5a70e867c868a712fd7b22c6#3,"Liverpool_City_Council_election,_1947",Votes,2,6,0.2222,,,9,fabio
+P230,Q16,categorical,5a70ca00c868a712fd786b11#0,List_of_accolades_received_by_the_Pirates_of_the_Caribbean_franchise,Award,4,33,0.1111,8,8,,gioia
+P231,Q16,categorical,5a70ca24c868a712fd786f1c#0,List_of_accolades_received_by_Sam_Raimi's_Spider-Man_film_trilogy,Award,4,15,0.2222,9,9,,fabio
+P232,Q16,categorical,5a70ca24c868a712fd786f1d#0,List_of_accolades_received_by_Sam_Raimi's_Spider-Man_film_trilogy,Award,4,16,0.2105,10,10,,daniel
+P233,Q16,categorical,5a70cba2c868a712fd788f5d#0,List_of_accolades_received_by_the_Alien_franchise,Organization,4,6,0.4444,,,2,fabio
+P234,Q16,categorical,5a708b4ac868a712fd72b4f0#0,Raiders_of_the_Lost_Ark,Association,3,5,0.3333,,,3,daniel
+P235,Q16,categorical,5a70cba2c868a712fd788f57#0,List_of_accolades_received_by_the_Predator_franchise,Organization,3,5,0.3333,,,4,daniel
+P236,Q16,categorical,5a709080c868a712fd7314f2#0,The_Cell,Award,3,6,0.3000,,,5,gioia
+P237,Q16,categorical,5a708e19c868a712fd72e325#0,Bram_Stoker's_Dracula,Award,2,2,0.2857,,,6,fabio+gioia
+P238,Q16,categorical,5a709fa8c868a712fd74b3e2#0,The_Witches_of_Eastwick_(film),Awarding body,3,7,0.2727,,,7,gioia+daniel
+P239,Q16,categorical,5a70c178c868a712fd77adeb#0,Captain_America:_The_First_Avenger,Award,3,8,0.2500,,,8,gioia
+P240,Q16,categorical,5a70cba2c868a712fd788f5b#0,List_of_accolades_received_by_the_Alien_franchise,Organization,3,8,0.2500,,,9,daniel+fabio
+P241,Q16,categorical,5a708afac868a712fd72afba#0,The_Matrix,Award,2,3,0.2500,,,10,gioia
+P242,Q17,categorical,5a70aa49c868a712fd75b710#2,Pedro_Geromel,League / Division,4,8,0.4444,1,1,,gioia
+P243,Q17,categorical,5a708d07c868a712fd72cef4#2,Miroslav_Klose,League,3,4,0.5000,2,2,1,gioia
+P244,Q17,categorical,5a709029c868a712fd730b5b#2,Clarence_Seedorf,Club performance / League,3,6,0.3750,3,3,,fabio
+P245,Q17,categorical,5a709247c868a712fd733cd1#2,Mark_Hughes,League / Division,3,6,0.3750,4,4,,fabio
+P246,Q17,categorical,5a7092fdc868a712fd734e4c#2,Michael_Bradley_(soccer),League / Division,3,7,0.3333,5,5,,gioia
+P247,Q17,categorical,5a70936dc868a712fd7358d7#2,Robinho,League / Division,3,8,0.3000,6,6,,gioia+daniel
+P248,Q17,categorical,5a7093a8c868a712fd735f3d#2,José_Kléberson,Club performance / Division,3,7,0.3333,7,7,,daniel
+P249,Q17,categorical,5a70947cc868a712fd737842#2,Josip_Šimunić,League / Division,3,4,0.5000,8,8,2,gioia
+P250,Q17,categorical,5a7094a1c868a712fd737bb9#1,Dunga,Club performance / League / Brazil,3,9,0.2727,9,9,,fabio+gioia
+P251,Q17,categorical,5a7094a9c868a712fd737c72#2,Vincent_Kompany,League,3,5,0.4286,10,10,,gioia
+P252,Q17,categorical,5a709714c868a712fd73df67#1,Andreas_Görlitz,Club performance / League / Germany,3,4,0.5000,,,3,daniel
+P253,Q17,categorical,5a709fecc868a712fd74be0b#2,Michal_Kadlec,League / Division,3,4,0.5000,,,4,fabio
+P254,Q17,categorical,5a70a40ac868a712fd752b6c#2,Zlatko_Junuzović,League / Division,3,4,0.5000,,,5,fabio
+P255,Q17,categorical,5a70a428c868a712fd752e37#2,Marcelo_Grohe,League / Division,3,4,0.5000,,,6,fabio
+P256,Q17,categorical,5a70a5cdc868a712fd75560d#2,Makoto_Hasebe,League,3,4,0.5000,,,7,gioia
+P257,Q17,categorical,5a70a7a6c868a712fd75771f#2,Rhodolfo,League / Division,3,4,0.5000,,,8,daniel
+P258,Q17,categorical,5a70a868c868a712fd758b09#2,"Marcelo_Oliveira_(footballer,_born_1987)",League / Division,3,4,0.5000,,,9,daniel
+P259,Q17,categorical,5a70aa0bc868a712fd75b183#2,Éverton_Cardoso_da_Silva,League / Division,3,4,0.5000,,,10,fabio+gioia
+P260,Q18,categorical,5a70aac8c868a712fd75c220#2,List_of_awards_and_nominations_received_by_Justin_Timberlake,Award,5,7,0.5556,1,1,1,fabio
+P261,Q18,categorical,5a709e21c868a712fd748c53#0,American_Music_Awards_of_1998,Subcategory,4,20,0.1739,2,2,,gioia
+P262,Q18,categorical,5a709e21c868a712fd748c54#0,American_Music_Awards_of_1999,Subcategory,4,20,0.1739,3,3,,gioia
+P263,Q18,categorical,5a709e21c868a712fd748c59#0,American_Music_Awards_of_2000,Subcategory,4,20,0.1739,4,4,,fabio
+P264,Q18,categorical,5a70c3f3c868a712fd77e499#2,List_of_awards_and_nominations_received_by_Drake,Award,3,10,0.2143,5,5,7,fabio
+P265,Q18,categorical,5a70dd13c868a712fd7a0d19#2,List_of_awards_and_nominations_received_by_Robin_Thicke,Award,3,5,0.3333,6,6,2,gioia
+P266,Q18,categorical,5a708c77c868a712fd72c40c#1,Bee_Gees,Category,2,13,0.1111,7,7,,gioia
+P267,Q18,categorical,5a70922ec868a712fd733a33#3,Brian_McKnight,Category,2,17,0.0909,8,8,,daniel
+P268,Q18,categorical,5a7097d9c868a712fd73f461#2,List_of_awards_and_nominations_received_by_Janet_Jackson,Category,2,14,0.1053,9,9,,gioia
+P269,Q18,categorical,5a709893c868a712fd7401ea#2,List_of_awards_and_nominations_received_by_Whitney_Houston,Categories,2,23,0.0714,10,10,,gioia+daniel
+P270,Q18,categorical,5a709a95c868a712fd74381e#0,American_Music_Awards_of_2004,Subcategory,2,3,0.2500,,,3,gioia+daniel
+P271,Q18,categorical,5a70b2c9c868a712fd768595#2,List_of_awards_and_nominations_received_by_Norah_Jones,Award,2,3,0.2500,,,4,gioia
+P272,Q18,categorical,5a70c006c868a712fd778bf2#2,List_of_awards_and_nominations_received_by_Evanescence,Award,2,3,0.2500,,,5,daniel
+P273,Q18,categorical,5a709a95c868a712fd74381d#0,American_Music_Awards_of_2004,Subcategory,2,4,0.2222,,,6,gioia+daniel
+P274,Q18,categorical,5a709e21c868a712fd748c31#0,American_Music_Awards_of_1983,Subcategory,2,5,0.2000,,,8,fabio
+P275,Q18,categorical,5a709e21c868a712fd748c32#0,American_Music_Awards_of_1983,Subcategory,2,5,0.2000,,,9,fabio
+P276,Q18,categorical,5a709e21c868a712fd748c37#0,American_Music_Awards_of_1981,Subcategory,2,5,0.2000,,,10,daniel
+P277,Q19,numeric,5a708e5cc868a712fd72e8ed#3,Chuck_Grassley,Votes,2,13,0.1053,1,,,daniel
+P278,Q19,numeric,5a709440c868a712fd73729b#3,Plymouth_Devonport_(UK_Parliament_constituency),Votes,2,8,0.1429,2,,,daniel+fabio
+P279,Q19,numeric,5a709594c868a712fd739a3f#3,Calgary-Shaw,,2,9,0.1333,3,,,gioia
+P280,Q19,numeric,5a7095e9c868a712fd73adef#3,City_of_Chester_(UK_Parliament_constituency),Votes,2,8,0.1429,4,,,fabio
+P281,Q19,numeric,5a7095edc868a712fd73b05d#3,Wirral_West_(UK_Parliament_constituency),Votes,2,9,0.1333,5,,,gioia
+P282,Q19,numeric,5a7095eec868a712fd73b187#3,Liverpool_Walton_(UK_Parliament_constituency),Votes,2,10,0.1250,6,,,fabio
+P283,Q19,numeric,5a709602c868a712fd73b8b4#3,Leeds_North_East_(UK_Parliament_constituency),Votes,2,6,0.1667,7,,,daniel
+P284,Q19,numeric,5a70962fc868a712fd73ca13#2,Jonquière_(electoral_district),Votes,2,11,0.1176,8,,,fabio
+P285,Q19,numeric,5a709767c868a712fd73eb3b#3,Perth_(UK_Parliament_constituency),Votes,2,8,0.1429,9,,,gioia
+P286,Q19,numeric,5a709985c868a712fd74191d#3,"Lambeth_London_Borough_Council_election,_2002",Votes,2,14,0.1000,10,,,fabio+gioia
+P287,Q19,numeric,5a70a13cc868a712fd74dccf#3,Frome_(UK_Parliament_constituency),Votes,2,4,0.2000,,,1,fabio
+P288,Q19,numeric,5a70a168c868a712fd74e347#3,Hythe_(UK_Parliament_constituency),Votes,2,4,0.2000,,,2,fabio
+P289,Q19,numeric,5a70a18fc868a712fd74e956#3,Cleveland_(UK_Parliament_constituency),Votes,2,4,0.2000,,,3,daniel+fabio
+P290,Q19,numeric,5a70c24ec868a712fd77c0fb#3,"Cleveland_by-election,_1902",Votes,2,4,0.2000,,,4,gioia
+P291,Q19,numeric,5a70c96cc868a712fd785f27#3,Siglap_Single_Member_Constituency,Votes,2,4,0.2000,,,5,gioia
+P292,Q19,numeric,5a709e9ec868a712fd749869#3,"Chorley_Borough_Council_election,_2003",Votes,2,5,0.1818,,,6,daniel
+P293,Q19,numeric,5a70a15fc868a712fd74e111#3,Petersfield_(UK_Parliament_constituency),Votes,2,5,0.1818,,,7,gioia
+P294,Q19,numeric,5a70ac64c868a712fd75e93c#3,"Daventry_District_Council_election,_2003",Votes,2,5,0.1818,,,8,daniel+fabio
+P295,Q19,numeric,5a70bf31c868a712fd7778be#3,"Worcester_City_Council_election,_2002",Votes,2,5,0.1818,,,9,gioia+daniel
+P296,Q19,numeric,5a70cac1c868a712fd787dd6#3,"Copeland_Borough_Council_election,_2007",Votes,2,5,0.1818,,,10,fabio
+P297,Q20,numeric,5a708a6fc868a712fd72a671#2,ASCII,Dec,9,33,0.2727,1,,,fabio
+P298,Q20,numeric,5a708aa8c868a712fd72aa6f#0,Hebrew_numerals,Arabic numerals,9,43,0.2093,2,,,daniel
+P299,Q20,numeric,5a708affc868a712fd72aff7#10,Time_zone,,9,26,0.3462,3,,,gioia
+P300,Q20,numeric,5a708affc868a712fd72aff7#11,Time_zone,,9,26,0.3462,4,,,gioia+daniel
+P301,Q20,numeric,5a708affc868a712fd72aff7#12,Time_zone,,9,26,0.3462,5,,,daniel+fabio
+P302,Q20,numeric,5a708affc868a712fd72aff7#13,Time_zone,,9,26,0.3462,6,,,fabio
+P303,Q20,numeric,5a708affc868a712fd72aff7#14,Time_zone,,9,26,0.3462,7,,,gioia+daniel
+P304,Q20,numeric,5a708affc868a712fd72aff7#15,Time_zone,,9,26,0.3462,8,,,daniel+fabio
+P305,Q20,numeric,5a708affc868a712fd72aff7#16,Time_zone,,9,26,0.3462,9,,,gioia
+P306,Q20,numeric,5a708affc868a712fd72aff7#17,Time_zone,,9,26,0.3462,10,,,daniel
+P307,Q20,numeric,5a708b3bc868a712fd72b3d2#0,Interval_(music),Number of semitones,9,13,0.6923,,,1,daniel
+P308,Q20,numeric,5a708b3bc868a712fd72b3d8#0,Interval_(music),Specific interval / Number of semitones,9,13,0.6923,,,2,daniel
+P309,Q20,numeric,5a7091acc868a712fd732b22#4,Budapest_Honvéd_FC,Domestic / League / D,9,13,0.6923,,,3,daniel
+P310,Q20,numeric,5a709437c868a712fd737190#3,"United_States_House_of_Representatives_elections,_1906",Democratic / Seats,9,14,0.6429,,,4,gioia
+P311,Q20,numeric,5a709438c868a712fd7371b8#3,"United_States_House_of_Representatives_elections,_1900",Democratic / Seats,9,14,0.6429,,,5,fabio
+P312,Q20,numeric,5a70944cc868a712fd7373b0#3,"United_States_House_of_Representatives_elections,_1898",Democratic / Seats,9,15,0.6000,,,6,fabio
+P313,Q20,numeric,5a708f8cc868a712fd72ff55#2,4-bit,Decimal,9,16,0.5625,,,7,gioia
+P314,Q20,numeric,5a7091acc868a712fd732b20#4,FC_Dinamo_Tbilisi,L / League,9,16,0.5625,,,8,fabio+gioia
+P315,Q20,numeric,5a7091d3c868a712fd732f9d#4,Ferencvárosi_TC,Domestic,9,16,0.5625,,,9,gioia
+P316,Q20,numeric,5a709438c868a712fd7371ab#1,"United_States_House_of_Representatives_elections,_1910",Democratic / Seats,9,16,0.5625,,,10,gioia
+P317,Q21,numeric,5a708a7bc868a712fd72a766#0,National_League_Championship_Series,Year,6,48,0.1250,1,,,daniel
+P318,Q21,numeric,5a708a7bc868a712fd72a767#0,American_League_Championship_Series,Year,6,48,0.1250,2,,,fabio
+P319,Q21,numeric,5a708a7cc868a712fd72a768#0,American_League_Division_Series,Year,6,23,0.2609,3,,,fabio
+P320,Q21,numeric,5a708a7cc868a712fd72a76a#0,National_League_Division_Series,Year,6,23,0.2609,4,,,gioia+daniel
+P321,Q21,numeric,5a708a81c868a712fd72a7c9#0,Brisbane_Lions,Season,6,7,0.8571,5,,3,gioia
+P322,Q21,numeric,5a708a98c868a712fd72a991#0,Eurovision_Song_Contest,Year,6,14,0.4286,6,,,fabio+gioia
+P323,Q21,numeric,5a708a9ec868a712fd72a9de#0,Miami_Marlins,Year,6,24,0.2500,7,,,gioia+daniel
+P324,Q21,numeric,5a708aaac868a712fd72aa83#0,Houston_Texans,Year,6,15,0.4000,8,,,fabio
+P325,Q21,numeric,5a708abcc868a712fd72abb4#0,Kentucky_Derby,Year,6,142,0.0423,9,,,gioia
+P326,Q21,numeric,5a708acec868a712fd72aca8#0,Milwaukee_Brewers,MLB season,6,6,1.0000,10,,1,daniel+fabio
+P327,Q21,numeric,5a708acec868a712fd72aca8#1,Milwaukee_Brewers,Team season,6,6,1.0000,,,2,daniel
+P328,Q21,numeric,5a708ce2c868a712fd72cc62#0,Hong_Kong_Sevens,Year,6,7,0.8571,,,4,fabio
+P329,Q21,numeric,5a708cffc868a712fd72ce5d#0,Grammy_Award_for_Best_New_Artist,Year,6,7,0.8571,,,5,fabio
+P330,Q21,numeric,5a708d13c868a712fd72cfea#0,Grammy_Award_for_Best_Country_Song,Year,6,7,0.8571,,,6,gioia+daniel
+P331,Q21,numeric,5a708e1fc868a712fd72e3ba#0,Chen_Long,Year,6,9,0.6667,,,7,daniel
+P332,Q21,numeric,5a708b97c868a712fd72b9e8#0,Grand_National,Year,6,10,0.6000,,,8,daniel
+P333,Q21,numeric,5a708ba7c868a712fd72bb45#0,Southern_Conference,Year,6,10,0.6000,,,9,fabio
+P334,Q21,numeric,5a708bebc868a712fd72bfb3#0,Graham_Norton,Year,6,10,0.6000,,,10,fabio+gioia
+P335,Q22,numeric,5a708a6fc868a712fd72a671#2,ASCII,Dec,5,33,0.1515,1,,,gioia+daniel
+P336,Q22,numeric,5a708a7bc868a712fd72a753#2,Politics_of_Brazil,Chamber / Seats,5,19,0.2632,2,,,gioia+daniel
+P337,Q22,numeric,5a708a7dc868a712fd72a78c#8,Bobby_Charlton,Continental / Goals / Europe,5,8,0.6250,3,,3,daniel
+P338,Q22,numeric,5a708a87c868a712fd72a81a#4,Chinese_numerals,Value,5,13,0.3846,4,,,daniel
+P339,Q22,numeric,5a708a98c868a712fd72a97f#2,European_People's_Party_Group,MEPs 2009–14,5,17,0.2941,5,,,daniel
+P340,Q22,numeric,5a708aa4c868a712fd72aa26#3,Gordon_Banks,Cup / Apps / FA Cup,5,13,0.3846,6,,,daniel
+P341,Q22,numeric,5a708aa4c868a712fd72aa26#5,Gordon_Banks,League Cup / Apps / League Cup,5,12,0.4167,7,,10,daniel
+P342,Q22,numeric,5a708aa8c868a712fd72aa6f#0,Hebrew_numerals,Arabic numerals,5,43,0.1163,8,,,gioia
+P343,Q22,numeric,5a708ae6c868a712fd72ae6f#3,Roberto_Baggio,Cup / Apps,5,14,0.3571,9,,,fabio
+P344,Q22,numeric,5a708afdc868a712fd72afca#12,Demographics_of_Turkey,Albanian,5,32,0.1562,10,,,daniel
+P345,Q22,numeric,5a708bdac868a712fd72be87#0,IBM_1620,BCD character,5,51,0.0980,,1,,fabio+gioia
+P346,Q22,numeric,5a708bdac868a712fd72be87#1,IBM_1620,Tape / In,5,50,0.1000,,2,,fabio
+P347,Q22,numeric,5a708bdac868a712fd72be87#2,IBM_1620,Tape / Out,5,49,0.1020,,3,,daniel
+P348,Q22,numeric,5a708bdac868a712fd72be88#0,IBM_1620,Tape / In,5,28,0.1786,,4,,gioia
+P349,Q22,numeric,5a708bdac868a712fd72be88#1,IBM_1620,Tape / Out,5,27,0.1852,,5,,daniel+fabio
+P350,Q22,numeric,5a708bafc868a712fd72bbe9#4,Andoni_Goikoetxea_Olaskoaga,Cup / Goals / Copa del Rey,5,5,1.0000,,,1,fabio
+P351,Q22,numeric,5a708bb4c868a712fd72bc0c#5,"Plumas_County,_California",,5,7,0.7143,,,2,gioia
+P352,Q22,numeric,5a708b8fc868a712fd72b968#4,Polyomino,D2 (90°) (A056877),5,8,0.6250,,,4,daniel
+P353,Q22,numeric,5a708bb6c868a712fd72bc1f#5,"Siskiyou_County,_California",,5,9,0.5556,,,5,daniel
+P354,Q22,numeric,5a708b4ac868a712fd72b4df#5,Peter_Bonetti,League Cup / Apps / League Cup,5,10,0.5000,,,6,daniel
+P355,Q22,numeric,5a708b31c868a712fd72b333#3,Dennis_Bergkamp,Europe / Goals,5,11,0.4545,,,7,daniel
+P356,Q22,numeric,5a708bb6c868a712fd72bc1c#5,"Tuolumne_County,_California",,5,11,0.4545,,,8,daniel
+P357,Q22,numeric,5a708bb6c868a712fd72bc20#4,"Trinity_County,_California",,5,11,0.4545,,,9,daniel
+P358,Q23,numeric,5a7091c3c868a712fd732dd8#4,List_of_lakes_in_Minnesota,Littoral zone (acres),5,794,0.0063,1,,,daniel
+P359,Q23,numeric,5a70bb7dc868a712fd772a62#0,List_of_New_Zealand_Kiwis_representatives,No.,5,800,0.0062,2,,,fabio
+P360,Q23,numeric,5a70c476c868a712fd77ee79#1,List_of_townlands_of_County_Galway,Acres,5,1033,0.0048,3,,,daniel
+P361,Q23,numeric,5a70d211c868a712fd792603#1,List_of_compositions_by_Franz_Schubert,D utd,5,1101,0.0045,4,,,fabio
+P362,Q23,numeric,5a709efbc868a712fd74a2b2#0,List_of_solo_keyboard_sonatas_by_Domenico_Scarlatti,K,4,556,0.0072,5,,,fabio
+P363,Q23,numeric,5a709efbc868a712fd74a2b2#1,List_of_solo_keyboard_sonatas_by_Domenico_Scarlatti,L,4,544,0.0073,6,,,daniel
+P364,Q23,numeric,5a70a898c868a712fd758f54#0,List_of_New_Testament_minuscules_(1–1000),#,4,501,0.0080,7,,,fabio
+P365,Q23,numeric,5a70a965c868a712fd75a414#3,List_of_compositions_by_Antonio_Vivaldi,RV,4,687,0.0058,8,,,fabio
+P366,Q23,numeric,5a70ab46c868a712fd75cdb2#0,Septuagint_manuscripts,Symbol,4,2229,0.0018,9,,,daniel
+P367,Q23,numeric,5a70b4bac868a712fd76ae09#0,List_of_mountains_of_Switzerland,Height rank,4,451,0.0088,10,,,gioia+daniel
+P368,Q23,numeric,5a70c112c868a712fd77a371#3,"Stratford-on-Avon_District_Council_election,_2008",Votes,3,5,0.3750,,,1,daniel
+P369,Q23,numeric,5a70c095c868a712fd779903#3,"Welwyn_Hatfield_District_Council_election,_2004",Votes,3,7,0.3000,,,2,fabio
+P370,Q23,numeric,5a70e49cc868a712fd7abca6#3,"City_of_Bradford_Metropolitan_District_Council_election,_2015",Votes,3,8,0.2727,,,3,gioia
+P371,Q23,numeric,5a709203c868a712fd7334ea#2,Kevin_Lamoureux,Votes,3,9,0.2500,,,4,daniel
+P372,Q23,numeric,5a7092c4c868a712fd73483c#2,Inkster_(electoral_district),Votes,3,9,0.2500,,,5,fabio+gioia
+P373,Q23,numeric,5a70ddfcc868a712fd7a2373#2,"Carmarthenshire_County_Council_election,_2008",Votes,3,9,0.2500,,,6,gioia
+P374,Q23,numeric,5a70e59cc868a712fd7addde#3,"Tendring_District_Council_election,_2011",Votes,3,10,0.2308,,,7,gioia+daniel
+P375,Q23,numeric,5a70958fc868a712fd739868#2,Victoria-Tobique,Votes,2,6,0.2000,,,8,fabio
+P376,Q23,numeric,5a709593c868a712fd7399dd#2,Cumberland_(Saskatchewan_provincial_electoral_district),Votes,2,6,0.2000,,,9,fabio
+P377,Q23,numeric,5a709055c868a712fd731069#2,Vancouver_Centre,Votes,2,7,0.1818,,,10,gioia
+P378,Q24,numeric,5a708a6fc868a712fd72a671#2,ASCII,Dec,7,33,0.2121,1,,,gioia
+P379,Q24,numeric,5a708a87c868a712fd72a821#0,Chemical_element,Atomic no.,7,118,0.0593,2,,,daniel
+P380,Q24,numeric,5a708a8ac868a712fd72a85b#0,Chromosome,Chromosome,7,25,0.2800,3,,5,fabio
+P381,Q24,numeric,5a708affc868a712fd72aff7#10,Time_zone,,7,26,0.2692,4,,9,daniel
+P382,Q24,numeric,5a708affc868a712fd72aff7#11,Time_zone,,7,26,0.2692,5,,10,daniel
+P383,Q24,numeric,5a708affc868a712fd72aff7#12,Time_zone,,7,26,0.2692,6,,,daniel
+P384,Q24,numeric,5a708affc868a712fd72aff7#13,Time_zone,,7,26,0.2692,7,,,daniel
+P385,Q24,numeric,5a708affc868a712fd72aff7#14,Time_zone,,7,26,0.2692,8,,,daniel
+P386,Q24,numeric,5a708affc868a712fd72aff7#15,Time_zone,,7,26,0.2692,9,,,fabio+gioia
+P387,Q24,numeric,5a708affc868a712fd72aff7#16,Time_zone,,7,26,0.2692,10,,,daniel
+P388,Q24,numeric,5a708cadc868a712fd72c7be#0,Colin_Cowdrey,No,7,22,0.3182,,,1,daniel
+P389,Q24,numeric,5a708ea1c868a712fd72ef9e#0,Geoffrey_Boycott,No,7,22,0.3182,,,2,fabio
+P390,Q24,numeric,5a708bacc868a712fd72bbb8#2,"Humboldt_County,_California",,7,23,0.3043,,,3,fabio
+P391,Q24,numeric,5a708df2c868a712fd72e0e9#0,South_Jeolla_Province,#,7,24,0.2917,,,4,gioia
+P392,Q24,numeric,5a708affc868a712fd72aff7#27,Time_zone,,7,25,0.2800,,,6,daniel
+P393,Q24,numeric,5a708affc868a712fd72aff7#3,Time_zone,,7,25,0.2800,,,7,gioia
+P394,Q24,numeric,5a708affc868a712fd72aff7#51,Time_zone,,7,25,0.2800,,,8,fabio
+P395,Q25,numeric,5a709efbc868a712fd74a2b2#0,List_of_solo_keyboard_sonatas_by_Domenico_Scarlatti,K,3,556,0.0054,1,,,fabio+gioia
+P396,Q25,numeric,5a709efbc868a712fd74a2b2#1,List_of_solo_keyboard_sonatas_by_Domenico_Scarlatti,L,3,544,0.0055,2,,,gioia
+P397,Q25,numeric,5a709efbc868a712fd74a2b2#2,List_of_solo_keyboard_sonatas_by_Domenico_Scarlatti,P,3,532,0.0056,3,,,gioia
+P398,Q25,numeric,5a709fc8c868a712fd74b61b#3,Purbeck_District_Council_elections,Votes,3,6,0.3000,4,,1,gioia
+P399,Q25,numeric,5a70a898c868a712fd758f54#0,List_of_New_Testament_minuscules_(1–1000),#,3,501,0.0059,5,,,daniel
+P400,Q25,numeric,5a70a965c868a712fd75a414#3,List_of_compositions_by_Antonio_Vivaldi,RV,3,687,0.0043,6,,,daniel
+P401,Q25,numeric,5a70ab46c868a712fd75cdb2#0,Septuagint_manuscripts,Symbol,3,2229,0.0013,7,,,gioia
+P402,Q25,numeric,5a70b4bac868a712fd76ae09#0,List_of_mountains_of_Switzerland,Height rank,3,451,0.0066,8,,,fabio+gioia
+P403,Q25,numeric,5a70b4bac868a712fd76ae09#1,List_of_mountains_of_Switzerland,Prom. rank,3,447,0.0067,9,,,daniel+fabio
+P404,Q25,numeric,5a70bb7dc868a712fd772a62#0,List_of_New_Zealand_Kiwis_representatives,No.,3,800,0.0037,10,,,gioia
+P405,Q25,numeric,5a70c8ccc868a712fd784ce8#3,"Lancaster_City_Council_election,_2011",Votes,3,7,0.2727,,,2,fabio
+P406,Q25,numeric,5a70d635c868a712fd79869e#3,"City_of_Bradford_Metropolitan_District_Council_election,_1976",Votes,3,7,0.2727,,,3,daniel
+P407,Q25,numeric,5a70c752c868a712fd782a32#3,"Pendle_Borough_Council_election,_2007",Votes,3,8,0.2500,,,4,daniel
+P408,Q25,numeric,5a709431c868a712fd737129#3,Bosworth_(UK_Parliament_constituency),Votes,2,5,0.2000,,,5,daniel+fabio
+P409,Q25,numeric,5a709593c868a712fd7399d4#2,Cumberland_(Saskatchewan_provincial_electoral_district),Votes,2,5,0.2000,,,6,gioia+daniel
+P410,Q25,numeric,5a709622c868a712fd73c864#3,Dover_(UK_Parliament_constituency),Votes,2,5,0.2000,,,7,gioia
+P411,Q25,numeric,5a709982c868a712fd74189c#3,Lambeth_London_Borough_Council_elections,Votes,2,5,0.2000,,,8,gioia+daniel
+P412,Q25,numeric,5a709a2dc868a712fd7429d5#3,North_Cornwall_District_Council_elections,Votes,2,5,0.2000,,,9,fabio+gioia
+P413,Q25,numeric,5a70958dc868a712fd73973e#2,Evangeline-Miscouche,Votes,2,6,0.1818,,,10,gioia
