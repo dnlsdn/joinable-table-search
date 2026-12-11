@@ -1,16 +1,18 @@
 # Demo script (about 3 minutes, Gioia)
 
 The live demo of the presentation: MergeList on the full index, from the web page of
-`jts serve`. Every number below was measured on `index/full` (550,130 tables, 2,299,351
-columns) on Gioia's Mac, 9 Dec 2026, warm (after the first query); the first query after
-starting the server is slower (JIT), so run the warm-up of "Before the talk".
+`jts serve`. Every number below was measured on `index/full` (550,271 tables, 2,297,528
+columns, built after the normalizer change of #12) on 11 Dec 2026, warm (after the first
+query), on Daniel's laptop (the one used in class) and on Gioia's Mac, with the same postings,
+candidates and rankings on both; the first query after starting the server is slower (JIT), so
+run the warm-up of "Before the talk".
 
 ## Before the talk (5 minutes before)
 
 1. The laptop used in class has `target/jts.jar` built from `main` and `index/full` built from
-   the archive (`jts index data/raw/tables.tar.gz index/full`, about 1 minute; see the
+   the archive (`jts index data/raw/tables.tar.gz index/full`, about 1-2 minutes; see the
    "Commands" table of `CLAUDE.md`). No internet is needed.
-2. Start the server and wait for "Open http://localhost:8080/" (about 5 s):
+2. Start the server and wait for "Open http://localhost:8080/" (5-8 s):
    `java -Xmx3g -jar target/jts.jar serve index/full`
    (Windows: same command; `--port 8081` if 8080 is taken).
 3. Warm-up: open the four "backup links" below once each, then go back to the home page.
@@ -22,11 +24,11 @@ starting the server is slower (JIT), so run the warm-up of "Before the talk".
 |---|---|---|
 | 0:00 | Home page. Type `martello tower`, Find tables. | "The page looks a table up by its Wikipedia page. Under each table, its columns: clicking one makes it the query." |
 | 0:20 | Click **"Country"**. | "The query is the set of 16 distinct values of this column. Its own table is excluded, otherwise it would find itself." |
-| 0:35 | Point at the blue line. | "MergeList read 16 posting lists, 14,415 postings, met 7,529 candidate columns, and kept the top 10 out of 2.3 million columns: about 2 ms." |
-| 0:55 | Scroll the results. | "Good joins: postal codes, NATO country codes, airline codes, ISO 3166-2. Overlap 14 of 16. The yellow column is the joining one; the bold cells are the shared values, shown first." |
-| 1:20 | Home, type values `male\|female`, Search. | "A fast query: two short lists, 77 postings, 0.08 ms. But the result is an accidental join: blood test reference ranges. Sharing 'male' and 'female' says nothing about the topic." |
+| 0:35 | Point at the blue line. | "MergeList read 16 posting lists, 74,422 postings, met 39,682 candidate columns, and kept the top 10 out of 2.3 million columns: about 2 ms." |
+| 0:55 | Scroll the results. | "Good joins: countries by external debt (overlap 15 of 16), national capitals, postal codes, NATO country codes, currencies, airline codes (14 of 16). The yellow column is the joining one; the bold cells are the shared values, shown first." |
+| 1:20 | Home, type values `male\|female`, Search. | "A fast query: two short lists, 80 postings, under 0.1 ms. But the result is an accidental join: blood test reference ranges. Sharing 'male' and 'female' says nothing about the topic." |
 | 1:45 | Home, values `2001\|2002\|...\|2010` (backup link). | "Another accidental join: years. Overlap 10 of 10 with baseball championship series: perfect overlap, no relation. Overlap measures shared values, not meaning: this is what Fabio's E6-E7 measure." |
-| 2:10 | Home, `lewisham deptford`, a table of election results, click **"Party"** (or the backup link). | "The slow query: values like Labour, Conservative, Turnout, Majority are in hundreds of thousands of election tables. MergeList reads every list completely: 793,545 postings, 359,277 candidates, about 9 ms, five times the Country query with the same number of values." |
+| 2:10 | Home, `lewisham deptford`, a table of election results, click **"Party"** (or the backup link). | "The slow query: values like Labour, Conservative, Turnout, Majority are in hundreds of thousands of election tables. MergeList reads every list completely: 793,545 postings, 359,277 candidates, about 9.5 ms, between four and five times the Country query with half as many values." |
 | 2:40 | Point at the two blue lines (or say them). | "The cost grows with the total length of the posting lists read, not with the number of query values: this is the cost model Daniel measures in E4." |
 | 3:00 | End. | |
 
@@ -44,19 +46,33 @@ starting the server is slower (JIT), so run the warm-up of "Before the talk".
 The table ids are those of the archive, so the links work on any laptop whose `index/full` was
 built from the same archive.
 
-## Measured numbers (warm, k = 10, four runs each)
+## Measured numbers (warm, k = 10)
 
 | Query | Values | Lists read | Postings read | Candidates | Time (ms) | Top result |
 |---|---|---|---|---|---|---|
-| "Country", Martello tower | 16 | 16 | 14,415 | 7,529 | 1.6-2.3 | List of postal codes, overlap 14 |
-| male \| female | 2 | 2 | 77 | 59 | 0.07-0.08 | Reference ranges for blood tests, overlap 2 |
-| years 2001-2010 | 10 | 10 | 105,571 | 25,580 | 2.3-2.7 | National League Championship Series, overlap 10 |
-| "Party", Lewisham Deptford | 8 | 8 | 793,545 | 359,277 | 8.9-9.4 | Leeds Central by-election 1999, overlap 8 |
+| "Country", Martello tower | 16 | 16 | 74,422 | 39,682 | 1.95-3.3 | List of countries by external debt, overlap 15 |
+| male \| female | 2 | 2 | 80 | 62 | 0.07-0.20 | Reference ranges for blood tests, overlap 2 |
+| years 2001-2010 | 10 | 10 | 106,843 | 25,993 | 2.3-3.1 | National League Championship Series, overlap 10 |
+| "Party", Lewisham Deptford | 8 | 8 | 793,545 | 359,277 | 8.8-10.0 | Leeds Central by-election 1999, overlap 8 |
+
+Times: the range over Daniel's five runs and Gioia's five, after one warm-up run each (the
+first run after the warm-up is often the slowest). The postings, candidates and top 10 are the
+same on both laptops. Before #12 the Country query read only 14,415 postings: its values were
+"23x15px spain" ..., which joined only other flag columns; now they are plain country names and
+join every list of countries.
 
 ## Rehearsal
 
-To do on the laptop used in class, after it is chosen (issue for Daniel and Fabio). Write here
-the date, the laptop, the times seen, and anything that did not work.
+Laptop used in class: Daniel's (MacBook Air, 8 GB RAM, `-Xmx3g`), chosen in #7.
+
+- 11 Dec 2026, 10:20, Daniel's laptop: steps 1-3 of "Before the talk" with `target/jts.jar`
+  built from `main` (c82df8d) and `index/full` rebuilt after #12. Index opened in 8.0 s; the
+  four backup links work, times in the table above; nothing failed.
+- 11 Dec 2026, 10:30, Gioia's Mac (8 GB RAM, `-Xmx3g`): `index/full` rebuilt (66.8 s,
+  691 MB), server opened the index in 4.9 s; same four queries, same numbers and rankings.
+
+The ranking shown by the page is the one checked by `DemoServerTest` on the hand-made cases;
+the overlaps on the full index are those Daniel's E3 recomputes from the raw archive.
 
 ## If something goes wrong
 
