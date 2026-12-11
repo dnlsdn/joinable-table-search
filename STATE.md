@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D5 done (10 Dec): E4-E5 in `results/efficiency/` (MergeList median 0.31 ms, p95 8.7 ms on the full index; time = 15 ns x postings, R² 0.85); next: D6 slides, judgments (#10, when the new pool is pushed), demo times (#7); late on the timeline |
+| Data, correctness, efficiency, deck | Daniel | D6 done (11 Dec): `slides/daniel.md` (6 slides, about 6 min) and `slides/domande-daniel.md` (16 questions); demo rehearsal times posted in #7; next: D7 deck, waits for G5 and F6 (`slides/gioia.md`, `slides/fabio.md` not pushed yet); judgments (#10) when the new pool is pushed; late on the timeline |
 | System: index, MergeList, demo | Gioia | G4 in progress (9 Dec): `jts serve` page and `docs/demo.md` pushed; demo laptop = Daniel's (Gioia, #7); waits for Daniel's rehearsal on it (`docs/demo.md`) |
 | Dataset statistics, effectiveness | Fabio | F3 waits for approval (#10, 10 Dec); F4 prepared: 415 pairs to judge in `evaluation/judgments/judge-<name>.csv`, to fill as soon as F3 is approved |
 
@@ -24,6 +24,22 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 11 Dec 2026 10:55, Daniel: D6 slides (done)
+
+`slides/daniel.md`: 6 slides in Italian, each with title, one line, figure or table, footnote
+(machine, dataset), source and speech (about 50 s each): 1 correctness overview (E1-E3 table),
+2 mutation check, 3 E3 at full scale, 4 E4 latency by |Q| stratum (`fig-e4-latency-by-stratum`),
+5 cost model (`fig-e4-time-vs-postings`), 6 E5 scaling (`fig-e5-latency`). Every number checked
+against `results/` (two overstated claims corrected: BooleanQuery p95 is 8-12x MergeList, not
+always 10x; the >100 stratum has the highest median, 0.43 ms, so the slide says the 1-5
+stratum has the highest p95 instead). `slides/domande-daniel.md`: 16 questions with short
+answers. Found while writing: the E4 points far above the line (one-value "turnout" queries,
+15 ms) are slow because every candidate ties with the k-th (overlap 1), so `topK` builds and
+sorts the keys of all 342k candidates; adding candidates to the fit gives R² 0.87 (from 0.85).
+Correct, only slower; noted as a possible improvement (heap selection), not changed.
+Demo rehearsal on Daniel's laptop done (#7): times and the numbers of `docs/demo.md` that
+changed after #12 posted there for Gioia. Next: D7 deck, waits for G5 and F6.
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
 

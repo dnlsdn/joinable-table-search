@@ -72,7 +72,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
   command each and `results/correctness/` holds their reports, mutation check included.
 - [x] **D5 Efficiency experiments E4-E5** — done when `results/efficiency/` holds the CSVs and
   figures, with repetitions and spread.
-- [ ] **D6 Slides** — done when `slides/daniel.md` holds content, figures and speech of the
+- [x] **D6 Slides** — done when `slides/daniel.md` holds content, figures and speech of the
   correctness and efficiency slides, with the oral questions in `slides/domande-daniel.md`.
 - [ ] **D7 Deck** — done when the final pptx and PDF are generated from the three
   `slides/<name>.md` and reviewed by all three.
