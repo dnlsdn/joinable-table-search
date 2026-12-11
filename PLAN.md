@@ -90,7 +90,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
 - [x] **G4 Demo interface** — done when a minimal web page (JDK built-in HTTP server, no new
   dependency) lets you pick a table and a column and shows the joinable tables, and
   `docs/demo.md` holds the demo script, rehearsed on the laptop used in class.
-- [ ] **G5 Slides** — done when `slides/gioia.md` holds the challenges and demo slides with
+- [x] **G5 Slides** — done when `slides/gioia.md` holds the challenges and demo slides with
   speech, and `slides/domande-gioia.md` the oral questions.
 
 ### Fabio
