@@ -1,0 +1,5 @@
+metric,variant,baseline,queries,n_queries,variant_mean,baseline_mean,difference,p_value,method
+P@5,filter,plain,all queries,25,0.3040,0.3040,0.0000,1.0000,exact
+P@5,filter,plain,queries where the filter returns 10,18,0.4222,0.4222,0.0000,1.0000,exact
+P@5,jaccard,plain,all queries,25,0.2880,0.3040,-0.0160,0.5000,exact
+P@5,jaccard,plain,queries where the filter returns 10,18,0.4000,0.4222,-0.0222,0.5000,exact

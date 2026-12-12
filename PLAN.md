@@ -104,9 +104,9 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
   in `results/dataset/`, with a one-line reading of each.
 - [x] **F3 Effectiveness queries** — done when 25 query columns, chosen with a documented
   stratified procedure, and the judging guidelines are pushed and approved in an issue.
-- [ ] **F4 Judgments** — done when the pooled candidates are judged (split among the three, 20%
+- [x] **F4 Judgments** — done when the pooled candidates are judged (split among the three, 20%
   judged twice) and the agreement (Cohen's kappa) is computed.
-- [ ] **F5 Effectiveness experiments E6-E7** — done when `results/effectiveness/` holds the
+- [x] **F5 Effectiveness experiments E6-E7** — done when `results/effectiveness/` holds the
   metrics per stratum and per variant, with significance tests.
 - [ ] **F6 Slides** — done when `slides/fabio.md` holds the dataset and effectiveness slides
   with speech, and `slides/domande-fabio.md` the oral questions.

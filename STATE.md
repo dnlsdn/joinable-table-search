@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck v2 (11 Dec 23:50, not ticked): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, figures redrawn in the deck style, demo screenshot, all three emails on the cover; slides 19-20 (Fabio's E6-E7) still DA COMPLETARE; layouts of slides 19-20 ready (12 Dec): the charts draw themselves from the tables of `slides/fabio.md`; next: reviews (#14), then rebuild after F6 (waits for F5, which waits for `judge-gioia.csv`, still 0/167) |
 | System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40): `judge-gioia.csv` 167/167 (38 useful, 129 not); online links added to `docs/demo.md` (#15); deck pages reviewed and cover email confirmed (12 Dec 11:00, #14); nothing open, next: study for the oral, check the final deck after D7 |
-| Dataset statistics, effectiveness | Fabio | F5 code ready (12 Dec 10:40, not ticked): `evaluation/effectiveness.py` + 73 hand-computed checks, dry run works; F6 drafted (slides 7-8 DA COMPLETARE); F4 waits only for `judge-gioia.csv` (#10, 0/167); next: run F5 as soon as it is pushed, tick F4-F5, fill slides 7-8; late (deadline was 11 Dec 15:00) |
+| Dataset statistics, effectiveness | Fabio | F1-F5 ticked (12 Dec 11:20): E6-E7 in `results/effectiveness/` (P@5 0.304 overall, entity 0.460, categorical 0.375, numeric 0; filter = MergeList, Jaccard -0.016, p 0.5; kappa 0.965 on 83 pairs); next: F6, fill slides 7-8 of `slides/fabio.md` and review his deck pages (#14); late (deadline was 11 Dec 15:00) |
 
 ## Contract changes
 
@@ -24,6 +24,21 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 11:20, Fabio: F4 and F5 done (judgments complete, E6-E7 measured)
+
+F4: all 413 pool pairs judged (Daniel 168, Fabio 161, Gioia 167 rows), 83 judged twice (20%).
+Kappa: daniel+fabio 1.00 (23), fabio+gioia 0.87 (30, only P124 differs), gioia+daniel 1.00 (30),
+overall 0.965 (po 0.988, pe 0.654). Biased upwards: every judge confirmed Claude's suggestions.
+F5: `uv run python evaluation/effectiveness.py evaluation results/effectiveness` (5 s), files in
+`results/effectiveness/`. MergeList P@1/P@5/P@10: entity 0.50/0.46/0.44, categorical
+0.375/0.375/0.362, numeric 0/0/0, all 0.32/0.304/0.292 (95% bootstrap CI of P@5 [0.14, 0.47]).
+E7a filter = MergeList everywhere: on Q01-Q18 its top-10 is the same list, on the numeric
+queries it empties 6 lists and Q22 keeps 5 not useful. E7b Jaccard: P@5 0.288 (-0.016, entity
+0.46->0.42), randomization p 0.50 (exact): no significant difference. Useful pairs in the whole
+pool: 92/413 (numeric 0/137). Checks: 73 hand-computed checks pass; P@k of the three systems and
+the four kappas recomputed by a separate pandas script from `pool.csv` + judgment files: equal.
+Strict rule changes 1 pair only (P124). Next: F6 (slides 7-8), then review pages for #14.
 
 ### 12 Dec 2026 11:00, Gioia: review of her deck pages (#14)
 
