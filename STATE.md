@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck complete (12 Dec, not ticked yet): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, nothing left DA COMPLETARE, E6-E7 on pages 19-20; Gioia's review done; waits for Fabio's review of pages 2-6 and 18-21 and Daniel's own look (#14), then D7 is ticked and the deck delivered (Sun 13 Dec 18:00) |
-| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); deck pages reviewed (#14); texts of #17 accepted (12 Dec 21:10); demo slide lightened with the online link (12 Dec 22:50, `slides/gioia.md` slide 6), layout for `deck.js` waits for Daniel (#18); next: look at the final deck, study for the oral with `slides/domande-gioia.md` |
+| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); deck pages reviewed (#14); texts of #17 accepted (12 Dec 21:10); demo slide lightened with the online link (12 Dec 22:50, `slides/gioia.md` slide 6; footnote removed and slide 7 footnote shortened at 23:05), layout for `deck.js` waits for Daniel (#18); next: look at the final deck, study for the oral with `slides/domande-gioia.md` |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
 ## Contract changes
@@ -24,6 +24,16 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 23:05, Gioia: demo slide without footnote, shorter improvements line (#18)
+
+Asked by Gioia. `slides/gioia.md`: slide 6 (page 22) has no Nota a piè any more; slide 7
+(page 23) Nota a piè becomes "miglioramenti possibili: ProbeSet / JOSIE (leggere solo un
+prefisso delle liste), selezione della top-k con un heap, verifica dei primi candidati con un
+LLM." (no "non fatti", no reference to the two-stage pipeline; the speech still says both). In
+the layout for Daniel (#18) the screenshot caption loses "a caldo". Test build outside the
+repository (node + PowerPoint PDF): only slides 22 and 23 differ from the current repository
+build. Java tests: 68 pass. Next: Daniel pastes the layout of #18 and rebuilds.
 
 ### 12 Dec 2026 22:50, Gioia: demo slide with the online link, fewer numbers (#18)
 

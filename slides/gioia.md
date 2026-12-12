@@ -187,9 +187,6 @@ del relatore, come riserva se lo schermo o la rete non funzionano:
 | anni 2001-2010 | 10 | 106.843 | 25.993 | 2,3-3,1 | National League Championship Series, overlap 10 |
 | "Party", Lewisham Deptford | 8 | 793.545 | 359.277 | 8,8-10 | elezione suppletiva di Leeds Central 1999, overlap 8 |
 
-**Nota a piè:** indice completo, k = 10; senza rete la stessa pagina gira in locale sul
-portatile.
-
 **Fonte:** `docs/demo.md` (copione, link di riserva, misure).
 
 **Discorso (circa 3 minuti, segue il copione di `docs/demo.md`):**
@@ -225,9 +222,8 @@ significato dei valori.
 | join utili senza overlap: codici contro nomi, "00123" contro "123" | correttezza ricontrollabile con `jts verify` dopo ogni modifica |
 | pareggi a overlap 1 (una query di un solo valore): si ordinano le chiavi di tutti i 341.967 candidati | |
 
-**Nota a piè:** miglioramenti possibili, non fatti: ProbeSet / JOSIE (leggere solo un prefisso
-delle liste), selezione della top-k con un heap, verifica dei primi candidati con un LLM (la
-pipeline a due stadi del corso).
+**Nota a piè:** miglioramenti possibili: ProbeSet / JOSIE (leggere solo un prefisso delle
+liste), selezione della top-k con un heap, verifica dei primi candidati con un LLM.
 
 **Fonte:** `results/efficiency/e4.md` (query più lente, "turnout"); log D6 in `STATE.md`
 (pareggi a overlap 1); `docs/demo.md`.
