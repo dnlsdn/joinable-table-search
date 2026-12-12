@@ -29,8 +29,9 @@ colonne (295 MB) + archivio delle tabelle (396 MB). Sotto, tabella:
 | nessuna riga di intestazione | 8,2% delle tabelle | intestazione = righe iniziali fatte solo di celle header |
 | colonne copiate da un colspan sbagliato (fino a 130 volte) | 150.203 colonne (6,1%) | copia identica scartata |
 
-**Nota a piè:** archivio Mentor `tables`, 550.271 tabelle; lettura con il parser streaming di
-Jackson; misure sul Mac (8 core), heap JVM 3 GB.
+**Nota a piè:** l'archivio contiene le 550.271 tabelle del dataset Mentor. Il JSON è letto con
+un parser a flusso (Jackson), che non lo carica mai tutto in memoria. Tempi misurati su un Mac
+con 8 core, con 3 GB di memoria assegnati a Java.
 
 **Fonte:** `docs/dataset-format.md` sezioni 1 e 3 (conteggi di una passata completa,
 `ReadStats`).
@@ -64,10 +65,11 @@ nella query.
 Sotto, due numeri: query "Country" (Martello tower): **14.415** posting letti prima della
 correzione, **74.422** dopo; primo risultato: elenco dei paesi per debito estero, overlap 15 su 16.
 
-**Nota a piè:** NFKC, minuscole, spazi compattati, marcatori `NxNpx` delle icone tolti, 10
-segnaposto scelti sul campione (significano "mancante" e compaiono in almeno 5 tabelle);
-controllo: un normalizzatore Python scritto indipendentemente dà lo stesso risultato su tutti
-i 154.647 testi distinti del campione.
+**Nota a piè:** passi applicati a ogni cella e a ogni valore della query: forma Unicode NFKC,
+minuscole, spazi ridotti a uno, dimensioni delle icone tolte (es. "23x15px"). I 10 segnaposto
+diventano nulli: sono stati scelti sul campione perché significano "mancante" e compaiono in
+almeno 5 tabelle. Verifica: un normalizzatore scritto a parte in Python dà lo stesso risultato
+su tutti i 154.647 testi distinti del campione.
 
 **Fonte:** `docs/dataset-format.md` sezione 4; `docs/demo.md` (numeri della query Country).
 
@@ -98,9 +100,10 @@ la tabella dei numeri.
 | indice delle colonne / archivio delle tabelle | 295 MB / 396 MB |
 | costruzione (una passata, un commit, un segmento) | 66,8 s |
 
-**Nota a piè:** `value` indicizzato con le sole occorrenze (DOCS), senza frequenze, posizioni,
-norme né valore salvato; tabelle per la visualizzazione in un secondo indice Lucene; valori
-oltre il limite di 32.766 byte di Lucene: 0 nell'archivio.
+**Nota a piè:** per ogni valore l'indice registra solo in quali colonne compare: niente
+frequenze, posizioni, norme o copia del testo. Le tabelle complete, mostrate nella demo, stanno
+in un secondo indice Lucene. Lucene rifiuta i valori oltre 32.766 byte: nell'archivio ce ne
+sono 0.
 
 **Fonte:** log G1 e G4 di `STATE.md`; `results/efficiency/e4.md` (termini e posting).
 
@@ -125,9 +128,10 @@ separato.
 decrescente, poi chiave crescente". Sotto: "nel test E2 il pareggio cade a cavallo del k-esimo
 posto 3.701 volte".
 
-**Nota a piè:** chiave = `<id tabella>#<indice colonna>`, confronto tra stringhe (`t#10` viene
-prima di `t#2`); le colonne della tabella da cui viene la query sono escluse; regola fissata nel
-contratto prima di scrivere MergeList e gli oracoli.
+**Nota a piè:** la chiave è "id tabella#numero colonna" ed è confrontata come testo, quindi
+"t#10" viene prima di "t#2". Le colonne della tabella da cui viene la query non compaiono mai
+nei risultati. La regola è stata fissata nel contratto prima di scrivere MergeList e gli
+oracoli di verifica.
 
 **Fonte:** `docs/contracts.md` sezione 3; `results/correctness/e2.md`, `e2-mutation.md`.
 
@@ -154,8 +158,9 @@ da 1.225 query su duemila.
 | ricerca | `set2count` = array di interi per documento, azzerato solo dove serve | 2,3 milioni di interi, circa 9 MB |
 | top-k | solo i candidati con conteggio almeno pari al k-esimo ricevono la chiave e vengono ordinati | invece di tutti i candidati (359.277 nella query Party) |
 
-**Nota a piè:** apertura dell'indice completo 5-8 s (tabella e colonna di ogni documento
-caricate in memoria, circa 220 MB di heap); disco: 1 GB di archivio + 0,7 GB di indice.
+**Nota a piè:** aprire l'indice completo richiede 5-8 s, perché per ogni colonna si caricano
+in memoria l'id della tabella e il numero di colonna (circa 220 MB). Su disco: 1 GB di archivio
+compresso e 0,7 GB di indice.
 
 **Fonte:** log G1 e G2 di `STATE.md`; `docs/demo.md` (candidati della query Party).
 

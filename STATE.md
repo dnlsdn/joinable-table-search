@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck complete (12 Dec, not ticked yet): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, nothing left DA COMPLETARE, E6-E7 on pages 19-20; Gioia's review done; waits for Fabio's review of pages 2-6 and 18-21 and Daniel's own look (#14), then D7 is ticked and the deck delivered (Sun 13 Dec 18:00) |
-| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); deck pages reviewed (#14); texts of #17 accepted (12 Dec 21:10); demo slide lightened with the online link (12 Dec 22:50, `slides/gioia.md` slide 6; footnote removed and slide 7 footnote shortened at 23:05), layout for `deck.js` waits for Daniel (#18); next: look at the final deck, study for the oral with `slides/domande-gioia.md` |
+| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); deck pages reviewed (#14); texts of #17 accepted (12 Dec 21:10); demo slide lightened with the online link (12 Dec 22:50, `slides/gioia.md` slide 6; footnote removed and slide 7 footnote shortened at 23:05; footnotes of slides 1-5 rewritten at 23:30), layout for `deck.js` waits for Daniel (#18); next: look at the final deck, study for the oral with `slides/domande-gioia.md` |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
 ## Contract changes
@@ -24,6 +24,16 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 23:30, Gioia: clearer footnotes on pages 7-11 (#18)
+
+Asked by Gioia. `slides/gioia.md`, slides 1-5: the Nota a piè of each slide rewritten as plain
+sentences (no code names such as `value`, DOCS, `NxNpx`, `<id tabella>#<indice colonna>`); same
+content and same numbers (checked by script per slide; the only number added is the example
+"23x15px" on slide 2). Titles, Riga, tables, figures and speeches unchanged; no change to
+`deck.js`. Test build outside the repository (node + PowerPoint PDF): only pages 7-11 change
+besides 22-23 of #18; slide 2 footnote takes three lines and still fits above the footer. Java
+tests: 68 pass. Next: Daniel rebuilds the deck (#17, #18).
 
 ### 12 Dec 2026 23:05, Gioia: demo slide without footnote, shorter improvements line (#18)
 
