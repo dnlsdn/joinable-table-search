@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck v2 (11 Dec 23:50, not ticked): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, figures redrawn in the deck style, demo screenshot, all three emails on the cover; slides 19-20 (Fabio's E6-E7) still DA COMPLETARE; layouts of slides 19-20 ready (12 Dec): the charts draw themselves from the tables of `slides/fabio.md`; next: reviews (#14), then rebuild after F6 (waits for F5, which waits for `judge-gioia.csv`, still 0/167) |
-| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40): `judge-gioia.csv` 167/167 (38 useful, 129 not); online links added to `docs/demo.md` (#15); open: institutional email for the cover and review of her deck pages (#14) |
+| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40): `judge-gioia.csv` 167/167 (38 useful, 129 not); online links added to `docs/demo.md` (#15); deck pages reviewed and cover email confirmed (12 Dec 11:00, #14); nothing open, next: study for the oral, check the final deck after D7 |
 | Dataset statistics, effectiveness | Fabio | F5 code ready (12 Dec 10:40, not ticked): `evaluation/effectiveness.py` + 73 hand-computed checks, dry run works; F6 drafted (slides 7-8 DA COMPLETARE); F4 waits only for `judge-gioia.csv` (#10, 0/167); next: run F5 as soon as it is pushed, tick F4-F5, fill slides 7-8; late (deadline was 11 Dec 15:00) |
 
 ## Contract changes
@@ -24,6 +24,17 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 11:00, Gioia: review of her deck pages (#14)
+
+Pages 7-11, 22 and 23 of `slides/joinable-table-search.pdf` (1a07340) reviewed: ok, no change
+asked. Check: every number on the seven pages (57 distinct) is in `slides/gioia.md` (only "73"
+is not, from the course's X73), and the key ones are in `results/` or `docs/demo.md`. Caption of
+the demo screenshot checked on `index/full`: the top-1 column of the Country query (external
+debt, overlap 15) holds the cell "23x15px Italy" and the query column holds "Italy", so the
+caption is right. Cover email `gio.buratti2@stud.uniroma3.it` confirmed by Gioia. The 550,036
+tables of the demo page were answered by Daniel in #15. Next: study for the oral; look at the
+final deck when D7 is rebuilt after F5-F6.
 
 ### 12 Dec 2026 10:40, Gioia: judgments for #10 (F4 input)
 
