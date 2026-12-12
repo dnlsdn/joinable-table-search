@@ -1,8 +1,8 @@
 # Domande probabili sulla parte di Fabio (dataset ed efficacia)
 
 Risposte corte, da dire a voce. Numeri del dataset da `results/dataset/summary.md` (archivio
-intero, dopo la issue #12); numeri dell'efficacia da `evaluation/` e, quando F5 sarà fatto, da
-`results/effectiveness/`. Le risposte marcate **DA COMPLETARE** aspettano i risultati di E6-E7.
+intero, dopo la issue #12); numeri dell'efficacia da `evaluation/` e da
+`results/effectiveness/effectiveness.md` (F5, giudizi completi, 12 dicembre).
 
 ## Dataset
 
@@ -84,7 +84,10 @@ intero, dopo la issue #12); numeri dell'efficacia da `evaluation/` e, quando F5 
     Due giudici d'accordo spesso possono esserlo per caso, soprattutto se quasi tutto è 0.
     Kappa = (accordo osservato - accordo atteso per caso) / (1 - accordo atteso per caso): 1 è
     accordo perfetto, 0 è come tirare a caso. Lo calcoliamo su 83 coppie giudicate da due
-    persone. Valore: **DA COMPLETARE**.
+    persone: 82 d'accordo, accordo osservato 0,988, atteso per caso 0,654, kappa 0,965. Per
+    coppia di giudici: 1,00, 0,87 e 1,00; l'unico disaccordo è P124 (Fabio 0, Gioia 1: una
+    nuotatrice, "risultati in altre gare"). Il valore è sovrastimato perché tutti hanno
+    confermato i suggerimenti di Claude.
 
 15. **Claude ha proposto i giudizi: non sono giudizi di Claude?**
     Claude ha scritto un suggerimento con una riga di motivo; ogni giudizio è stato confermato
@@ -101,15 +104,65 @@ intero, dopo la issue #12); numeri dell'efficacia da `evaluation/` e, quando F5 
 
 17. **Come potreste migliorare l'efficacia?**
     Le varianti di E7: togliere i candidati numerici o con meno di 3 valori, e riordinare i
-    primi 100 per Jaccard. Risultato: **DA COMPLETARE**. Oltre: una seconda fase più costosa
-    che verifica i candidati, per esempio con un LLM, come proposto a lezione.
+    primi 100 per Jaccard. Risultato: nessuna delle due migliora P@5 (0,304 il filtro, 0,288
+    Jaccard, contro 0,304). Servirebbe una seconda fase più costosa che verifica i candidati,
+    per esempio con un LLM, come proposto a lezione, oppure riconoscere le righe di riepilogo
+    ("turnout", "majority") e toglierle dagli insiemi.
 
 18. **Il filtro funziona per le query numeriche?**
     No: toglie proprio i candidati numerici, quindi per 6 query numeriche su 7 non lascia
-    nessun risultato (Q22 ne ha 5). È un filtro pensato per le colonne di testo; come contiamo
-    le liste vuote in P@k: **DA COMPLETARE** in F5.
+    nessun risultato (Q22 ne ha 5). È un filtro pensato per le colonne di testo. In P@k i posti
+    mancanti contano come non utili (lista vuota: 0): con un'altra regola il risultato non
+    cambierebbe, perché MergeList sulle numeriche ha comunque P@k = 0. Sulle query Q01-Q18
+    invece il filtro restituisce esattamente gli stessi primi 10 di MergeList.
 
 19. **Perché un test di randomizzazione e non un t-test?**
     Con 25 query i P@5 non sono normali. Il test appaiato scambia a caso, query per query,
     il risultato dei due sistemi molte volte e guarda quanto spesso la differenza è grande come
     quella osservata: non assume nessuna distribuzione.
+
+## Risultati di E6-E7
+
+20. **Qual è il risultato principale?**
+    Tra i primi cinque risultati di MergeList il 30% è un join utile (P@5 = 0,304 su 25 query,
+    P@1 0,32, P@10 0,29). Dipende dallo strato: entità 0,46, categoriche 0,375, numeriche 0.
+    Funziona quando la colonna contiene nomi di entità (club, politici, eventi), non funziona
+    sui numeri.
+
+21. **0,30 è tanto o poco?**
+    Non c'è un altro sistema esterno con cui confrontarlo; lo leggiamo per strato e per query.
+    Le query sono quasi tutto o niente: 6 hanno P@5 = 1 (Q05, Q07, Q08, Q11, Q13, Q18), 15
+    hanno P@5 = 0 (tutte le 7 numeriche, 5 categoriche, 3 entità). Quindi la media 0,30 non
+    descrive una query tipica: dice che circa una query su quattro va benissimo e più di metà
+    non trova niente di utile tra i primi cinque.
+
+22. **Perché le query numeriche hanno P@k = 0?**
+    Anni, voti, punti da 0 a 12 compaiono in centinaia di migliaia di colonne che non c'entrano
+    (tabella ASCII, fusi orari, laghi del Minnesota). L'overlap è alto ma casuale. Nel pool
+    nessuna delle 137 coppie numeriche è stata giudicata utile.
+
+23. **Con 25 query i numeri sono affidabili?**
+    Sono indicativi. L'intervallo bootstrap al 95% di P@5 complessivo va da 0,14 a 0,47; per
+    strato (7-10 query) è ancora più largo. Per questo diamo gli intervalli e un test di
+    significatività invece di dire "Jaccard è peggio".
+
+24. **Perché Jaccard non aiuta, se cambia tanta parte della lista?**
+    Dei suoi primi 10, solo 92 coppie su 250 sono anche nei primi 10 di MergeList, ma i
+    candidati nuovi sono utili o inutili come quelli vecchi. P@5 cambia solo in due query di
+    entità, Q01 e Q04, e in entrambe perde un risultato utile: 0,304 diventa 0,288. Il test
+    esatto su due differenze dello stesso segno dà p = 0,5: nessuna differenza dimostrata.
+    In Q01 il candidato utile perso è una colonna grande (351 valori, 9 in comune) che Jaccard
+    spinge fuori dai suoi primi 10; in Q04 salgono colonne piccole (5 valori, 3 in
+    comune) sopra una utile con 4 valori in comune su 13. Jaccard premia le colonne piccole,
+    non quelle con lo stesso significato.
+
+25. **Come funziona il test di randomizzazione nel vostro caso?**
+    Per ogni query si può scambiare il P@5 dei due sistemi. Le query con differenza zero non
+    contano; Jaccard differisce solo su 2 query, quindi ci sono 2^2 = 4 scambi possibili, e 2
+    danno una differenza grande almeno quanto quella osservata (in valore assoluto): p = 2/4 =
+    0,5. È un test esatto, non serve simulare.
+
+26. **Cosa diresti al professore come conclusione dell'efficacia?**
+    MergeList è corretto e veloce, ma l'overlap da solo non basta: trova join utili per colonne
+    di entità e quasi mai per colonne numeriche o con valori di riepilogo. Filtri semplici e
+    Jaccard non cambiano il risultato; serve una seconda fase che guardi il significato.

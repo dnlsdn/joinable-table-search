@@ -108,7 +108,7 @@ entry. Detailed instructions are in each person's brief, `docs/briefs/<name>.md`
   judged twice) and the agreement (Cohen's kappa) is computed.
 - [x] **F5 Effectiveness experiments E6-E7** — done when `results/effectiveness/` holds the
   metrics per stratum and per variant, with significance tests.
-- [ ] **F6 Slides** — done when `slides/fabio.md` holds the dataset and effectiveness slides
+- [x] **F6 Slides** — done when `slides/fabio.md` holds the dataset and effectiveness slides
   with speech, and `slides/domande-fabio.md` the oral questions.
 
 ### Stretch (only when every step of your part is ticked)

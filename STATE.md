@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck v2 (11 Dec 23:50, not ticked): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, figures redrawn in the deck style, demo screenshot, all three emails on the cover; slides 19-20 (Fabio's E6-E7) still DA COMPLETARE; layouts of slides 19-20 ready (12 Dec): the charts draw themselves from the tables of `slides/fabio.md`; next: reviews (#14), then rebuild after F6 (waits for F5, which waits for `judge-gioia.csv`, still 0/167) |
 | System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40): `judge-gioia.csv` 167/167 (38 useful, 129 not); online links added to `docs/demo.md` (#15); deck pages reviewed and cover email confirmed (12 Dec 11:00, #14); nothing open, next: study for the oral, check the final deck after D7 |
-| Dataset statistics, effectiveness | Fabio | F1-F5 ticked (12 Dec 11:20): E6-E7 in `results/effectiveness/` (P@5 0.304 overall, entity 0.460, categorical 0.375, numeric 0; filter = MergeList, Jaccard -0.016, p 0.5; kappa 0.965 on 83 pairs); next: F6, fill slides 7-8 of `slides/fabio.md` and review his deck pages (#14); late (deadline was 11 Dec 15:00) |
+| Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides, slides 7-8 with the E6-E7 numbers, texts of #16 accepted by Fabio) and `slides/domande-fabio.md` (26 questions); next: review his deck pages after Daniel rebuilds it (#14), study for the oral; late (deadline was 11 Dec 15:00) |
 
 ## Contract changes
 
@@ -24,6 +24,20 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 11:50, Fabio: F6 done (slides 7-8 filled, texts of #16 accepted)
+
+`slides/fabio.md`: slides 7 (E6) and 8 (E7) complete, "DA COMPLETARE" removed. Tables in the
+form the deck draws (three decimals, from `results/effectiveness/effectiveness.md`): E6 P@1/P@5/
+P@10 per stratum and overall, kappa 0.965; E7 P@5 of MergeList, filter, Jaccard with p (1.00,
+0.50). Readings in the speech: queries are all or nothing (P@5 = 1 for 6, = 0 for 15 of 25);
+filter = MergeList on Q01-Q18 (same top-10, checked on `pool.csv`), Jaccard differs only on Q01
+and Q04 (one useful result lost in each, exact p = 2/4). #16: Daniel's impersonal texts pasted
+for slides 1-6 and 9 (decided by Fabio); tables, Figura, Nota, Fonte unchanged. Checks by
+script: no number lost or added on slides 1-6 and 9; every new number of 7-8 is in
+`results/effectiveness/`; the tables pass the deck's number parser (no `?` left).
+`slides/domande-fabio.md`: open answers filled, 7 questions on the results added (26). Not
+built here (no Node on Fabio's PC): Daniel rebuilds the deck. Next: review pages after D7.
 
 ### 12 Dec 2026 11:20, Fabio: F4 and F5 done (judgments complete, E6-E7 measured)
 
@@ -247,53 +261,3 @@ postings); rows, columns, top values unchanged. F3 rerun (same procedure, seed, 
 moved by a few hundred columns, so 24 of 25 queries changed (Q16 stayed); 26 tried, 1 skipped;
 `verify_queries.py` 0 mismatches. New needs in `evaluation/needs.csv`, to confirm by Fabio;
 `evaluation/queries.md` rewritten. Next: confirm needs, push F4 pool (#10), F6 slides.
-
-### 11 Dec 2026 11:02, Gioia: G5 slides (done)
-
-`slides/gioia.md`, same layout as `slides/daniel.md` (title, line, figure or table, footnote,
-source, speech), Italian: 1 from 15 GB of JSON to an index (stream, 42 s pass, format
-peculiarities with archive counts), 2 normalization (same function for cells and query,
-placeholders, the icon-size fix: Country query 14,415 -> 74,422 postings), 3 index design
-(one doc per column, DOCS only, one segment, table store; 2,297,528 docs, 9,161,484 terms,
-24,892,563 postings, 295 + 396 MB, 66.8 s), 4 ties and determinism (3,701 ties at the k-th
-place in E2, 1,225 queries catch the no-tie-break mutant), 5 memory (256 MB buffer, peak about
-1.5 GB, `set2count` int array about 9 MB, keys only for candidates >= k-th count), 6 live demo
-(the four queries of `docs/demo.md` as backup table), 7 limits and reuse (frequent values,
-accidental joins, ties at overlap 1; ProbeSet, heap top-k, LLM second stage not done).
-`slides/domande-gioia.md`: 17 questions with short answers (posting list, `set2count`, whole
-lists, cost model, overlap vs Jaccard, no BooleanQuery, index choices, normalization, flags,
-ties, exclusion, how each part is checked, demo, improvements). Check: every number of both
-files found in `docs/`, `results/` or this log by a script (only "256 MB" comes from
-`ColumnIndexer`); index sizes are MiB, as in E5. Tests: 68 pass. Next: review by 13:00 (#13).
-
-### 11 Dec 2026 10:35, Gioia: G4 demo interface (done)
-
-Rehearsal recorded in `docs/demo.md`: Daniel's laptop (class laptop, #7, 10:20) and Gioia's
-Mac, both with `index/full` rebuilt after #12 (here: 550,271 tables, 2,297,528 columns,
-9,161,484 terms, 66.8 s, 295 MB + 396 MB, same counts as Daniel's E3 build). The four demo
-queries give the same postings, candidates and top 10 on both laptops; warm times: Country of
-Martello tower 74,422 postings 2-3 ms (was 14,415 before #12: the flag values "23x15px spain"
-now join every list of countries, top = countries by external debt, overlap 15 of 16);
-male|female 80 postings 0.07-0.2 ms; years 2001-2010 106,843 postings 2.3-3.1 ms; Party of
-Lewisham Deptford 793,545 postings 8.8-10 ms. Script and table updated with these numbers.
-Checks: `./mvnw -q test` 68 tests pass (`DemoServerTest` unchanged); numbers read from the
-page by a script, five runs after a warm-up. Issues: approved F3 in #10 (Gioia's decision).
-`index/sample` rebuilt too (20,807 columns). Next: G5 slides by 13:00 (#13).
-
-### 11 Dec 2026 10:55, Daniel: D6 slides (done)
-
-`slides/daniel.md`: 6 slides in Italian, each with title, one line, figure or table, footnote
-(machine, dataset), source and speech (about 50 s each): 1 correctness overview (E1-E3 table),
-2 mutation check, 3 E3 at full scale, 4 E4 latency by |Q| stratum (`fig-e4-latency-by-stratum`),
-5 cost model (`fig-e4-time-vs-postings`), 6 E5 scaling (`fig-e5-latency`). Every number checked
-against `results/` (two overstated claims corrected: BooleanQuery p95 is 8-12x MergeList, not
-always 10x; the >100 stratum has the highest median, 0.43 ms, so the slide says the 1-5
-stratum has the highest p95 instead). `slides/domande-daniel.md`: 16 questions with short
-answers. Found while writing: the E4 points far above the line (one-value "turnout" queries,
-15 ms) are slow because every candidate ties with the k-th (overlap 1), so `topK` builds and
-sorts the keys of all 342k candidates; adding candidates to the fit gives R² 0.87 (from 0.85).
-Correct, only slower; noted as a possible improvement (heap selection), not changed.
-Demo rehearsal on Daniel's laptop done (#7): times and the numbers of `docs/demo.md` that
-changed after #12 posted there for Gioia. Next: D7 deck, waits for G5 and F6.
-
-Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.

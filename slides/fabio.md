@@ -9,18 +9,18 @@ slide.
 Numeri del dataset: `jts stats` sull'archivio intero dopo la issue #12 (marcatori di dimensione
 delle icone tolti), 11 dicembre 2026, letti da `results/dataset/summary.md` e controllati sul
 campione con un conteggio indipendente (`analysis/verify_dataset_stats.py`, 0 differenze).
+Numeri dell'efficacia: `evaluation/effectiveness.py` sui giudizi completi (F5, 12 dicembre),
+letti da `results/effectiveness/effectiveness.md`.
 
-**Stato (11 dicembre, sera):** le slide del dataset (1-5) e le slide 6 e 9 sono complete. Le
-slide 7 e 8 (risultati di E6 ed E7) aspettano i giudizi di Daniel e Gioia (issue #10) e
-l'esperimento F5: sono marcate **DA COMPLETARE**, con la struttura già pronta; il deck lascia
-un segnaposto.
+**Stato (12 dicembre):** tutte le nove slide sono complete. Titoli, righe e discorsi in forma
+impersonale e con frasi semplici, come proposto da Daniel nella issue #16 (accettato da
+Fabio); tabelle, figure e numeri invariati.
 
 ---
 
 ## Slide 1. Il dataset: tabelle di Wikipedia
 
-**Riga:** 550.271 tabelle da 267.495 pagine di Wikipedia, lette una alla volta da un archivio
-di 15,3 GB.
+**Riga:** L'archivio contiene 550.271 tabelle da 267.495 pagine di Wikipedia, 15,3 GB di JSON.
 
 **Figura:** tabella (le statistiche chieste dalla slide 4 dell'homework).
 
@@ -42,21 +42,21 @@ definisce il Normalizer.
 **Fonte:** `results/dataset/summary.md` (sezione "Slide 4 of the homework").
 
 **Discorso (circa 50 s):**
-Il dataset è l'archivio del progetto Mentor: tutte le tabelle di Wikipedia, mezzo milione,
-da circa duecentosettantamila pagine. Non lo abbiamo mai decompresso: sono 15 GB di JSON, e lo
-leggiamo come un flusso, una tabella alla volta. Una sola passata produce un file con una riga
-per tabella e una riga per colonna, e da quei file vengono tutti i numeri che vedete. La
-prima cosa da notare è la differenza tra media e mediana: in media una tabella ha 17 righe, ma
-la metà ne ha al massimo 9; in media una colonna ha 11 valori distinti, ma la metà ne ha al
-massimo 6. Le medie sono tirate su da poche tabelle enormi. Ogni numero di questa tabella è
-stato ricontato sul campione di 5.000 tabelle con uno script Python scritto a parte: zero
+Il dataset è l'archivio del progetto Mentor, con tutte le tabelle di Wikipedia: mezzo milione,
+da circa duecentosettantamila pagine. Non è mai stato decompresso, perché sono 15 GB di JSON:
+viene letto come un flusso, una tabella alla volta. Una sola passata produce un file con una
+riga per tabella e una riga per colonna, e da quei file vengono tutti i numeri di queste
+slide. La differenza tra media e mediana è grande. In media una tabella ha 17 righe, ma la
+metà ne ha al massimo 9. In media una colonna ha 11 valori distinti, ma la metà ne ha al
+massimo 6. Le medie sono alte per colpa di poche tabelle enormi. Ogni numero di questa tabella
+è stato ricontato sul campione di 5.000 tabelle con uno script Python scritto a parte, senza
 differenze.
 
 ---
 
-## Slide 2. Tabelle piccole e strette, con una coda lunga
+## Slide 2. Righe e colonne per tabella
 
-**Riga:** metà delle tabelle ha al massimo 9 righe e 4 colonne, ma alcune arrivano a 6.101
+**Riga:** Metà delle tabelle ha al massimo 9 righe e 4 colonne, ma alcune arrivano a 6.101
 righe e 375 colonne.
 
 **Figura:** `results/dataset/fig-rows.png` (a sinistra) e `results/dataset/fig-columns.png` (a
@@ -70,20 +70,20 @@ sono disegnate.
 `dist-columns.csv`.
 
 **Discorso (circa 45 s):**
-A sinistra quante tabelle hanno una, due, tre righe e così via; a destra lo stesso per le
-colonne. Gli assi sono logaritmici perché la distribuzione ha una coda lunga: su scala
-normale vedreste solo una barra alta a sinistra. Il 60% delle tabelle ha al massimo dieci
-righe; poi la curva scende quasi in linea retta fino a seimila righe. Il punto isolato a cento
-righe non è un errore: sono le liste di asteroidi, che Wikipedia spezza in tabelle da cento.
-Le colonne sono poche: mediana quattro. Per MergeList questo conta: una colonna corta è una
-query con pochi valori, quindi poche posting list da leggere.
+A sinistra si vede quante tabelle hanno una, due, tre righe e così via, a destra lo stesso per
+le colonne. Gli assi sono logaritmici perché ci sono poche tabelle molto grandi, e su scala
+normale si vedrebbe solo una barra alta a sinistra. Il 60% delle tabelle ha al massimo dieci
+righe, poi la curva scende quasi in linea retta fino a seimila righe. Il punto isolato a cento
+righe non è un errore: sono le liste di asteroidi, che Wikipedia divide in tabelle da cento.
+Le colonne sono poche, con mediana quattro. Per MergeList questo conta, perché una colonna
+corta è una query con pochi valori e quindi con poche posting list da leggere.
 
 ---
 
-## Slide 3. Valori distinti: colonne chiave e colonne ripetitive
+## Slide 3. Valori distinti per colonna
 
-**Riga:** il 56,5% delle colonne ha tutti i valori diversi; il 17,5% ripete molto lo stesso
-valore ("Italia, Italia, Italia").
+**Riga:** Il 56,5% delle colonne ha tutti i valori diversi, mentre il 17,5% ripete molto lo
+stesso valore.
 
 **Figura:** `results/dataset/fig-distinct.png` (valori distinti per colonna, log) e
 `results/dataset/fig-uniqueness.png` (distinti / celle non nulle).
@@ -95,20 +95,20 @@ location, country, competition, club.
 **Fonte:** `results/dataset/fig-distinct.png`, `fig-uniqueness.png`, `summary.md`.
 
 **Discorso (circa 50 s):**
-Per MergeList una colonna è un insieme di valori, quindi contano i valori distinti. La
-mediana è sei: le query sono insiemi piccoli. A destra, per ogni colonna, il rapporto tra
+Per MergeList una colonna è un insieme di valori, quindi contano i valori distinti. La mediana
+è sei, quindi le query sono insiemi piccoli. A destra c'è, per ogni colonna, il rapporto tra
 valori distinti e celle piene. Più di metà delle colonne ha tutti i valori diversi: sono
-colonne chiave, nomi di persone, squadre, titoli. Un sesto invece ripete molto, come
+colonne chiave, con nomi di persone, squadre, titoli. Un sesto invece ripete molto, come
 l'esempio "Italia, Italia, Italia" visto a lezione: partito, nazione, competizione. Queste
-colonne sono categorie condivise da migliaia di tabelle, e sono la prima fonte di
-sovrapposizioni casuali: due tabelle con "Labour" e "Conservative" si sovrappongono anche se
-parlano di elezioni diverse. Lo ritroveremo nell'efficacia.
+colonne sono categorie presenti in migliaia di tabelle, e sono la prima causa di
+sovrapposizioni casuali. Due tabelle con "Labour" e "Conservative" si sovrappongono anche se
+parlano di elezioni diverse. Lo stesso problema torna nella parte sull'efficacia.
 
 ---
 
-## Slide 4. Celle nulle e pagine con molte tabelle
+## Slide 4. Celle nulle e tabelle per pagina
 
-**Riga:** il 13% delle celle è nullo; il 72,5% delle pagine ha una sola tabella, ma una ne ha
+**Riga:** Il 13% delle celle è nullo. Il 72,5% delle pagine ha una sola tabella, ma una ne ha
 586.
 
 **Figura:** `results/dataset/fig-nulls.png` (quota di celle nulle per tabella) e
@@ -121,19 +121,19 @@ tabelle senza celle nulle; pagina con 586 tabelle:
 **Fonte:** `results/dataset/fig-nulls.png`, `fig-tables-per-page.png`, `summary.md`.
 
 **Discorso (circa 45 s):**
-Le celle nulle: quasi metà delle tabelle non ne ha nessuna, e il 92% ne ha al massimo il 30%.
-Nel totale il 13% delle celle è nullo: vuoto, oppure un segnaposto come un trattino. Li
-togliamo dagli insiemi, altrimenti il trattino unirebbe mezzo archivio. A destra, le tabelle
-per pagina: di solito una, ma alcune pagine ne hanno centinaia, tutte con la stessa forma. Il
-caso estremo sono i risultati elettorali inglesi: 586 tabelle in una pagina, una per collegio.
-Infatti le intestazioni più comuni di tutto l'archivio sono party, candidate e votes. Questo
-spiega molte cose che vedremo: le elezioni sono ovunque.
+Quasi metà delle tabelle non ha celle nulle, e il 92% ne ha al massimo il 30%. Nel totale il
+13% delle celle è nullo, cioè vuoto oppure con un segnaposto come un trattino. Queste celle
+vengono tolte dagli insiemi, altrimenti il trattino unirebbe mezzo archivio. A destra ci sono
+le tabelle per pagina. Di solito è una, ma alcune pagine ne hanno centinaia, tutte con la
+stessa forma. Il caso estremo sono i risultati elettorali inglesi, con 586 tabelle in una
+pagina, una per collegio. Infatti le intestazioni più comuni di tutto l'archivio sono party,
+candidate e votes. Per questo le elezioni tornano spesso anche nelle prossime slide.
 
 ---
 
-## Slide 5. Frequenza dei valori = lunghezza delle posting list
+## Slide 5. Frequenza dei valori
 
-**Riga:** il 78,8% dei valori compare in una sola colonna, ma 920 valori compaiono in almeno
+**Riga:** Il 78,8% dei valori compare in una sola colonna, ma 920 valori compaiono in almeno
 1.000 colonne e fanno da soli il 21,2% dei posting.
 
 **Figura:** `results/dataset/fig-value-frequency.png` (per ogni valore, in quante colonne
@@ -153,21 +153,21 @@ per valore in media); "turnout" è nel 14,7% delle colonne.
 **Fonte:** `results/dataset/fig-value-frequency.png`, `top-values.csv`, `summary.md`.
 
 **Discorso (circa 50 s):**
-Questa è la statistica che lega il dataset all'algoritmo. Per ogni valore contiamo in quante
-colonne compare: è esattamente la lunghezza della sua posting list nell'indice. Quasi l'80%
-dei valori compare in una colonna sola: liste lunghe uno. Ma 920 valori compaiono in mille
-colonne o più, e da soli fanno un quinto di tutti i posting. In cima ci sono "turnout",
-"majority", "swing": non sono dati, sono le righe in fondo alle tabelle elettorali. Poi i
-numeri piccoli, uno, due, zero. Una query che contiene "turnout" legge una lista di 340.000
-colonne: è il costo che Daniel misura in E4. E sono anche le sovrapposizioni che non vogliono
-dire niente, come vediamo adesso.
+Questa statistica collega il dataset all'algoritmo. Per ogni valore si conta in quante colonne
+compare, che è la lunghezza della sua posting list nell'indice. Quasi l'80% dei valori compare
+in una colonna sola. Però 920 valori compaiono in mille colonne o più, e da soli fanno un
+quinto di tutti i posting. In cima ci sono "turnout", "majority" e "swing", che vengono dalle
+righe in fondo alle tabelle elettorali. Poi ci sono i numeri piccoli: uno, due, zero. Una
+query che contiene "turnout" legge una lista di 340.000 colonne, ed è il costo misurato in E4.
+Questi valori danno anche le sovrapposizioni senza significato, che si vedono nella parte
+sull'efficacia.
 
 ---
 
-## Slide 6. Efficacia: come la misuriamo
+## Slide 6. Come è stata misurata l'efficacia
 
-**Riga:** 25 query estratte a caso per strato, i primi 10 risultati giudicati da noi: "posso
-fare il join e ottenere attributi utili?"
+**Riga:** Per 25 query estratte a caso per strato sono stati giudicati i primi 10 risultati:
+il join è possibile e porta attributi utili?
 
 **Figura:** tabella.
 
@@ -188,78 +188,96 @@ suggerimento per ogni coppia, ogni giudizio è stato confermato o cambiato da un
 **Fonte:** `evaluation/queries.md`, `evaluation/guidelines.md`, `evaluation/pool.csv`.
 
 **Discorso (circa 50 s):**
-Correttezza ed efficienza dicono che MergeList trova le colonne con più valori in comune, e in
-fretta. Ma quelle colonne servono? Abbiamo costruito un piccolo benchmark come a lezione:
-collezione, query, giudizi. Venticinque colonne estratte a caso in tre strati: colonne di
-entità, come nomi di squadre o persone; colonne categoriche, come una lega o un premio;
-colonne numeriche, come anni e voti. Per ognuna abbiamo scritto il bisogno informativo, per
-esempio "aggiungi attributi di questi club". Un risultato è utile se il join collega le
-stesse entità reali e porta attributi nuovi; non è utile se i valori coincidono per caso. Non
-si può giudicare tutto, quindi pooling: uniamo i primi dieci dei tre sistemi, 413 coppie,
-divise in tre, e 83 giudicate due volte per misurare quanto siamo d'accordo.
+Le prove di correttezza e di efficienza dicono che MergeList trova le colonne con più valori
+in comune, e in poco tempo. Resta da capire se quelle colonne servono. Per questo è stato
+costruito un piccolo benchmark come a lezione, con una collezione, delle query e dei giudizi.
+Sono state estratte a caso venticinque colonne in tre strati: colonne di entità, come nomi di
+squadre o persone, colonne categoriche, come una lega o un premio, e colonne numeriche, come
+anni e voti. Per ognuna è stato scritto il bisogno informativo, per esempio "aggiungi
+attributi di questi club". Un risultato è utile se il join collega le stesse entità reali e
+porta attributi nuovi, non è utile se i valori coincidono per caso. Non si può giudicare
+tutto, quindi si usa il pooling: si uniscono i primi dieci risultati dei tre sistemi. Sono 413
+coppie, divise tra tre persone, e 83 sono state giudicate due volte per misurare l'accordo.
 
 ---
 
-## Slide 7. E6: quanti dei primi risultati sono join utili? (DA COMPLETARE)
+## Slide 7. Precisione dei risultati (E6)
 
-**Riga:** DA COMPLETARE con il risultato principale (P@5 complessivo e lo strato migliore e
-peggiore).
+**Riga:** Tra i primi cinque risultati il 30% è un join utile, il 46% per le colonne di entità
+e nessuno per le colonne numeriche.
 
-**Figura:** DA COMPLETARE: `results/effectiveness/fig-e6-precision.png` (barre P@1, P@5, P@10
-per strato e complessivo, MergeList semplice), con la tabella dei numeri accanto.
+**Figura:** grafico a barre P@1, P@5, P@10 per strato e complessivo (MergeList semplice),
+disegnato dal deck da questa tabella, con la tabella sotto. Lo stesso grafico fatto da F5 è
+`results/effectiveness/fig-e6-precision.png`.
 
 | | Entità (10) | Categoriche (8) | Numeriche (7) | Tutte (25) |
 |---|---|---|---|---|
-| P@1 | ? | ? | ? | ? |
-| P@5 | ? | ? | ? | ? |
-| P@10 | ? | ? | ? | ? |
-| kappa di Cohen (83 coppie doppie) | | | | ? |
+| P@1 | 0,500 | 0,375 | 0,000 | 0,320 |
+| P@5 | 0,460 | 0,375 | 0,000 | 0,304 |
+| P@10 | 0,440 | 0,362 | 0,000 | 0,292 |
+| kappa di Cohen (83 coppie doppie) | | | | 0,965 |
 
-**Nota a piè:** P@k = quota di risultati utili tra i primi k, media sulle query dello strato;
-per strato 7-10 query: numeri indicativi.
+**Nota a piè:** P@k = utili tra i primi k diviso k, media sulle query; intervallo bootstrap al
+95% di P@5 su tutte: 0,14-0,47 (7-10 query per strato, numeri indicativi); kappa sovrastimato,
+i giudici hanno confermato i suggerimenti di Claude.
 
-**Fonte:** `results/effectiveness/` (F5, `evaluation/effectiveness.py`).
+**Fonte:** `results/effectiveness/effectiveness.md`, `summary.csv`, `agreement.csv`,
+`per-query.csv` (`evaluation/effectiveness.py`).
 
-**Discorso (circa 45 s), traccia da completare con i numeri:**
-P@5 è la quota di join utili tra i primi cinque risultati. [Risultato complessivo.] Ci
-aspettiamo, e lo diremo con i numeri, che le colonne di entità vadano meglio: due liste degli
-stessi club o delle stesse persone sono join veri; le numeriche peggio, perché anni e numeri
-piccoli coincidono per caso. Il kappa dice se il giudizio è ripetibile: [valore e lettura].
+**Discorso (circa 50 s):**
+P@5 è la quota di join utili tra i primi cinque risultati, in media sulle query. Su tutte le
+venticinque query vale 0,30, cioè circa un risultato e mezzo su cinque serve davvero. Il valore
+cambia molto da uno strato all'altro. Per le colonne di entità P@5 è 0,46, e il primo
+risultato è utile in metà dei casi, perché due liste degli stessi club o degli stessi politici
+sono join veri. Per le colonne categoriche è 0,375. Per le colonne numeriche è zero, perché
+anni, voti e numeri piccoli coincidono per caso con qualsiasi tabella. Le query sono quasi
+sempre tutto o niente: quindici su venticinque non hanno nessun risultato utile tra i primi
+cinque, sei li hanno tutti utili. Con così poche query l'intervallo di confidenza è largo, da
+0,14 a 0,47. L'accordo tra i giudici è alto, con kappa 0,965 e una sola coppia in disaccordo
+su 83. Però è sovrastimato, perché ogni giudice ha confermato i suggerimenti di Claude.
 
 ---
 
-## Slide 8. E7: filtri semplici aiutano? (DA COMPLETARE)
+## Slide 8. Confronto con due varianti (E7)
 
-**Riga:** DA COMPLETARE (variante migliore e se la differenza su P@5 è significativa).
+**Riga:** Nessuna delle due varianti migliora MergeList. Il filtro dà gli stessi valori, il
+riordino per Jaccard perde 0,016 su P@5, con p = 0,50.
 
-**Figura:** DA COMPLETARE: tabella P@5 (o figura `results/effectiveness/fig-e7-variants.png`).
+**Figura:** grafico a barre di P@5 per strato e complessivo, una barra per sistema, disegnato
+dal deck da questa tabella, con la tabella sotto. Lo stesso grafico fatto da F5 è
+`results/effectiveness/fig-e7-variants.png`.
 
-| | Entità | Categoriche | Numeriche | Tutte | p (test di randomizzazione appaiato su P@5) |
+| P@5 | Entità | Categoriche | Numeriche | Tutte | p (test di randomizzazione appaiato su P@5) |
 |---|---|---|---|---|---|
-| MergeList | ? | ? | ? | ? | - |
-| filtro: via i candidati numerici o con meno di 3 valori | ? | ? | vuoto per 6 query su 7 | ? | ? |
-| riordino per Jaccard dei primi 100 | ? | ? | ? | ? | ? |
+| MergeList | 0,460 | 0,375 | 0,000 | 0,304 | - |
+| filtro: via i candidati numerici o con meno di 3 valori | 0,460 | 0,375 | 0,000 (vuoto per 6 query su 7) | 0,304 | 1,00 |
+| riordino per Jaccard dei primi 100 | 0,420 | 0,375 | 0,000 | 0,288 | 0,50 |
 
-**Nota a piè:** il filtro toglie le colonne in gran parte numeriche, quindi per le query
-numeriche non lascia quasi nulla: 6 query numeriche su 7 hanno lista vuota, Q22 ne ha 5 (dal
-pool). Come si conta una lista vuota in P@k va deciso in F5 e scritto qui.
+**Nota a piè:** sulle query Q01-Q18 il filtro restituisce gli stessi primi 10 di MergeList;
+sulle numeriche lascia 0 risultati (Q22: 5), e i posti mancanti contano come non utili.
+Jaccard differisce da MergeList solo su Q01 e Q04 (test esatto).
 
-**Fonte:** `results/effectiveness/` (F5), `evaluation/pool.csv`.
+**Fonte:** `results/effectiveness/effectiveness.md`, `tests.csv`, `per-query.csv`,
+`evaluation/pool.csv`.
 
-**Discorso (circa 40 s), traccia da completare con i numeri:**
-Due varianti economiche. Il filtro scarta i candidati quasi tutti numerici o con meno di tre
-valori; il riordino per Jaccard divide l'overlap per la dimensione dell'unione, così una
-colonna enorme che contiene tutto non vince solo perché è grande. Il riordino cambia molto la
-lista: dei suoi primi dieci, solo 92 coppie su 250 erano già nei primi dieci di MergeList.
-[Risultato e significatività.] Il test di randomizzazione appaiato dice se la differenza
-potrebbe venire dal caso con sole 25 query.
+**Discorso (circa 45 s):**
+Sono state provate due varianti semplici. Il filtro scarta i candidati quasi tutti numerici o
+con meno di tre valori. Il riordino per Jaccard divide l'overlap per la dimensione
+dell'unione, così una colonna enorme non vince solo perché è grande. Il riordino cambia molto
+la lista: dei suoi primi dieci, solo 92 coppie su 250 erano già nei primi dieci di MergeList.
+Nessuna delle due varianti migliora la precisione. Sulle query di testo il filtro non cambia
+niente, perché i primi dieci di MergeList erano già colonne di testo con almeno tre valori.
+Sulle query numeriche toglie tutto, quindi la precisione resta zero. Jaccard cambia molti
+risultati ma quasi mai il giudizio: P@5 scende da 0,304 a 0,288, perché in due query di
+entità perde un risultato utile tra i primi cinque. Il test di randomizzazione appaiato dice
+se la differenza può venire dal caso, visto che le query sono solo 25. Il valore p è 0,5,
+quindi nessuna differenza è dimostrata.
 
 ---
 
-## Slide 9. Quando la sovrapposizione inganna
+## Slide 9. Esempi di join non utili
 
-**Riga:** molto overlap non vuol dire un join utile: numeri piccoli, righe di riepilogo,
-omonimi.
+**Riga:** Un overlap alto può venire da numeri piccoli, righe di riepilogo e omonimi.
 
 **Figura:** tabella di esempi veri dal pool.
 
@@ -277,13 +295,13 @@ query esclusa); stessi casi descritti nelle slide del corso (overlap senza join 
 **Fonte:** `evaluation/queries.md` ("What the draw already shows"), `evaluation/pool.csv`.
 
 **Discorso (circa 45 s):**
-Gli errori hanno sempre le stesse cause, e le avevamo già viste nelle statistiche. I numeri
-piccoli: per una colonna di punti da zero a dodici i primi dieci risultati sono la tabella
-ASCII, i numeri ebraici e i fusi orari. Le righe di riepilogo: "majority" e "turnout" stanno
-in centinaia di migliaia di colonne e collegano elezioni che non c'entrano niente; invece i
-primi tre risultati di Q04 hanno in comune i nomi dei candidati, in altre elezioni dello
-stesso consiglio: quello è il caso buono. Gli omonimi: le regine Alberta, Bertha e Isabel portano alle montagne dell'Alberta e
-agli uragani americani. MergeList fa
-esattamente quello che deve, conta i valori in comune: il limite è la misura, non
-l'algoritmo. Per questo a lezione si propone una seconda fase più costosa, per esempio un
-LLM, che verifica i candidati trovati dall'indice.
+Gli errori hanno quasi sempre le stesse cause, già viste nelle statistiche. La prima sono i
+numeri piccoli: per una colonna di punti da zero a dodici i primi dieci risultati sono la
+tabella ASCII, i numeri ebraici e i fusi orari. La seconda sono le righe di riepilogo:
+"majority" e "turnout" stanno in centinaia di migliaia di colonne e collegano elezioni che non
+c'entrano niente. C'è anche il caso buono: i primi tre risultati di Q04 hanno in comune i nomi
+dei candidati, in altre elezioni dello stesso consiglio. La terza sono gli omonimi: le regine
+Alberta, Bertha e Isabel portano alle montagne dell'Alberta e agli uragani americani.
+MergeList conta i valori in comune, e lo fa giusto. Il limite sta nella misura. Per questo a
+lezione si propone una seconda fase più costosa, per esempio un LLM, che verifica i candidati
+trovati dall'indice.

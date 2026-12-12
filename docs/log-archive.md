@@ -2,6 +2,56 @@
 
 Older entries of the log of `STATE.md`, newest first.
 
+### 11 Dec 2026 11:02, Gioia: G5 slides (done)
+
+`slides/gioia.md`, same layout as `slides/daniel.md` (title, line, figure or table, footnote,
+source, speech), Italian: 1 from 15 GB of JSON to an index (stream, 42 s pass, format
+peculiarities with archive counts), 2 normalization (same function for cells and query,
+placeholders, the icon-size fix: Country query 14,415 -> 74,422 postings), 3 index design
+(one doc per column, DOCS only, one segment, table store; 2,297,528 docs, 9,161,484 terms,
+24,892,563 postings, 295 + 396 MB, 66.8 s), 4 ties and determinism (3,701 ties at the k-th
+place in E2, 1,225 queries catch the no-tie-break mutant), 5 memory (256 MB buffer, peak about
+1.5 GB, `set2count` int array about 9 MB, keys only for candidates >= k-th count), 6 live demo
+(the four queries of `docs/demo.md` as backup table), 7 limits and reuse (frequent values,
+accidental joins, ties at overlap 1; ProbeSet, heap top-k, LLM second stage not done).
+`slides/domande-gioia.md`: 17 questions with short answers (posting list, `set2count`, whole
+lists, cost model, overlap vs Jaccard, no BooleanQuery, index choices, normalization, flags,
+ties, exclusion, how each part is checked, demo, improvements). Check: every number of both
+files found in `docs/`, `results/` or this log by a script (only "256 MB" comes from
+`ColumnIndexer`); index sizes are MiB, as in E5. Tests: 68 pass. Next: review by 13:00 (#13).
+
+### 11 Dec 2026 10:35, Gioia: G4 demo interface (done)
+
+Rehearsal recorded in `docs/demo.md`: Daniel's laptop (class laptop, #7, 10:20) and Gioia's
+Mac, both with `index/full` rebuilt after #12 (here: 550,271 tables, 2,297,528 columns,
+9,161,484 terms, 66.8 s, 295 MB + 396 MB, same counts as Daniel's E3 build). The four demo
+queries give the same postings, candidates and top 10 on both laptops; warm times: Country of
+Martello tower 74,422 postings 2-3 ms (was 14,415 before #12: the flag values "23x15px spain"
+now join every list of countries, top = countries by external debt, overlap 15 of 16);
+male|female 80 postings 0.07-0.2 ms; years 2001-2010 106,843 postings 2.3-3.1 ms; Party of
+Lewisham Deptford 793,545 postings 8.8-10 ms. Script and table updated with these numbers.
+Checks: `./mvnw -q test` 68 tests pass (`DemoServerTest` unchanged); numbers read from the
+page by a script, five runs after a warm-up. Issues: approved F3 in #10 (Gioia's decision).
+`index/sample` rebuilt too (20,807 columns). Next: G5 slides by 13:00 (#13).
+
+### 11 Dec 2026 10:55, Daniel: D6 slides (done)
+
+`slides/daniel.md`: 6 slides in Italian, each with title, one line, figure or table, footnote
+(machine, dataset), source and speech (about 50 s each): 1 correctness overview (E1-E3 table),
+2 mutation check, 3 E3 at full scale, 4 E4 latency by |Q| stratum (`fig-e4-latency-by-stratum`),
+5 cost model (`fig-e4-time-vs-postings`), 6 E5 scaling (`fig-e5-latency`). Every number checked
+against `results/` (two overstated claims corrected: BooleanQuery p95 is 8-12x MergeList, not
+always 10x; the >100 stratum has the highest median, 0.43 ms, so the slide says the 1-5
+stratum has the highest p95 instead). `slides/domande-daniel.md`: 16 questions with short
+answers. Found while writing: the E4 points far above the line (one-value "turnout" queries,
+15 ms) are slow because every candidate ties with the k-th (overlap 1), so `topK` builds and
+sorts the keys of all 342k candidates; adding candidates to the fit gives R² 0.87 (from 0.85).
+Correct, only slower; noted as a possible improvement (heap selection), not changed.
+Demo rehearsal on Daniel's laptop done (#7): times and the numbers of `docs/demo.md` that
+changed after #12 posted there for Gioia. Next: D7 deck, waits for G5 and F6.
+
+Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
+
 ### 10 Dec 2026 22:55, Daniel: D5 efficiency experiments E4-E5 (done)
 
 `jts bench e4|e5` (`bench.EfficiencyExperiments`), reports in `results/efficiency/`. Method: time of
