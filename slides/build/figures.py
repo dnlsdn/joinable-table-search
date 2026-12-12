@@ -42,7 +42,6 @@ DPI = 220
 # sizes in inches = the box the figure gets on the slide (deck.js)
 HALF = (4.45, 3.3)
 WIDE = (5.9, 3.3)
-FULL = (8.2, 3.35)  # a figure alone on its slide
 
 
 def style():
@@ -103,21 +102,26 @@ def loglog(dist, title, xlabel, ylabel, name, size=HALF, notes=()):
     log_ticks(ax, "y")
     ax.set(title=title, xlabel=xlabel, ylabel=ylabel)
     for x, y, text, dx, dy in notes:
-        ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", color=DK,
-                    fontsize=10, arrowprops={"arrowstyle": "-", "color": MUT, "lw": 0.8})
+        ax.scatter([x], [y], s=26, color=OR, zorder=3)
+        ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", color=OR,
+                    fontsize=10, fontweight="bold", arrowprops={"arrowstyle": "-", "color": OR, "lw": 0.8})
     save(fig, name)
 
 
-def hist(series, title, xlabel, ylabel, name):
+def hist(series, title, xlabel, ylabel, name, hi=None, note=None):
     bins = [i / 20 for i in range(21)]
     counts, edges = np.histogram(series, bins=bins)
     fig, ax = plt.subplots(figsize=HALF, layout="constrained")
-    ax.bar(edges[:-1], counts, width=0.05, align="edge", color=DK, edgecolor=BG, linewidth=0.8)
+    colors = [OR if hi and hi(left) else DK for left in edges[:-1]]
+    ax.bar(edges[:-1], counts, width=0.05, align="edge", color=colors, edgecolor=BG, linewidth=0.8)
     ax.set_yscale("log")
     log_ticks(ax, "y")
     ax.set_xlim(0, 1)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: it(v, 1) if v not in (0, 1) else it(v)))
     ax.set(title=title, xlabel=xlabel, ylabel=ylabel)
+    if note:
+        ax.text(*note[:2], note[2], transform=ax.transAxes, color=OR, fontsize=10, fontweight="bold",
+                ha="right", va="top")
     save(fig, name)
 
 
@@ -146,10 +150,12 @@ def dataset():
            notes=[(100, spike, "100 righe: elenchi\ndi pianetini minori", 12, 18)])
     shown = cols[cols["x"] <= 40]
     fig, ax = plt.subplots(figsize=HALF, layout="constrained")
-    ax.bar(shown["x"], shown["count"], width=0.8, color=DK)
+    ax.bar(shown["x"], shown["count"], width=0.8, color=[OR if x == 4 else DK for x in shown["x"]])
     ax.set_yscale("log")
     log_ticks(ax, "y")
     ax.set(title="Colonne per tabella (fino a 40)", xlabel="colonne", ylabel="tabelle")
+    ax.annotate("mediana: 4", (4, shown.loc[shown["x"] == 4, "count"].iloc[0]), xytext=(14, -4),
+                textcoords="offset points", color=OR, fontsize=10, fontweight="bold")
     save(fig, "fig-columns.png")
     loglog(distinct, "Valori distinti per colonna", "valori distinti", "colonne", "fig-distinct.png")
     loglog(per_page, "Tabelle per pagina di Wikipedia", "tabelle nella pagina", "pagine",
@@ -158,7 +164,7 @@ def dataset():
     check("longest posting list (slide 5: turnout 341.967)", turnout, 341967)
     loglog(freq, "In quante colonne compare ogni valore", "colonne che contengono il valore = lunghezza della posting list",
            "valori", "fig-value-frequency.png", size=WIDE,
-           notes=[(turnout, 1, "\"turnout\": 341.967", -110, 30)])
+           notes=[(turnout, 1, "\"turnout\": 341.967", -110, 30), (1, freq["count"].iloc[0], "78,8% in una sola colonna", 14, -4)])
 
     # the two histograms need the per-table and per-column CSVs of `jts stats`
     if not (STATS / "tables.csv").exists():
@@ -175,8 +181,10 @@ def dataset():
     check("columns used for uniqueness (slide 3 footnote: 2.234.862)", it(len(u)), "2.234.862")
     check("columns with all values distinct (slide 3: 56,5%)", it(100 * (u == 1).mean(), 1), "56,5")
     check("repetitive columns, uniqueness <= 0,5 (slide 3: 17,5%)", it(100 * (u <= 0.5).mean(), 1), "17,5")
-    hist(nulls, "Quota di celle nulle per tabella", "celle nulle / celle di dati", "tabelle", "fig-nulls.png")
-    hist(u, "Unicità delle colonne", "valori distinti / celle non nulle", "colonne", "fig-uniqueness.png")
+    hist(nulls, "Quota di celle nulle per tabella", "celle nulle / celle di dati", "tabelle", "fig-nulls.png",
+         note=(0.97, 0.97, "45,8% delle tabelle:\nnessuna cella nulla"))
+    hist(u, "Unicità delle colonne", "valori distinti / celle non nulle", "colonne", "fig-uniqueness.png",
+         hi=lambda left: left < 0.5 - 1e-9, note=(0.62, 0.97, "17,5% ripetitive\n(unicità fino a 0,5)"))
 
 
 # ---------------------------------------------------------------- efficiency (daniel.md 4-6)
@@ -195,30 +203,31 @@ def efficiency():
 
     strata = ["1-5", "6-20", "21-100", ">100"]
     data = [q.loc[q["stratum"] == s, "median_ms"] for s in strata]
-    fig, ax = plt.subplots(figsize=FULL, layout="constrained")
+    fig, ax = plt.subplots(figsize=WIDE, layout="constrained")
     ax.boxplot(data, tick_labels=["1-5", "6-20", "21-100", "oltre 100"], whis=(5, 95), widths=0.5,
                showfliers=True, flierprops={"marker": "o", "markersize": 2.5, "markerfacecolor": MUT, "markeredgecolor": MUT},
                boxprops={"color": DK}, whiskerprops={"color": DK}, capprops={"color": DK},
                medianprops={"color": OR, "linewidth": 2.2})
     for i, d in enumerate(data, start=1):
-        ax.annotate(f"{it(np.median(d), 2)} ms", (i + 0.27, np.median(d)), va="center", fontsize=10, color=DK)
+        ax.annotate(f"{it(np.median(d), 2)} ms", (i + 0.27, np.median(d)), va="center", fontsize=10, color=OR, fontweight="bold")
     ax.set_yscale("log")
     log_ticks(ax, "y")
-    ax.set(xlabel="valori della query |Q| (200 query per fascia)",
+    ax.set(title="Latenza per query, per numero di valori |Q|", xlabel="valori della query |Q| (200 query per fascia)",
            ylabel="ms (scala log)")
+    ax.text(0.99, 0.02, "scatola 25-75%, baffi 5-95%", transform=ax.transAxes, ha="right", fontsize=9, color=MUT)
     save(fig, "fig-e4-latency-by-stratum.png")
 
-    fig, ax = plt.subplots(figsize=FULL, layout="constrained")
+    fig, ax = plt.subplots(figsize=WIDE, layout="constrained")
     x = q["postings_read"] / 1e3
     ax.scatter(x, q["median_ms"], s=9, color=DK, alpha=0.55, linewidths=0)
     xs = np.linspace(0, x.max() * 1.02, 50)
     row = fit.loc["postings_read"]
     ax.plot(xs, row["intercept_ms"] + row["slope_ms_per_unit"] * xs * 1e3, color=OR, linewidth=2)
-    ax.set(xlabel="posting letti (migliaia)", ylabel="ms per query")
+    ax.set(title="Tempo contro posting letti (800 query)", xlabel="posting letti (migliaia)", ylabel="ms per query")
     ax.set_xlim(0, None)
     ax.set_ylim(0, None)
     ax.annotate("0,33 ms + 15 ns per posting", (xs[38], row["intercept_ms"] + row["slope_ms_per_unit"] * xs[38] * 1e3),
-                xytext=(-150, 22), textcoords="offset points", color=DK, fontsize=10.5)
+                xytext=(-150, 22), textcoords="offset points", color=OR, fontsize=10.5, fontweight="bold")
     save(fig, "fig-e4-time-vs-postings.png")
 
     def pick(name, col):
@@ -228,7 +237,7 @@ def efficiency():
     check("E5 p95 ratio BooleanQuery / MergeList (slide 6: da 8 a 12 volte)", (round(min(ratio)), round(max(ratio))), (8, 12))
     check("E5 MergeList median 10% -> 100% (slide 6: 0,19 -> 0,31 ms)",
           tuple(it(v, 2) for v in pick("MergeList", "median_ms")[1].iloc[[0, -1]]), ("0,19", "0,31"))
-    fig, axes = plt.subplots(1, 2, figsize=FULL, layout="constrained", sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=WIDE, layout="constrained", sharex=True)
     series = [("MergeList", OR, "o"), ("BooleanQuery", DK, "s"), ("Brute force", MUT, "^")]
     labels = {"MergeList": "MergeList", "BooleanQuery": "BooleanQuery", "Brute force": "forza bruta (solo 10%)"}
     for ax, col, title in zip(axes, ["median_ms", "p95_ms"], ["Mediana", "95° percentile"]):
@@ -237,10 +246,10 @@ def efficiency():
             ax.plot(fx, fy, color=color, marker=marker, markersize=5, linewidth=2, label=labels[name])
             if name == "Brute force":
                 ax.annotate(it(fy.iloc[0], 0), (fx.iloc[0], fy.iloc[0]), xytext=(7, -3), textcoords="offset points",
-                            ha="left", va="center", fontsize=9.5, color=color)
+                            ha="left", va="center", fontsize=9.5, color=color, fontweight="bold")
             else:
                 ax.annotate(it(fy.iloc[-1], 2), (fx.iloc[-1], fy.iloc[-1]), xytext=(0, 7), textcoords="offset points",
-                            ha="center", fontsize=9.5, color=color)
+                            ha="center", fontsize=9.5, color=color, fontweight="bold")
         ax.set_yscale("log")
         log_ticks(ax, "y")
         ax.set_xticks([10, 25, 50, 100])

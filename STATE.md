@@ -25,6 +25,13 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 ## Log
 
+### 12 Dec 2026 10:19, Daniel: deck back to the previous style (D7, work in progress)
+
+Daniel prefers the deck as it was before the plainer version (entry below): layouts, figures and
+`slides/daniel.md` restored from commit 9fe57e6, new cover included; only the speech fix of slide 6
+kept (orange, not blue). Check: all 23 rendered pages identical to that version. The titles proposed
+in #14 are withdrawn. The plainer version stays in the history (dcb5ef6).
+
 ### 12 Dec 2026 10:16, Daniel: plainer deck (D7, work in progress)
 
 Daniel asked for a plainer style. `slides/build/deck.js`: no tiles, coloured boxes with arrows, big
