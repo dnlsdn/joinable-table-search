@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck complete (12 Dec, not ticked yet): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, nothing left DA COMPLETARE, E6-E7 on pages 19-20; Gioia's review done; waits for Fabio's review of pages 2-6 and 18-21 and Daniel's own look (#14), then D7 is ticked and the deck delivered (Sun 13 Dec 18:00) |
 | System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40): `judge-gioia.csv` 167/167 (38 useful, 129 not); online links added to `docs/demo.md` (#15); deck pages reviewed and cover email confirmed (12 Dec 11:00, #14); nothing open, next: study for the oral, check the final deck after D7 |
-| Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides, slides 7-8 with the E6-E7 numbers, texts of #16 accepted by Fabio) and `slides/domande-fabio.md` (26 questions); next: review his deck pages after Daniel rebuilds it (#14), study for the oral; late (deadline was 11 Dec 15:00) |
+| Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
 ## Contract changes
 
@@ -24,6 +24,17 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 20:40, Fabio: review of his deck pages (#14): ok, no change
+
+Pages 2-6 and 18-21 of `slides/joinable-table-search.pdf` (318b46f) reviewed: ok, no change
+asked. Check by script (PyMuPDF text of the pages): every number on the nine pages (195) is in
+`results/dataset/`, `results/effectiveness/` or `evaluation/`, except the archive size 15,3 GB
+(README) and the axis tick 0,6. Speaker notes of the nine slides: no placeholder left.
+P@10 categorical stays 0,362 (decided by Fabio): it is the value written in
+`results/effectiveness/effectiveness.md`, so slide and results match to the digit; the exact
+value is 0.3625. A local copy of the deck re-saved by PowerPoint (same texts) was discarded, not
+committed. Next: study for the oral; D7 can be ticked by Daniel.
 
 ### 12 Dec 2026 18:46, Daniel: deck rebuilt with E6-E7, complete (D7, waits for reviews)
 
