@@ -12,9 +12,9 @@ dataset); **Discorso** = cosa dico, non va sulla slide.
 
 ---
 
-## Slide 1. Correttezza: come sappiamo che MergeList è giusto
+## Slide 1. Correttezza: tre esperimenti
 
-**Riga:** confrontiamo MergeList con risposte che non usano il suo codice.
+**Riga:** MergeList è stato confrontato con risposte ottenute senza usare il suo codice.
 
 **Figura:** tabella a tre righe.
 
@@ -31,21 +31,22 @@ oracolo 2 = BooleanQuery di Lucene (una clausola per valore, punteggio 1 ciascun
 **Fonte:** `results/correctness/e1.md`, `e2.md`, `e3.md`.
 
 **Discorso (circa 50 s):**
-Il professore ci ha chiesto di saper verificare il codice. La nostra regola: un numero di
-MergeList vale solo se coincide con una risposta ottenuta in un altro modo. Le prove sono tre,
-dalla più piccola alla più grande. E1: diciotto casi su tabelle scritte a mano, con la risposta
-calcolata a mano prima di avere il codice: l'esempio delle slide, i due esercizi, i pareggi, i
-valori assenti, la tabella della query da escludere. Diciotto su diciotto. E2: due oracoli che
-non condividono codice con MergeList. La forza bruta confronta la query con ogni colonna, è
-lenta ma ovviamente giusta. La BooleanQuery usa il motore di Lucene invece del nostro. Su
-duemila query e quattro valori di k, ottomila liste identiche, ordine compreso. E3 lo
-vediamo tra un momento.
+Un risultato di MergeList vale solo se coincide con una risposta ottenuta in un altro modo. Le
+prove sono tre, dalla più piccola alla più grande. La prima, E1, usa diciotto casi su tabelle
+scritte a mano, con la risposta calcolata a mano prima di avere il codice. Ci sono l'esempio
+delle slide, i due esercizi, i pareggi, i valori assenti e la tabella della query da escludere.
+Sono giusti tutti e diciotto. La seconda, E2, confronta MergeList con due metodi che non usano
+il suo codice. Uno è la forza bruta, che confronta la query con ogni colonna: è lenta, ma è
+facile vedere che è giusta. L'altro è la BooleanQuery, che usa il motore di Lucene. Con duemila
+query e quattro valori di k le ottomila liste sono identiche, anche nell'ordine. La terza, E3,
+è sull'archivio intero e arriva tra due slide.
 
 ---
 
-## Slide 2. Il test vede gli errori? Mutation check
+## Slide 2. Mutation check
 
-**Riga:** sei copie di MergeList con un errore ciascuna: il confronto di E2 le scopre tutte.
+**Riga:** Sono state fatte sei copie di MergeList con un errore ciascuna, e il test E2 le trova
+tutte.
 
 **Figura:** tabella.
 
@@ -65,20 +66,21 @@ sintetiche); le copie stanno solo nel codice di test.
 **Fonte:** `results/correctness/e2-mutation.md`.
 
 **Discorso (circa 50 s):**
-"Tutto identico" potrebbe voler dire che il test non guarda niente. Per escluderlo abbiamo
-fatto copie di MergeList con un errore piccolo e voluto ciascuna, e le abbiamo date allo
-stesso confronto. La copia fedele passa, tutte e sei le copie sbagliate vengono scoperte. Gli
-errori grossi, come non azzerare i contatori tra una query e l'altra, li vedono quasi tutte le
-query. Quelli sottili, come la soglia del k-esimo sbagliata di uno, solo 123 query su duemila:
-quelle con un pareggio proprio al k-esimo posto. Per questo E2 usa quattro valori di k e query
-sintetiche costruite apposta per creare pareggi: nel campione ci sono 3.701 pareggi a cavallo
-del k-esimo posto.
+Se il test dice sempre che è tutto uguale, può anche darsi che sia il test a non accorgersi
+degli errori. Per controllarlo sono state fatte sei copie di MergeList, ognuna con un errore
+messo apposta, e sono state passate allo stesso test. La copia senza errori passa, le sei
+sbagliate vengono scoperte tutte. Un errore grosso, come non azzerare i contatori tra una query
+e l'altra, lo vedono tutte le query. Un errore più sottile, come la soglia del k-esimo
+sbagliata di uno, lo vedono solo 123 query su duemila, quelle con un pareggio proprio al
+k-esimo posto. Per questo E2 usa quattro valori di k e anche query sintetiche fatte apposta per
+avere pareggi. Nel campione i pareggi a cavallo del k-esimo posto sono 3.701.
 
 ---
 
 ## Slide 3. Correttezza sull'archivio intero (E3)
 
-**Riga:** su 2,3 milioni di colonne, ogni risposta ricalcolata dai dati grezzi è identica.
+**Riga:** Le risposte sono state ricalcolate dai dati grezzi, su 2,3 milioni di colonne, e sono
+tutte identiche.
 
 **Figura:** due numeri grandi, "1.500 / 1.500 liste identiche" e "21.035 risultati
 ricontrollati", e sotto uno schema a due frecce: archivio grezzo -> forza bruta in una passata
@@ -90,21 +92,20 @@ della query esclusa, k = 1, 10, 50; anche BooleanQuery 1.500 / 1.500 (53 s).
 **Fonte:** `results/correctness/e3.md`.
 
 **Discorso (circa 45 s):**
-Il campione non basta: sull'archivio intero ci sono liste di centinaia di migliaia di colonne
-che nel campione non compaiono. Allora abbiamo preso 500 colonne a caso dell'indice completo e
-calcolato la risposta senza usare l'indice: una passata sull'archivio grezzo, che confronta
-ogni colonna con tutte le 500 query insieme e tiene le prime 50. Così ogni overlap che MergeList
-restituisce è ricalcolato dai dati originali, e se mancasse una colonna migliore la vedremmo.
-Risultato: 1.500 liste identiche su 1.500. L'unica parte in comune tra le due strade è la
-lettura e la normalizzazione delle tabelle, che abbiamo controllato a parte con una
-ricostruzione indipendente in Python sul campione.
+Il campione non basta, perché sull'archivio intero ci sono liste di centinaia di migliaia di
+colonne che nel campione non compaiono. Sono state prese 500 colonne a caso dell'indice
+completo e la risposta è stata calcolata senza usare l'indice, con una passata sull'archivio
+grezzo che confronta ogni colonna con tutte le 500 query e tiene le prime 50. In questo modo
+ogni overlap di MergeList è ricalcolato dai dati originali, e se mancasse una colonna migliore
+si vedrebbe. Le 1.500 liste sono tutte identiche. L'unica parte in comune tra i due metodi è la
+lettura e la normalizzazione delle tabelle, che è stata controllata a parte, sul campione, con
+una versione indipendente scritta in Python.
 
 ---
 
-## Slide 4. Efficienza: quanto ci mette (E4)
+## Slide 4. Tempi di ricerca (E4)
 
-**Riga:** mediana 0,29 ms per query, il 95% sotto 9,15 ms; il numero di valori della query non
-conta.
+**Riga:** La mediana è 0,29 ms per query e il 95% delle query sta sotto i 9,15 ms.
 
 **Figura:** `results/efficiency/fig-e4-latency-by-stratum.png` (box plot della latenza per
 fascia di |Q|).
@@ -116,46 +117,46 @@ mediana per query; variazione tipica tra le ripetizioni 10-20%.
 **Fonte:** `results/efficiency/e4.md`, `e4-strata.csv`.
 
 **Discorso (circa 55 s):**
-Per misurare il tempo abbiamo preso 800 colonne vere dell'indice completo, 200 per fascia di
-grandezza della query. Prima un giro di riscaldamento, perché la prima esecuzione in Java è
-sempre più lenta, poi cinque ripetizioni in ordine casuale, e per ogni query teniamo la
-mediana. Su tutte le 800: mediana 0,29 millisecondi, novantacinquesimo percentile 9,15, massimo
-16,5. La cosa interessante è il grafico: le mediane delle quattro fasce sono tutte tra 0,14 e
-0,43 millisecondi, e la fascia con più valori non è la più lenta: il novantacinquesimo
-percentile più alto, 14 millisecondi, è delle query con 1-5 valori. Quindi il tempo non
-dipende da quanti valori ha la query. Da cosa
-dipende lo mostra la slide successiva.
+Per misurare il tempo sono state usate 800 colonne vere dell'indice completo, 200 per ogni
+fascia di grandezza della query. Prima c'è un giro di riscaldamento, perché in Java la prima
+esecuzione è sempre più lenta. Poi ogni query viene ripetuta cinque volte in ordine casuale e
+si tiene la mediana. Su tutte le 800 la mediana è 0,29 millisecondi, il novantacinquesimo
+percentile è 9,15 e il massimo è 16,5. Nel grafico le mediane delle quattro fasce stanno tutte
+tra 0,14 e 0,43 millisecondi, e la fascia con più valori non è la più lenta. Il
+novantacinquesimo percentile più alto, 14 millisecondi, è quello delle query con 1-5 valori.
+Quindi il tempo non dipende da quanti valori ha la query. Da cosa dipende si vede nella
+prossima slide.
 
 ---
 
-## Slide 5. Il tempo segue i posting letti (modello di costo)
+## Slide 5. Tempo e posting letti (E4)
 
-**Riga:** tempo = 0,33 ms + 15 ns per posting letto, R² = 0,85 (contro |Q|: R² = 0,008).
+**Riga:** Il tempo dipende da quanti posting si leggono, non da quanti valori ha la query.
 
 **Figura:** `results/efficiency/fig-e4-time-vs-postings.png` (dispersione tempo / posting letti,
 retta dei minimi quadrati).
 
-**Nota a piè:** 920 valori su 9,16 milioni (lo 0,01%) compaiono in almeno 1.000 colonne:
-sono il 21% dei posting dell'indice ma il 98% di quelli letti dalle 800 query.
+**Nota a piè:** i 920 valori presenti in almeno 1.000 colonne (lo 0,01% di 9,16 milioni) fanno
+il 21% dei posting dell'indice e il 98% di quelli letti dalle 800 query.
 
 **Fonte:** `results/efficiency/e4.md`, `e4-fit.csv`, `e4-queries.csv`.
 
 **Discorso (circa 55 s):**
-MergeList legge per intero la lista di ogni valore della query, quindi il suo costo dovrebbe
-essere la somma delle lunghezze di quelle liste: i posting letti. È il modello di costo delle
-slide. Il grafico lo conferma: tempo e posting letti stanno su una retta, 15 nanosecondi per
-posting, e la retta spiega l'85% della variazione. Se invece usiamo il numero di valori della
-query, la retta non spiega quasi niente: R² 0,008. Il motivo sono pochi valori frequentissimi:
-920 valori, lo zero virgola zero uno per cento, sono quasi tutto quello che leggiamo. Le query
-più lente sono le colonne dei partiti nelle tabelle elettorali: contengono "turnout", che sta
-in 342.000 colonne. Basta quel solo valore per fare 15 millisecondi.
+MergeList legge per intero la lista di ogni valore della query, quindi il costo dovrebbe essere
+la somma delle lunghezze di quelle liste, cioè i posting letti. È il modello di costo delle
+slide del corso. Nel grafico tempo e posting letti stanno più o meno su una retta: ogni posting
+costa 15 nanosecondi, e la retta spiega l'85% della variazione. Se al posto dei posting si usa
+il numero di valori della query, la retta non spiega quasi niente, con un R² di 0,008. Il
+motivo sono pochi valori molto frequenti: 920 valori, lo 0,01% del totale, fanno quasi tutti i
+posting letti. Le query più lente sono le colonne dei partiti nelle tabelle elettorali, perché
+contengono "turnout", che sta in 342.000 colonne. Basta quel valore per arrivare a 15
+millisecondi.
 
 ---
 
-## Slide 6. Come cresce con i dati (E5)
+## Slide 6. Scalabilità (E5)
 
-**Riga:** 10 volte più tabelle: MergeList passa da 0,19 a 0,31 ms di mediana, e al p95 è da 8 a
-12 volte più veloce di BooleanQuery.
+**Riga:** Con dieci volte più tabelle la mediana di MergeList passa da 0,19 a 0,31 ms.
 
 **Figura:** `results/efficiency/fig-e5-latency.png` (mediana e p95 per 10, 25, 50, 100% delle
 tabelle: MergeList, BooleanQuery, forza bruta sul 10%).
@@ -167,13 +168,13 @@ costruzione da 6 a 55 s (più 48 s di lettura dell'archivio), una costruzione pe
 **Fonte:** `results/efficiency/e5.md`, `e5-summary.csv`, `e5-build.csv`.
 
 **Discorso (circa 55 s):**
-Ultima domanda: cosa succede quando i dati crescono. Abbiamo costruito l'indice sul 10, 25, 50 e
-100% delle tabelle e fatto le stesse 200 query su tutti. La scala è logaritmica. MergeList, in
-arancione, passa da 0,19 a 0,31 millisecondi di mediana e da 1,8 a 8,7 al novantacinquesimo
-percentile: cresce, ma meno delle liste, che con dieci volte le tabelle diventano dieci volte
-più lunghe. BooleanQuery legge gli stessi posting ma passa per il motore generale di Lucene:
-sull'indice intero è circa due volte e mezzo più lenta in mediana e undici volte al
-novantacinquesimo percentile, 98 millisecondi. La forza bruta,
-provata solo sul 10%, è già a 49 millisecondi di mediana: senza indice si confronta la query
-con ogni colonna. Le tre risposte sono identiche: cambia solo il tempo. L'indice cresce in modo
-quasi lineare, da 37 a 295 megabyte.
+Qui si vede cosa succede quando i dati crescono. L'indice è stato costruito sul 10, 25, 50 e
+100% delle tabelle, e su tutti sono state fatte le stesse 200 query. La scala è logaritmica.
+MergeList, in arancione, passa da 0,19 a 0,31 millisecondi di mediana e da 1,8 a 8,7 al
+novantacinquesimo percentile. Cresce, ma meno delle liste, che con dieci volte le tabelle
+diventano dieci volte più lunghe. BooleanQuery legge gli stessi posting ma passa per il motore
+generale di Lucene. Sull'indice intero è circa due volte e mezzo più lenta in mediana e undici
+volte al novantacinquesimo percentile, con 98 millisecondi. La forza bruta è stata provata solo
+sul 10% ed è già a 49 millisecondi di mediana, perché senza indice la query va confrontata con
+ogni colonna. Le risposte dei tre metodi sono identiche, cambia solo il tempo. L'indice cresce
+in modo quasi lineare, da 37 a 295 megabyte.

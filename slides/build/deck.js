@@ -409,15 +409,15 @@ B["daniel-2"] = (s, d) => {
 const SIDE_X = X0 + 6.15, SIDE_W = CW - 6.15;
 B["daniel-4"] = (s, d) => {
   image(s, d.pngs[0], X0, TOP, 5.9, FOOTY - TOP);
-  side(s, [["0,29 ms", "mediana delle 800 query", OR], ["9,15 ms", "95° percentile"], ["0,14-0,43 ms", "mediane delle 4 fasce di |Q|: nessun trend"]], SIDE_X, TOP + 0.1, SIDE_W);
+  side(s, [["0,29 ms", "mediana delle 800 query", OR], ["9,15 ms", "95° percentile"], ["0,14-0,43 ms", "mediane delle quattro fasce"]], SIDE_X, TOP + 0.1, SIDE_W);
 };
 B["daniel-5"] = (s, d) => {
   image(s, d.pngs[0], X0, TOP, 5.9, FOOTY - TOP);
-  side(s, [["15 ns", "per posting letto, più 0,33 ms fissi", OR], ["R² = 0,85", "tempo spiegato dai posting letti"], ["R² = 0,008", "tempo spiegato da |Q|: niente"]], SIDE_X, TOP + 0.1, SIDE_W);
+  side(s, [["15 ns", "per ogni posting letto, più 0,33 ms fissi", OR], ["R² = 0,85", "usando i posting letti"], ["R² = 0,008", "usando il numero di valori della query"]], SIDE_X, TOP + 0.1, SIDE_W);
 };
 B["daniel-6"] = (s, d) => {
   image(s, d.pngs[0], X0, TOP, 5.9, FOOTY - TOP);
-  side(s, [["0,19 → 0,31 ms", "mediana di MergeList, da 10% a 100% delle tabelle", OR], ["8-12 volte", "più veloce di BooleanQuery al 95° percentile"], ["200 / 200", "top-10 identiche per i tre metodi"]], SIDE_X, TOP + 0.1, SIDE_W);
+  side(s, [["0,19 → 0,31 ms", "mediana di MergeList, dal 10% al 100% delle tabelle", OR], ["8-12 volte", "più veloce di BooleanQuery al 95° percentile"], ["200 / 200", "top-10 identiche per i tre metodi"]], SIDE_X, TOP + 0.1, SIDE_W);
 };
 
 // ---------- cover ----------

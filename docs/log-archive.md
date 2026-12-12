@@ -2,6 +2,41 @@
 
 Older entries of the log of `STATE.md`, newest first.
 
+### 10 Dec 2026 21:25, Daniel: D3 oracles (done) and normalizer fix (contract change)
+
+Contract change (#6, #11, Daniel's decision; Fabio preferred the same): image size markers of
+icons removed by `Normalizer` (`<d>x<d>px` anywhere, `x<d>px` and `<d>px` not glued to a
+letter or digit; 7.9% of the sample cells had one); `keyColumn` renumbered after dropped copies
+(-> the kept identical column if the key was a copy; -1 if outside the grid). Checks:
+`NormalizerTest`, `TableReaderTest.keyColumnRenumberedAfterDroppedCopies`; Python normalizer of
+`data/toy/verify_expected.py` rewritten as a character scan = Java on all 154,647 distinct
+texts of the sample (it caught a first-version bug: `18px12px` -> `18p`); sample regenerated
+(seed 42, same tables, 13 keyColumn changed, 0 out of range), `verify_sample.py` (key rule
+added independently): 0 mismatches. D3: `verify.BruteForceSearcher` (columns in memory,
+`HashSet.contains` per query value, full sort) and `verify.BooleanQuerySearcher`
+(`ConstantScoreQuery(TermQuery)` SHOULD clauses worth 1 each, MUST_NOT on `table`, every hit
+collected, keys read only for overlap >= k-th, same order); clause limit raised above 1,024.
+`OraclesTest`: 18 D2 cases twice in both orders for both, candidates = D2 counters, empty
+query/k=0/absent values, 1,500-value query, 54 toy columns x k {1,3,100} oracles agree.
+Next: rebuild indices, D4 (E1-E3), then D5; judgments (#10) tonight if the pool is ready.
+
+### 10 Dec 2026 18:15, Fabio: F4 judging pool prepared (work in progress, F3 not approved yet)
+
+`uv run python evaluation/build_pool.py data/work/stats index/full evaluation` (~10 min): for
+each of the 25 queries `jts query --k 100`, then three top-10s: plain MergeList (E6), filter
+(E7a: drop candidates with numeric_share > 0.5 or < 3 distinct values; Fabio's reading of
+"mostly numeric"), Jaccard re-ranking of the 100 (E7b, ties by MergeList rank). Pool = union:
+415 pairs (plain 250, filter 198, jaccard 250; numeric stratum: only 18 filter pairs, the filter
+empties numeric queries). Split: seeded round robin, 83 pairs (20%) judged twice by the next
+person: Daniel 167, Fabio 167, Gioia 164 rows. Judges see the need, both headers, previews,
+shared values and one pair of joined rows; not the system, the rank or the overlap (blind).
+New `jts dump <indexDir> <idsFile> <out.jsonl>` (stats package) writes stored tables in the
+sample format. Checks: `TableDumpTest` (dumped tables = `TableReader` on `data/toy`, field by
+field); `evaluation/test_build_pool.py` (26 checks, rankings/pool/split worked out by hand; 2
+injected bugs caught); the script recomputes the overlap of all 415 pairs from the cells with
+the Python normalizer of `verify_stats.py`: all equal to `jts query`. If F3 changes or #6 changes
+the normalizer, rerun the script. Next: approval in #10, then everyone fills their file.
+
 ### 10 Dec 2026 17:00, Fabio: F3 effectiveness queries (pushed, waits for approval)
 
 `evaluation/select_queries.py data/work/stats index/full evaluation` (~6 min, one `jts query`
