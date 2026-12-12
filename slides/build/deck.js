@@ -359,23 +359,25 @@ const precision = (c) => {
   const m = plain(c || "").trim().match(/^(\d+(?:[.,]\d+)?)\s*(%?)(?:\s*\(.*\))?$/);
   return m ? Number(m[1].replace(",", ".")) / (m[2] ? 100 : 1) : null;
 };
-function barsOverTable(s, d, rows, series, groups) {
+function barsOverTable(s, d, rows, series, groups, o = {}) {
   const complete = series.every((x) => x.values.some((v) => v !== null)) && !rows.some((r) => r.some((c) => plain(c).trim() === "?"));
   if (!complete) return generic(s, d);
   const bad = series.flatMap((x) => x.values).filter((v) => v !== null && (v < 0 || v > 1));
   if (bad.length) throw new Error(`${d.key}: precision outside 0-1 (or 0-100%): ${bad.join(", ")}`);
   const avail = FOOTY - TOP - 0.1;
-  const font = fitFont(rows, CW, avail * 0.45, 13);
-  const th = layoutTable(rows, CW, font).h;
+  const font = o.font || fitFont(rows, CW, avail * 0.45, 13);
+  const th = o.th || layoutTable(rows, CW, font).h;
+  // axis from 0 to the first multiple of 0.2 that leaves room for the label of the highest bar
+  const top = Math.min(1, Math.ceil(Math.max(...series.flatMap((x) => x.values)) / 0.2 + 0.25) * 0.2);
   const ch = avail - th - 0.12;
   s.addChart(pres.ChartType.bar, series.map((x) => ({ name: x.name, labels: groups, values: x.values })), {
     x: X0, y: TOP - 0.04, w: CW, h: ch, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60,
     chartColors: [DK, OR, SOFT], showLegend: true, legendPos: "t", legendFontFace: F, legendFontSize: 11, legendColor: DK,
-    showValue: true, dataLabelFormatCode: "0.00", dataLabelFontFace: F, dataLabelFontSize: 10, dataLabelColor: DK, dataLabelPosition: "outEnd",
-    valAxisMinVal: 0, valAxisMaxVal: 1, valAxisMajorUnit: 0.25, valAxisLabelFormatCode: "0.00", valAxisLabelFontFace: F, valAxisLabelFontSize: 10, valAxisLabelColor: MUT,
+    showValue: true, dataLabelFormatCode: "0.000", dataLabelFontFace: F, dataLabelFontSize: 10, dataLabelColor: DK, dataLabelPosition: "outEnd",
+    valAxisMinVal: 0, valAxisMaxVal: +top.toFixed(1), valAxisMajorUnit: 0.2, valAxisLabelFormatCode: "0.0", valAxisLabelFontFace: F, valAxisLabelFontSize: 10, valAxisLabelColor: MUT,
     valGridLine: { color: "E2E6E7", size: 0.5 }, catAxisLabelFontFace: F, catAxisLabelFontSize: 12, catAxisLabelColor: DK,
   });
-  table(s, rows, X0, TOP + ch + 0.08, CW, th + 0.1, { font });
+  table(s, rows, X0, TOP + ch + 0.08, CW, th + 0.1, { font, ...(o.colW ? { colW: o.colW } : {}) });
 }
 // rows P@1, P@5, P@10 (then kappa, in the table only), columns = strata
 B["fabio-7"] = (s, d) => {
@@ -387,7 +389,8 @@ B["fabio-7"] = (s, d) => {
 B["fabio-8"] = (s, d) => {
   const rows = d.tables[0], n = rows[0].length - 2, groups = rows[0].slice(1, 1 + n).map(plain);
   const series = rows.slice(1).map((r) => ({ name: plain(r[0]).split(":")[0], values: r.slice(1, 1 + n).map(precision) }));
-  barsOverTable(s, d, rows, series, groups);
+  const w = [3.0, 0.85, 1.15, 1.6, 0.75]; // the two long texts get the room, the numbers stay narrow
+  barsOverTable(s, d, rows, series, groups, { font: 11, th: 1.42, colW: [...w, CW - w.reduce((a, b) => a + b, 0)] });
 };
 
 // daniel.md slide 2: queries that catch each broken copy, as bars out of 2.000

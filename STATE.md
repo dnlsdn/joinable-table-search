@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D7 deck v2 (11 Dec 23:50, not ticked): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, figures redrawn in the deck style, demo screenshot, all three emails on the cover; slides 19-20 (Fabio's E6-E7) still DA COMPLETARE; layouts of slides 19-20 ready (12 Dec): the charts draw themselves from the tables of `slides/fabio.md`; next: reviews (#14), then rebuild after F6 (waits for F5, which waits for `judge-gioia.csv`, still 0/167) |
+| Data, correctness, efficiency, deck | Daniel | D7 deck complete (12 Dec, not ticked yet): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, nothing left DA COMPLETARE, E6-E7 on pages 19-20; Gioia's review done; waits for Fabio's review of pages 2-6 and 18-21 and Daniel's own look (#14), then D7 is ticked and the deck delivered (Sun 13 Dec 18:00) |
 | System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40): `judge-gioia.csv` 167/167 (38 useful, 129 not); online links added to `docs/demo.md` (#15); deck pages reviewed and cover email confirmed (12 Dec 11:00, #14); nothing open, next: study for the oral, check the final deck after D7 |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides, slides 7-8 with the E6-E7 numbers, texts of #16 accepted by Fabio) and `slides/domande-fabio.md` (26 questions); next: review his deck pages after Daniel rebuilds it (#14), study for the oral; late (deadline was 11 Dec 15:00) |
 
@@ -24,6 +24,20 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 18:46, Daniel: deck rebuilt with E6-E7, complete (D7, waits for reviews)
+
+Rebuilt from Fabio's F6: 23 slides, nothing left DA COMPLETARE. Only pages 2-6 and 18-21 changed
+(the other 14 render identical to the version Gioia reviewed). `slides/build/deck.js`, pages 19-20
+only: bar labels with three decimals as in the tables (Fabio's note in #14), axis from 0 to 0.6
+instead of 0 to 1 so that the bars can be read, larger table on page 20. No text of Fabio changed.
+Check: E6-E7 recomputed from `pool.csv` and the three judgment files with a separate
+standard-library script: all P@k of the three systems, kappa 0.965 (1 disagreement on 83), p 0.50,
+and the claims of the speech (15 queries with P@5 = 0, 6 with 1; 92 of 250 pairs shared by
+MergeList and Jaccard; filter lists Q19-Q25: Q22 5, the others 0) are equal. Java tests pass, the
+online demo answers. `~$...pptx` (PowerPoint lock file, committed by mistake) removed and ignored.
+For Fabio, optional: P@10 of the categorical queries is exactly 0.3625, written 0,362; the usual
+rounding is 0,363. Next: reviews in #14, then tick D7 and deliver.
 
 ### 12 Dec 2026 11:50, Fabio: F6 done (slides 7-8 filled, texts of #16 accepted)
 

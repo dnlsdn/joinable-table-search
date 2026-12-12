@@ -19,3 +19,6 @@ course/*
 
 # Deck generator (slides/build)
 slides/build/node_modules/
+
+# Lock files of PowerPoint
+~$*
