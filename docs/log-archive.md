@@ -2,6 +2,40 @@
 
 Older entries of the log of `STATE.md`, newest first.
 
+### 10 Dec 2026 22:55, Daniel: D5 efficiency experiments E4-E5 (done)
+
+`jts bench e4|e5` (`bench.EfficiencyExperiments`), reports in `results/efficiency/`. Method: time of
+one `search` call, one warm-up pass, 5 repetitions in random order, median per query, then median
+and p95 (nearest rank) per group; Mac aarch64, 8 cores, 8 GB RAM, heap 3 GB. E4 (full index, 800 columns, 200
+per |Q| stratum 1-5/6-20/21-100/>100, own table excluded, k 10): median 0.29 ms, p95 9.2 ms, max
+16.5 ms; latency = 0.33 ms + 15 ns x postings read, R² 0.85 (against |Q|: R² 0.008); 920 values in
+>= 1,000 columns hold 21.2% of the postings but 98% of those read; slowest = election columns with
+"turnout" (342k columns). E5 (indices on 10/25/50/100%, nested, built and deleted one by one; 200
+queries drawn from the 10%): MergeList median 0.19 -> 0.31 ms, p95 1.8 -> 8.7 ms; BooleanQuery p95
+14 -> 98 ms; brute force (10% only) median 49 ms, p95 548 ms; same top-10 for all, 200/200 everywhere;
+column index 37 -> 295 MB, indexing 6 -> 55 s (+ ~48 s reading the archive, every fraction; one
+build each, no repetitions). Checks: `MeasuresTest` (median, p95, least squares by hand);
+`WorkloadAndExperimentsTest` (strata and values = `TableReader`'s, fraction filter = index, both
+experiments on the sample); postingsRead = sum of Lucene `docFreq` for every query;
+`bench/efficiency_figures.py` recomputes 1,693 numbers with pandas/numpy/scipy: 0 mismatches (its
+self-test caught a too-loose tolerance, fixed). Next: D6 slides.
+
+### 10 Dec 2026 22:00, Daniel: D4 correctness experiments E1-E3 (done)
+
+`jts verify e1|e2|e3` (`verify.CorrectnessExperiments`), reports in `results/correctness/`, exit 1
+on any mismatch. E1: MergeList, brute force, BooleanQuery on the 18 D2 cases (twice, both orders):
+18/18 lists, 12/12 hand-made counters. E2: sample (own index built in a temp dir), 1,000 columns
+(seed 42) + 1,000 synthetic queries (sizes 1-500, values in no column, excluded tables), k in
+{1,5,10,50}: 16,000 comparisons identical, MergeList counters too (brute force now derives
+listsRead/postingsRead from their definition, checked on the D2 counters); 3,701 ties across the
+k-th place. Mutation check (`MutationCheckTest`, copy of MergeList in test code with one bug
+each): faithful copy passes, 6/6 broken copies caught (list early stop, no tie-break, no
+exclusion, value counted twice, no reset, threshold off by one: 123-2,000 queries each). E3:
+`index/full` rebuilt here (102 s, 2,297,528 columns, 9,161,484 terms after #12); 500 random
+columns, reference = `ArchiveBruteForce`, one pass over the raw archive with no index (checked
+against the in-memory brute force in `ArchiveBruteForceTest`): 1,500 lists + counters identical,
+21,035 results checked; BooleanQuery identical too (53 s vs MergeList 4.8 s). Next: D5 (E4-E5).
+
 ### 10 Dec 2026 21:25, Daniel: D3 oracles (done) and normalizer fix (contract change)
 
 Contract change (#6, #11, Daniel's decision; Fabio preferred the same): image size markers of

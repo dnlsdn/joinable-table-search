@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck v2 (11 Dec 23:50, not ticked): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, figures redrawn in the deck style, demo screenshot, all three emails on the cover; slides 19-20 (Fabio's E6-E7) still DA COMPLETARE; layouts of slides 19-20 ready (12 Dec): the charts draw themselves from the tables of `slides/fabio.md`; next: reviews (#14), then rebuild after F6 (waits for F5, which waits for `judge-gioia.csv`, still 0/167) |
-| System: index, MergeList, demo | Gioia | G5 done (11 Dec): `slides/gioia.md` (7 slides, about 7 min: 5 challenges, demo, limits) and `slides/domande-gioia.md` (17 questions); every step G1-G5 ticked; next: review of the slides with Gioia by 13:00, then the judgments (#10) when the new pool is pushed |
+| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40): `judge-gioia.csv` 167/167 (38 useful, 129 not); online links added to `docs/demo.md` (#15); open: institutional email for the cover and review of her deck pages (#14) |
 | Dataset statistics, effectiveness | Fabio | F5 code ready (12 Dec 10:40, not ticked): `evaluation/effectiveness.py` + 73 hand-computed checks, dry run works; F6 drafted (slides 7-8 DA COMPLETARE); F4 waits only for `judge-gioia.csv` (#10, 0/167); next: run F5 as soon as it is pushed, tick F4-F5, fill slides 7-8; late (deadline was 11 Dec 15:00) |
 
 ## Contract changes
@@ -24,6 +24,24 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 10:40, Gioia: judgments for #10 (F4 input)
+
+`evaluation/judgments/judge-gioia.csv`: 167 of 167 pairs judged, 38 useful (1), 129 not (0).
+Process (guideline rule 5, same as Fabio, decided by Gioia): Claude wrote a suggestion with a
+one-line reason for every row (reasons given in chat, by query); Gioia went through all 25
+queries and confirmed every suggestion, so no final judgment differs from it. Gioia chose not to
+judge the 60 shared pairs blind first, so the kappa is biased upwards (say it on the E6 slide).
+Readings kept from Daniel and Fabio: another season or election only when the need asks for it
+(Q04 P050, Q10 P134, Q08, Q13 yes; Q01, Q12 schedules no); footer rows and placeholders 0
+("turnout", "Abandoned", "Upload Photo", "non-album release"); all of Q19-Q25 0. Borderline:
+Q01 P007 1 (one row per school, NCAA history) vs P008 0 (women's teams; note in the file), Q09
+P121 0 (same race, heats), Q18 other artists' AMA nominations 1 (as Daniel P269/P272; Fabio
+gave 0 to P260/P264). Check: only `suggestion`, `judgment`, `note` changed (other fields equal
+to the pushed file, by script). Shared pairs: 59/60 agree, only P124 (Fabio 0, Gioia 1: 100 m
+freestyle, "results in other events"). `effectiveness.py` runs on the complete files (output
+not committed: F5 is Fabio's). Also `docs/demo.md`: online links (#15), all four answer.
+Next: F5 (Fabio); Gioia: email and deck review (#14).
 
 ### 12 Dec 2026 10:22, Daniel: texts of slides 12-17 rewritten (D7, work in progress)
 
@@ -253,37 +271,3 @@ Demo rehearsal on Daniel's laptop done (#7): times and the numbers of `docs/demo
 changed after #12 posted there for Gioia. Next: D7 deck, waits for G5 and F6.
 
 Newest first. Older entries move to `docs/log-archive.md` when this file passes ~300 lines.
-
-### 10 Dec 2026 22:55, Daniel: D5 efficiency experiments E4-E5 (done)
-
-`jts bench e4|e5` (`bench.EfficiencyExperiments`), reports in `results/efficiency/`. Method: time of
-one `search` call, one warm-up pass, 5 repetitions in random order, median per query, then median
-and p95 (nearest rank) per group; Mac aarch64, 8 cores, 8 GB RAM, heap 3 GB. E4 (full index, 800 columns, 200
-per |Q| stratum 1-5/6-20/21-100/>100, own table excluded, k 10): median 0.29 ms, p95 9.2 ms, max
-16.5 ms; latency = 0.33 ms + 15 ns x postings read, R² 0.85 (against |Q|: R² 0.008); 920 values in
->= 1,000 columns hold 21.2% of the postings but 98% of those read; slowest = election columns with
-"turnout" (342k columns). E5 (indices on 10/25/50/100%, nested, built and deleted one by one; 200
-queries drawn from the 10%): MergeList median 0.19 -> 0.31 ms, p95 1.8 -> 8.7 ms; BooleanQuery p95
-14 -> 98 ms; brute force (10% only) median 49 ms, p95 548 ms; same top-10 for all, 200/200 everywhere;
-column index 37 -> 295 MB, indexing 6 -> 55 s (+ ~48 s reading the archive, every fraction; one
-build each, no repetitions). Checks: `MeasuresTest` (median, p95, least squares by hand);
-`WorkloadAndExperimentsTest` (strata and values = `TableReader`'s, fraction filter = index, both
-experiments on the sample); postingsRead = sum of Lucene `docFreq` for every query;
-`bench/efficiency_figures.py` recomputes 1,693 numbers with pandas/numpy/scipy: 0 mismatches (its
-self-test caught a too-loose tolerance, fixed). Next: D6 slides.
-
-### 10 Dec 2026 22:00, Daniel: D4 correctness experiments E1-E3 (done)
-
-`jts verify e1|e2|e3` (`verify.CorrectnessExperiments`), reports in `results/correctness/`, exit 1
-on any mismatch. E1: MergeList, brute force, BooleanQuery on the 18 D2 cases (twice, both orders):
-18/18 lists, 12/12 hand-made counters. E2: sample (own index built in a temp dir), 1,000 columns
-(seed 42) + 1,000 synthetic queries (sizes 1-500, values in no column, excluded tables), k in
-{1,5,10,50}: 16,000 comparisons identical, MergeList counters too (brute force now derives
-listsRead/postingsRead from their definition, checked on the D2 counters); 3,701 ties across the
-k-th place. Mutation check (`MutationCheckTest`, copy of MergeList in test code with one bug
-each): faithful copy passes, 6/6 broken copies caught (list early stop, no tie-break, no
-exclusion, value counted twice, no reset, threshold off by one: 123-2,000 queries each). E3:
-`index/full` rebuilt here (102 s, 2,297,528 columns, 9,161,484 terms after #12); 500 random
-columns, reference = `ArchiveBruteForce`, one pass over the raw archive with no index (checked
-against the in-memory brute force in `ArchiveBruteForceTest`): 1,500 lists + counters identical,
-21,035 results checked; BooleanQuery identical too (53 s vs MergeList 4.8 s). Next: D5 (E4-E5).
