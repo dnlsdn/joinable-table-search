@@ -46,6 +46,27 @@ run the warm-up of "Before the talk".
 The table ids are those of the archive, so the links work on any laptop whose `index/full` was
 built from the same archive.
 
+## Online demo (same page, no local server needed)
+
+The same page runs online on Daniel's Azure machine (`deploy/README.md`, #15), on an index built
+from the same archive: https://joinable-table-search.denmarkeast.cloudapp.azure.com/
+
+The four backup links, online (checked on 12 Dec 2026: all answer, page in 0.3-0.5 s):
+
+- Country of Martello tower:
+  https://joinable-table-search.denmarkeast.cloudapp.azure.com/query?column=5a708eefc868a712fd72f342%230&k=10
+- male | female:
+  https://joinable-table-search.denmarkeast.cloudapp.azure.com/query?values=male%7Cfemale&k=10
+- years 2001-2010:
+  https://joinable-table-search.denmarkeast.cloudapp.azure.com/query?values=2001%7C2002%7C2003%7C2004%7C2005%7C2006%7C2007%7C2008%7C2009%7C2010&k=10
+- Party of Lewisham Deptford:
+  https://joinable-table-search.denmarkeast.cloudapp.azure.com/query?column=5a708befc868a712fd72bffd%231&k=10
+
+If the room's network fails, use the local server of "Before the talk" and the links above.
+If the online page is shown, say that the times in the script were measured on our laptops:
+online, on a small cloud machine, they are higher (Country 3.5-5.5 ms instead of 2-3.3 ms,
+Party 13-18 ms instead of 8.8-10 ms; Daniel's measurements in #15).
+
 ## Measured numbers (warm, k = 10)
 
 | Query | Values | Lists read | Postings read | Candidates | Time (ms) | Top result |
