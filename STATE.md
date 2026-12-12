@@ -9,7 +9,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck v2 (11 Dec 23:50, not ticked): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, figures redrawn in the deck style, demo screenshot, all three emails on the cover; slides 19-20 (Fabio's E6-E7) still DA COMPLETARE; layouts of slides 19-20 ready (12 Dec): the charts draw themselves from the tables of `slides/fabio.md`; next: reviews (#14), then rebuild after F6 (waits for F5, which waits for `judge-gioia.csv`, still 0/167) |
 | System: index, MergeList, demo | Gioia | G5 done (11 Dec): `slides/gioia.md` (7 slides, about 7 min: 5 challenges, demo, limits) and `slides/domande-gioia.md` (17 questions); every step G1-G5 ticked; next: review of the slides with Gioia by 13:00, then the judgments (#10) when the new pool is pushed |
-| Dataset statistics, effectiveness | Fabio | F6 drafted (11 Dec 19:00, not ticked): `slides/fabio.md` (9 slides, about 7 min; dataset 1-5 and slides 6, 9 complete; E6-E7 results on slides 7-8 marked DA COMPLETARE) and `slides/domande-fabio.md` (19 questions); F4 waits for `judge-daniel.csv` and `judge-gioia.csv` (#10, 0 judged); next: F5 code on a hand-computed example, then results into slides 7-8; late (deadline was 15:00) |
+| Dataset statistics, effectiveness | Fabio | F5 code ready (12 Dec 10:40, not ticked): `evaluation/effectiveness.py` + 73 hand-computed checks, dry run works; F6 drafted (slides 7-8 DA COMPLETARE); F4 waits only for `judge-gioia.csv` (#10, 0/167); next: run F5 as soon as it is pushed, tick F4-F5, fill slides 7-8; late (deadline was 11 Dec 15:00) |
 
 ## Contract changes
 
@@ -24,6 +24,23 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 10:40, Fabio: F5 code ready (work in progress, waits for `judge-gioia.csv`)
+
+`evaluation/effectiveness.py` (`uv run python evaluation/effectiveness.py evaluation
+results/effectiveness`, 5 s): P@1, P@5, P@10 per query, per stratum and overall for plain
+MergeList and the E7 variants, 95% bootstrap interval over queries (10,000, seed 42), paired
+randomization test on P@5 (exact over sign flips when <= 20 queries differ, else 100,000 seeded),
+Cohen's kappa per judge pair and overall, share of useful pairs in the pool; writes CSVs,
+`effectiveness.md`, `fig-e6-precision.png`, `fig-e7-variants.png`. Decided by Fabio: (1) a pair
+judged twice is useful only if both said 1 (the report counts pairs the lenient rule would
+change); (2) P@k always divides by k, so the filter's empty lists (Q19-Q21, Q23-Q25) give 0 and
+Q22 (5 results) at most 0.5 in P@10: same 25 queries for every system, as the paired test needs;
+E7 tests are also reported on the 18 queries where the filter returns 10. Check:
+`uv run python evaluation/test_effectiveness.py` (73 checks: P@k, means, tests and kappa of a
+3-query pool computed by hand; exact p against the Monte Carlo one; missing judgments refused).
+Dry run with `--allow-missing` works (not committed: Gioia's 167 pairs missing). Next: run it when
+`judge-gioia.csv` is pushed, tick F4-F5, fill slides 7-8.
 
 ### 12 Dec 2026 10:19, Daniel: deck back to the previous style (D7, work in progress)
 

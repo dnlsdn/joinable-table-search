@@ -247,6 +247,7 @@ email and app, so they know to send their session the usual message.
 | check the summary independently (Python) | `uv run python analysis/verify_dataset_stats.py data/sample/tables-sample.jsonl.gz results/dataset/sample results/dataset` (0 mismatches expected) |
 | effectiveness queries (F3, ~6 min, needs `index/full`) | `uv run python evaluation/select_queries.py data/work/stats index/full evaluation`; check: `uv run python evaluation/verify_queries.py data/work/stats evaluation` (0 mismatches) and `uv run python evaluation/test_select_queries.py` |
 | judging pool and files to fill (F4, ~10 min, needs `index/full`) | `uv run python evaluation/build_pool.py data/work/stats index/full evaluation` (writes `evaluation/pool.csv` and `evaluation/judgments/judge-<name>.csv`; uses `jts dump <indexDir> <idsFile> <out.jsonl>`); check: `uv run python evaluation/test_build_pool.py` |
+| effectiveness E6-E7 (F5, 5 s, needs every judgment file filled) | `uv run python evaluation/effectiveness.py evaluation results/effectiveness` (`--allow-missing`: unjudged pairs count 0, report marked PRELIMINARY); check: `uv run python evaluation/test_effectiveness.py` |
 | demo page (offline, this computer only) | `java -Xmx3g -jar target/jts.jar serve index/full [--port 8080]`, then open http://localhost:8080/ (script and backup links: `docs/demo.md`) |
 
 | correctness E1 (hand-made answers, 1 s) | `java -Xmx3g -jar target/jts.jar verify e1` (writes `results/correctness/e1.md`; exit 1 on any mismatch) |
