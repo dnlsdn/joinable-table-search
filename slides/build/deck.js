@@ -434,20 +434,29 @@ function cover(s) {
   });
   T(s, [{ text: "Codice  ", options: { color: OR } }, { text: REPO, options: { hyperlink: { url: "https://" + REPO }, color: SOFT } }], { x: 0.6, y: 4.42, w: 4.8, h: 0.26, fontSize: 11.5 });
   T(s, [{ text: "Demo  ", options: { color: OR } }, { text: DEMO, options: { hyperlink: { url: "https://" + DEMO }, color: SOFT } }], { x: 0.6, y: 4.72, w: 4.8, h: 0.26, fontSize: 11.5 });
-  // one query of the demo (gioia.md slide 2 and 6)
-  const px = 5.55, py = 0.85, pw = 3.95;
-  box(s, px, py, pw, 3.6, WH);
-  T(s, "Query: la colonna \"Country\" (Martello tower)", { x: px + 0.2, y: py + 0.2, w: pw - 0.4, h: 0.3, fontSize: 12, bold: true });
-  T(s, "16 valori", { x: px + 0.2, y: py + 0.5, w: pw - 0.4, h: 0.25, fontSize: 11, color: MUT });
-  const rows = [["Posting letti", "74.422"], ["Colonne candidate", "39.682"], ["Tempo", "2-3,3 ms"]];
-  rows.forEach(([a, b], i) => {
-    T(s, a, { x: px + 0.2, y: py + 0.95 + i * 0.4, w: 2.2, h: 0.32, fontSize: 13, valign: "middle" });
-    T(s, b, { x: px + 2.3, y: py + 0.95 + i * 0.4, w: 1.45, h: 0.32, fontSize: 13, bold: true, align: "right", valign: "middle" });
+  // the idea of the talk, drawn on the dark background: the Country query of the demo and its first
+  // result, real values in the order of the two tables (an extract), shared ones joined by a line
+  const left = ["Australia", "Barbuda", "Canada", "Ireland", "Italy", "Jamaica", "Malta"];
+  const right = ["France", "Italy", "Canada", "Australia", "Ireland", "Malta", "Jamaica"];
+  const cw = 1.3, ch = 0.32, step = 0.4, lx = 5.75, rx = 8.1, cy = 1.45;
+  const cell = (x, y, v, on) => {
+    box(s, x, y, cw, ch, on ? "34504F" : DK, { color: on ? "34504F" : "4A6065", width: 0.75 });
+    T(s, v, { x: x + 0.1, y, w: cw - 0.2, h: ch, fontSize: 12, valign: "middle", color: on ? WH : "8FA1A5" });
+  };
+  [[lx, "La nostra colonna", "Country"], [rx, "Trovata da MergeList", "Country/Region"]].forEach(([x, a, b]) => {
+    T(s, a, { x, y: 0.78, w: 1.6, h: 0.22, fontSize: 10.5, color: SOFT });
+    T(s, b, { x, y: 1.02, w: 1.6, h: 0.3, fontSize: 14, bold: true, color: WH });
   });
-  box(s, px + 0.2, py + 2.25, pw - 0.4, 0.02, SOFT);
-  T(s, [{ text: "1° risultato: ", options: { bold: true } }, { text: "paesi per debito estero" }], { x: px + 0.2, y: py + 2.4, w: pw - 0.4, h: 0.3, fontSize: 13 });
-  T(s, [{ text: "overlap 15 su 16", options: { bold: true, color: OR } }], { x: px + 0.2, y: py + 2.75, w: pw - 0.4, h: 0.4, fontSize: 18 });
-  T(s, "Una query della demo, sull'archivio intero", { x: px, y: py + 3.68, w: pw, h: 0.25, fontSize: 10, color: SOFT });
+  left.forEach((v, i) => {
+    const k = right.indexOf(v);
+    if (k < 0) return;
+    const y1 = cy + i * step + ch / 2, y2 = cy + k * step + ch / 2;
+    s.addShape(pres.ShapeType.line, { x: lx + cw, y: Math.min(y1, y2), w: rx - lx - cw, h: Math.abs(y2 - y1), flipV: y2 < y1, line: { color: OR, width: 1.5 } });
+  });
+  left.forEach((v, i) => cell(lx, cy + i * step, v, right.includes(v)));
+  right.forEach((v, i) => cell(rx, cy + i * step, v, left.includes(v)));
+  T(s, [{ text: "15 valori in comune su 16", options: { bold: true, color: OR, fontSize: 16 } }], { x: lx, y: 4.36, w: 3.65, h: 0.32, valign: "middle" });
+  T(s, "Martello tower e paesi per debito estero, estratto", { x: lx, y: 4.72, w: 3.65, h: 0.26, fontSize: 10.5, color: SOFT });
 }
 
 // ---------- main ----------
