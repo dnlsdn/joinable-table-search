@@ -13,9 +13,9 @@ dataset); **Discorso** = cosa dico, non va sulla slide.
 
 ---
 
-## Slide 1. Da 15 GB di JSON a un indice, senza estrarre nulla
+## Slide 1. Lettura dell'archivio
 
-**Riga:** l'archivio si legge come un flusso, una tabella alla volta: 550.271 tabelle in una
+**Riga:** l'archivio viene letto come un flusso, una tabella alla volta: 550.271 tabelle in una
 passata di 42 s.
 
 **Figura:** schema a quattro caselle in fila: `tables.tar.gz` (1 GB) -> gzip + tar letti in
@@ -36,21 +36,21 @@ Jackson; misure sul Mac (8 core), heap JVM 3 GB.
 `ReadStats`).
 
 **Discorso (circa 40 s):**
-Il dataset è un solo file JSON di 15 gigabyte, compresso in uno da un giga. I nostri portatili
-hanno 8 giga di RAM e poco disco, quindi non lo estraiamo mai: lo decomprimiamo al volo e
-leggiamo una tabella alla volta. Una passata intera richiede 42 secondi. Il formato è
-particolare: una tabella non è una griglia ma una lista di celle con le coordinate, quindi la
-griglia la ricostruiamo noi. Lungo la strada abbiamo trovato buchi, tabelle senza intestazione
-e soprattutto colonne copiate decine di volte da un colspan sbagliato: le copie identiche le
-scartiamo, altrimenti riempirebbero la top-k con la stessa colonna ripetuta. Ogni scelta ha il
-suo conteggio sull'archivio intero.
+Il dataset è un solo file JSON di 15 gigabyte, compresso in uno da un giga. I portatili hanno 8
+giga di RAM e poco disco, quindi il file non viene mai estratto: viene decompresso al volo e
+letto una tabella alla volta. Una passata intera richiede 42 secondi. Nel formato una tabella è
+una lista di celle con le coordinate, quindi la griglia va ricostruita. Nell'archivio ci sono
+buchi, tabelle senza intestazione e soprattutto colonne copiate decine di volte da un colspan
+sbagliato. Le copie identiche vengono scartate, altrimenti riempirebbero la top-k con la stessa
+colonna ripetuta. Per ogni scelta è stato contato quante tabelle o colonne riguarda
+nell'archivio intero.
 
 ---
 
-## Slide 2. Normalizzare: la stessa funzione per le celle e per la query
+## Slide 2. Normalizzazione
 
-**Riga:** l'overlap ha senso solo se "Spain", "SPAIN " e "23x15px Spain" diventano lo stesso
-valore.
+**Riga:** "Spain", "SPAIN " e "23x15px Spain" devono diventare lo stesso valore, nelle celle e
+nella query.
 
 **Figura:** tabella prima / dopo, con la riga delle bandiere evidenziata.
 
@@ -72,20 +72,19 @@ i 154.647 testi distinti del campione.
 **Fonte:** `docs/dataset-format.md` sezione 4; `docs/demo.md` (numeri della query Country).
 
 **Discorso (circa 35 s):**
-La seconda sfida è decidere quando due celle sono lo stesso valore. Applichiamo la stessa
-funzione alle celle quando indicizziamo e ai valori della query: maiuscole, spazi, Unicode, e i
-segnaposto come trattino o "n/a", che sono valori nulli e non devono far unire tabelle a caso.
-I segnaposto li abbiamo scelti guardando il campione, non a intuito. Un caso trovato provando
-il sistema: le bandiere lasciano nel testo la dimensione dell'icona, "23x15px Spain". Il 7,9%
-delle celle non vuote del campione ne aveva una. Prima della correzione la colonna dei paesi si univa
-solo ad altre colonne con bandiere; dopo, si unisce a ogni elenco di paesi.
+La seconda difficoltà è decidere quando due celle sono lo stesso valore. Alle celle e ai valori
+della query viene applicata la stessa funzione, che sistema maiuscole, spazi e Unicode. I
+segnaposto come il trattino o "n/a" sono valori nulli e non devono far unire tabelle a caso. I
+segnaposto sono stati scelti guardando il campione. Un caso è stato trovato provando il sistema:
+le bandiere lasciano nel testo la dimensione dell'icona, come "23x15px Spain". Il 7,9% delle
+celle non vuote del campione ne aveva una. Prima della correzione la colonna dei paesi si univa
+solo ad altre colonne con bandiere, dopo si unisce a ogni elenco di paesi.
 
 ---
 
-## Slide 3. Progettare l'indice: un documento per colonna
+## Slide 3. Struttura dell'indice
 
-**Riga:** MergeList deve sapere solo quali colonne contengono un valore: l'indice salva solo
-quello.
+**Riga:** ogni colonna è un documento, e l'indice salva solo quali colonne contengono un valore.
 
 **Figura:** a sinistra lo schema di un documento Lucene (colonna `5a708eef...#0`: campo
 `value` = un termine per valore distinto, più chiave, tabella, intestazione, pagina); a destra
@@ -106,21 +105,20 @@ oltre il limite di 32.766 byte di Lucene: 0 nell'archivio.
 **Fonte:** log G1 e G4 di `STATE.md`; `results/efficiency/e4.md` (termini e posting).
 
 **Discorso (circa 40 s):**
-Le slide del corso trattano ogni colonna come un insieme di valori. Quindi un documento Lucene
-per colonna, e ogni valore distinto è un termine: la sua posting list è proprio l'elenco delle
-colonne che lo contengono. Abbiamo tolto tutto quello che MergeList non usa: niente frequenze,
-perché un insieme non ha ripetizioni, niente posizioni, niente punteggi. Il risultato sono 2,3
-milioni di colonne e 9,2 milioni di valori in 295 megabyte, costruiti in poco più di un
-minuto. L'indice è unito in un solo segmento, così ogni valore della query si cerca in un solo
-dizionario. Le tabelle intere, che servono solo per mostrarle nella demo, stanno in un secondo
-indice separato.
+Le slide del corso trattano ogni colonna come un insieme di valori. Quindi c'è un documento
+Lucene per colonna e ogni valore distinto è un termine: la sua posting list è l'elenco delle
+colonne che lo contengono. È stato tolto tutto quello che MergeList non usa: le frequenze,
+perché un insieme non ha ripetizioni, le posizioni e i punteggi. L'indice ha 2,3 milioni di
+colonne e 9,2 milioni di valori, occupa 295 megabyte e si costruisce in poco più di un minuto. È
+unito in un solo segmento, così ogni valore della query si cerca in un solo dizionario. Le
+tabelle intere servono solo per mostrarle nella demo, quindi stanno in un secondo indice
+separato.
 
 ---
 
-## Slide 4. Pareggi e determinismo
+## Slide 4. Pareggi
 
-**Riga:** a parità di overlap decide la chiave della colonna: due implementazioni corrette
-danno la stessa lista, ordine compreso.
+**Riga:** a parità di overlap decide la chiave della colonna, così la lista è sempre la stessa.
 
 **Figura:** l'esempio delle slide del corso (top-2 con due insiemi a 3 e due a 2): a sinistra
 "la definizione accetta più risposte", a destra "la nostra: esattamente k risultati, overlap
@@ -134,16 +132,16 @@ contratto prima di scrivere MergeList e gli oracoli.
 **Fonte:** `docs/contracts.md` sezione 3; `results/correctness/e2.md`, `e2-mutation.md`.
 
 **Discorso (circa 35 s):**
-La definizione di top-k del corso, quando c'è un pareggio al k-esimo posto, accetta più
-risposte giuste. Ma noi volevamo confrontare MergeList con altri metodi in modo esatto, lista
-contro lista. Così abbiamo fissato una regola: overlap decrescente e, a parità, chiave della
-colonna crescente, e sempre esattamente k risultati. Non è un dettaglio: nel confronto di
-Daniel il pareggio decide chi entra nella top-k più di tremila volte, e la copia di MergeList
-che ignora lo spareggio viene scoperta da 1.225 query su duemila.
+La definizione di top-k del corso, quando c'è un pareggio al k-esimo posto, accetta più risposte
+giuste. Per confrontare MergeList con altri metodi in modo esatto, lista contro lista, serviva
+una regola fissa: overlap decrescente e, a parità, chiave della colonna crescente, sempre con
+esattamente k risultati. La regola pesa molto: nel confronto di E2 il pareggio decide chi entra
+nella top-k più di tremila volte, e la copia di MergeList che ignora lo spareggio viene scoperta
+da 1.225 query su duemila.
 
 ---
 
-## Slide 5. Restare in 8 GB di RAM
+## Slide 5. Uso della memoria
 
 **Riga:** indicizzazione e ricerca girano su un portatile da 8 GB con heap di 3 GB.
 
@@ -162,20 +160,21 @@ caricate in memoria, circa 220 MB di heap); disco: 1 GB di archivio + 0,7 GB di 
 **Fonte:** log G1 e G2 di `STATE.md`; `docs/demo.md` (candidati della query Party).
 
 **Discorso (circa 30 s):**
-L'ultima sfida è la memoria. Indicizzando, Lucene accumula i documenti in un buffer da 256
-mega e scrive su disco una volta sola alla fine: il picco resta intorno a un giga e mezzo. In
-ricerca, il set2count delle slide è una mappa da colonna a contatore: noi la teniamo come un
-array di interi indicizzato dal numero del documento, nove mega, e dopo ogni query azzeriamo
-solo le caselle toccate. E per la top-k non ordiniamo tutti i candidati, che possono essere
-centinaia di migliaia: prima troviamo il conteggio del k-esimo, poi ordiniamo solo quelli che lo
-raggiungono. La risposta è la stessa, lo verificano gli oracoli di Daniel.
+L'ultima difficoltà è la memoria. Durante l'indicizzazione Lucene accumula i documenti in un
+buffer da 256 mega e scrive su disco una volta sola alla fine, con un picco intorno a un giga e
+mezzo. Nella ricerca, il set2count delle slide è una mappa da colonna a contatore. Qui è un
+array di interi indicizzato dal numero del documento: occupa nove mega, e dopo ogni query si
+azzerano solo le caselle toccate. Per la top-k non vengono ordinati tutti i candidati, che
+possono essere centinaia di migliaia. Prima si trova il conteggio del k-esimo, poi si ordinano
+solo quelli che lo raggiungono. La risposta è la stessa, ed è stata verificata con gli oracoli
+di E2.
 
 ---
 
 ## Slide 6. Demo dal vivo
 
-**Riga:** dalla pagina Wikipedia alla colonna, dalla colonna alle tabelle con cui si può fare
-il join.
+**Riga:** dalla pagina Wikipedia si sceglie una colonna, e dalla colonna si trovano le tabelle
+con cui fare il join.
 
 **Figura:** la pagina della demo dal vivo (`jts serve index/full`, http://localhost:8080/).
 Se lo schermo non funziona, questa tabella:
@@ -213,8 +212,8 @@ valori ha la query: è il modello di costo che Daniel ha misurato.
 
 ## Slide 7. Limiti e riuso nel progetto finale
 
-**Riga:** MergeList è esatto ma legge sempre tutte le liste, e l'overlap non sa che cosa
-significano i valori.
+**Riga:** MergeList è esatto ma legge sempre tutte le liste, e l'overlap non tiene conto del
+significato dei valori.
 
 **Figura:** due colonne di punti.
 
@@ -233,12 +232,12 @@ pipeline a due stadi del corso).
 (pareggi a overlap 1); `docs/demo.md`.
 
 **Discorso (circa 50 s):**
-Due limiti. Il primo è di efficienza: MergeList legge sempre ogni lista per intero, e i valori
-come "turnout", nel 15% di tutte le colonne, costano anche quando la query ha un solo
-valore. ProbeSet e JOSIE, nelle slide del corso, leggono solo un prefisso delle liste: è il
-passo successivo naturale, non l'abbiamo fatto. Il secondo è di efficacia: l'overlap conta i
-valori in comune, non il significato. Gli anni e il sesso danno overlap alti per caso; codici e
-nomi della stessa cosa non si uniscono affatto. Per il progetto finale il sistema è pronto: un
-comando ricostruisce l'indice dall'archivio, una ricerca dà le tabelle candidate, e i test di
-correttezza si rilanciano dopo ogni modifica. Un secondo stadio, per esempio un LLM, potrebbe
-poi scartare i join accidentali.
+I limiti sono due. Il primo è di efficienza: MergeList legge sempre ogni lista per intero, e i
+valori come "turnout", che sta nel 15% di tutte le colonne, costano anche quando la query ha un
+solo valore. ProbeSet e JOSIE, nelle slide del corso, leggono solo un prefisso delle liste. Sono
+il passo successivo e non sono stati implementati. Il secondo limite è di efficacia, perché
+l'overlap conta i valori in comune e non il significato. Gli anni e il sesso danno overlap alti
+per caso, mentre codici e nomi della stessa cosa non si uniscono affatto. Per il progetto finale
+il sistema si può già usare: un comando ricostruisce l'indice dall'archivio, una ricerca dà le
+tabelle candidate, e i test di correttezza si rilanciano dopo ogni modifica. Un secondo stadio,
+per esempio un LLM, potrebbe poi scartare i join accidentali.

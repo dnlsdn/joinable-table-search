@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck complete (12 Dec, not ticked yet): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, nothing left DA COMPLETARE, E6-E7 on pages 19-20; Gioia's review done; waits for Fabio's review of pages 2-6 and 18-21 and Daniel's own look (#14), then D7 is ticked and the deck delivered (Sun 13 Dec 18:00) |
-| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40): `judge-gioia.csv` 167/167 (38 useful, 129 not); online links added to `docs/demo.md` (#15); deck pages reviewed and cover email confirmed (12 Dec 11:00, #14); nothing open, next: study for the oral, check the final deck after D7 |
+| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); deck pages reviewed (#14); texts of #17 accepted (12 Dec 21:10): impersonal titles, lines and speeches in `slides/gioia.md`, Daniel rebuilds the deck; nothing open, next: study for the oral with `slides/domande-gioia.md`, look at the final deck |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
 ## Contract changes
@@ -24,6 +24,19 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 21:10, Gioia: impersonal texts of #17 accepted
+
+Accepted by Gioia: Daniel's proposal in #17 pasted into `slides/gioia.md`, so the whole deck
+has the same style (plain titles, no "noi" verbs). Changed only Titolo, Riga and Discorso of
+slides 1-5 and 7, and the Riga of slide 6 (the demo speech stays as it was); Figura, tables,
+Nota a piè and Fonte untouched. New titles: Lettura dell'archivio, Normalizzazione, Struttura
+dell'indice, Pareggi, Uso della memoria (6 and 7 unchanged). Checks by script: every number of
+every slide is the same before and after (none lost, none added); a test build of the deck in a
+copy outside the repository (not committed, no PDF: no LibreOffice here) reads the new titles
+and lines on pages 7-11, 22, 23; the longest Riga (106 characters) is shorter than lines of
+Fabio's that already fit. Java tests: 68 pass. Next: Daniel rebuilds the deck; Gioia studies
+for the oral.
 
 ### 12 Dec 2026 20:40, Fabio: review of his deck pages (#14): ok, no change
 
