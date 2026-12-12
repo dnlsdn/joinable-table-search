@@ -25,6 +25,14 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 ## Log
 
+### 12 Dec 2026 10:09, Daniel: cover of the deck redrawn (D7, work in progress)
+
+The white panel with the Country query clashed with the dark cover (Daniel). It is now a drawing on
+the dark background: the query column and its first result (List_of_countries_by_external_debt),
+shared values joined by orange lines, "15 valori in comune su 16". Values are real, in the order of
+the two tables, an extract of 7 each. Check: both tables dumped with `jts dump` and the overlap
+recomputed in Python: 15 of 16, the only value missing is "barbuda". Nothing else changed.
+
 ### 12 Dec 2026 10:05, Daniel: D7 layouts for E6-E7 ready (work in progress, waits for F6)
 
 `slides/build/deck.js`: slides 7-8 of `slides/fabio.md` (pages 19-20) had no layout of their own:
