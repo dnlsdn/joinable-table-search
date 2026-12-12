@@ -12,9 +12,9 @@ dataset); **Discorso** = cosa dico, non va sulla slide.
 
 ---
 
-## Slide 1. Correttezza: come sappiamo che MergeList è giusto
+## Slide 1. Correttezza: tre esperimenti
 
-**Riga:** confrontiamo MergeList con risposte che non usano il suo codice.
+**Riga:** MergeList confrontato con risposte ottenute senza il suo codice.
 
 **Figura:** tabella a tre righe.
 
@@ -43,9 +43,9 @@ vediamo tra un momento.
 
 ---
 
-## Slide 2. Il test vede gli errori? Mutation check
+## Slide 2. Mutation check (E2)
 
-**Riga:** sei copie di MergeList con un errore ciascuna: il confronto di E2 le scopre tutte.
+**Riga:** sei copie di MergeList con un errore voluto, tutte scoperte dal confronto di E2.
 
 **Figura:** tabella.
 
@@ -80,9 +80,15 @@ del k-esimo posto.
 
 **Riga:** su 2,3 milioni di colonne, ogni risposta ricalcolata dai dati grezzi è identica.
 
-**Figura:** due numeri grandi, "1.500 / 1.500 liste identiche" e "21.035 risultati
-ricontrollati", e sotto uno schema a due frecce: archivio grezzo -> forza bruta in una passata
-(49 s, nessun indice) -> confronto <- MergeList sull'indice (4,8 s per 1.500 ricerche).
+**Figura:** tabella.
+
+| Archivio intero | |
+|---|---|
+| query | 500 colonne a caso, k = 1, 10, 50 |
+| liste confrontate con i dati grezzi | 1.500, tutte identiche |
+| risultati ricontrollati uno per uno | 21.035 |
+| forza bruta, senza indice | una passata, 49 s |
+| MergeList sull'indice | 4,8 s per 1.500 ricerche |
 
 **Nota a piè:** indice completo, 2.297.528 colonne; 500 colonne scelte a caso (seed 42), tabella
 della query esclusa, k = 1, 10, 50; anche BooleanQuery 1.500 / 1.500 (53 s).
@@ -101,17 +107,16 @@ ricostruzione indipendente in Python sul campione.
 
 ---
 
-## Slide 4. Efficienza: quanto ci mette (E4)
+## Slide 4. Tempi di ricerca (E4)
 
-**Riga:** mediana 0,29 ms per query, il 95% sotto 9,15 ms; il numero di valori della query non
-conta.
+**Riga:** mediana 0,29 ms per query, 95° percentile 9,15 ms; non dipende dal numero di valori
+della query.
 
 **Figura:** `results/efficiency/fig-e4-latency-by-stratum.png` (box plot della latenza per
 fascia di |Q|).
 
-**Nota a piè:** indice completo; 800 colonne vere, 200 per fascia di |Q| (1-5, 6-20, 21-100,
-oltre 100), seed 42, k = 10; un giro di riscaldamento, poi 5 ripetizioni in ordine casuale,
-mediana per query; variazione tipica tra le ripetizioni 10-20%.
+**Nota a piè:** indice completo, 800 query (200 per fascia), k = 10; mediana di 5 ripetizioni dopo un
+riscaldamento. Scatola 25-75%, baffi 5-95%.
 
 **Fonte:** `results/efficiency/e4.md`, `e4-strata.csv`.
 
@@ -120,7 +125,7 @@ Per misurare il tempo abbiamo preso 800 colonne vere dell'indice completo, 200 p
 grandezza della query. Prima un giro di riscaldamento, perché la prima esecuzione in Java è
 sempre più lenta, poi cinque ripetizioni in ordine casuale, e per ogni query teniamo la
 mediana. Su tutte le 800: mediana 0,29 millisecondi, novantacinquesimo percentile 9,15, massimo
-16,5. La cosa interessante è il grafico: le mediane delle quattro fasce sono tutte tra 0,14 e
+16,5. Nel grafico le mediane delle quattro fasce sono tutte tra 0,14 e
 0,43 millisecondi, e la fascia con più valori non è la più lenta: il novantacinquesimo
 percentile più alto, 14 millisecondi, è delle query con 1-5 valori. Quindi il tempo non
 dipende da quanti valori ha la query. Da cosa
@@ -128,7 +133,7 @@ dipende lo mostra la slide successiva.
 
 ---
 
-## Slide 5. Il tempo segue i posting letti (modello di costo)
+## Slide 5. Tempo e posting letti (E4)
 
 **Riga:** tempo = 0,33 ms + 15 ns per posting letto, R² = 0,85 (contro |Q|: R² = 0,008).
 
@@ -152,24 +157,22 @@ in 342.000 colonne. Basta quel solo valore per fare 15 millisecondi.
 
 ---
 
-## Slide 6. Come cresce con i dati (E5)
+## Slide 6. Scalabilità (E5)
 
-**Riga:** 10 volte più tabelle: MergeList passa da 0,19 a 0,31 ms di mediana, e al p95 è da 8 a
-12 volte più veloce di BooleanQuery.
+**Riga:** dal 10% al 100% delle tabelle la mediana di MergeList passa da 0,19 a 0,31 ms.
 
 **Figura:** `results/efficiency/fig-e5-latency.png` (mediana e p95 per 10, 25, 50, 100% delle
 tabelle: MergeList, BooleanQuery, forza bruta sul 10%).
 
-**Nota a piè:** stesse 200 query su tutti gli indici (50 per fascia di |Q|, prese dal 10%),
-top-10 identica per tutti e tre i metodi (200 / 200); indice delle colonne da 37 a 295 MB,
-costruzione da 6 a 55 s (più 48 s di lettura dell'archivio), una costruzione per frazione.
+**Nota a piè:** stesse 200 query su tutti gli indici, stesse risposte dai tre metodi; forza bruta solo sul 10%.
+Al 95° percentile MergeList è da 8 a 12 volte più veloce di BooleanQuery.
 
 **Fonte:** `results/efficiency/e5.md`, `e5-summary.csv`, `e5-build.csv`.
 
 **Discorso (circa 55 s):**
-Ultima domanda: cosa succede quando i dati crescono. Abbiamo costruito l'indice sul 10, 25, 50 e
+Infine, cosa succede quando i dati crescono. Abbiamo costruito l'indice sul 10, 25, 50 e
 100% delle tabelle e fatto le stesse 200 query su tutti. La scala è logaritmica. MergeList, in
-blu, passa da 0,19 a 0,31 millisecondi di mediana e da 1,8 a 8,7 al novantacinquesimo
+arancione, passa da 0,19 a 0,31 millisecondi di mediana e da 1,8 a 8,7 al novantacinquesimo
 percentile: cresce, ma meno delle liste, che con dieci volte le tabelle diventano dieci volte
 più lunghe. BooleanQuery legge gli stessi posting ma passa per il motore generale di Lucene:
 sull'indice intero è circa due volte e mezzo più lenta in mediana e undici volte al

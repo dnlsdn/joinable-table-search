@@ -25,6 +25,16 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 ## Log
 
+### 12 Dec 2026 10:16, Daniel: plainer deck (D7, work in progress)
+
+Daniel asked for a plainer style. `slides/build/deck.js`: no tiles, coloured boxes with arrows, big
+side numbers, progress bar or section menu; tables and figures only, same Metropolis title band.
+`figures.py`: no orange captions or highlighted bars, E4-E5 figures at full width; all its checks
+still equal. `slides/daniel.md`: plain titles, shorter lines and footnotes, E3 as a table (same
+numbers); speech of slide 6 fixed (the MergeList line is orange, not blue). Files of Gioia and Fabio
+untouched: proposed titles in #14. Checks: all 23 pages looked at. The note on slide 18 about the
+suggested judgments stays: it is part of how E6 was measured.
+
 ### 12 Dec 2026 10:09, Daniel: cover of the deck redrawn (D7, work in progress)
 
 The white panel with the Country query clashed with the dark cover (Daniel). It is now a drawing on
@@ -281,21 +291,3 @@ field); `evaluation/test_build_pool.py` (26 checks, rankings/pool/split worked o
 injected bugs caught); the script recomputes the overlap of all 415 pairs from the cells with
 the Python normalizer of `verify_stats.py`: all equal to `jts query`. If F3 changes or #6 changes
 the normalizer, rerun the script. Next: approval in #10, then everyone fills their file.
-
-### 10 Dec 2026 17:00, Fabio: F3 effectiveness queries (pushed, waits for approval)
-
-`evaluation/select_queries.py data/work/stats index/full evaluation` (~6 min, one `jts query`
-per column tried) draws 25 query columns: strata from `jts stats` (entity = key column, <= 20%
-numeric, distinct/non-null >= 0.9: 317,759 columns; categorical = not key, <= 20% numeric,
-ratio <= 0.5: 126,363; numeric = >= 80% numeric: 232,448; all >= 5 distinct), each sorted by
-key and shuffled with `Random(42)`, walked in order: skip a page already used or a column with
-fewer than 10 MergeList results (Fabio's choice: a full top-10 for every query). 10/8/7 queries,
-32 tried, 7 entity columns skipped (41% of the entity ones tried had < 10 joinable columns).
-Needs written by hand (`needs.csv`), guidelines in `evaluation/guidelines.md`, everything in
-`evaluation/queries.md`. Checks: `test_select_queries.py` (33 checks on hand-built rows; 6
-deliberate bugs caught); `verify_queries.py` (pandas, rules rewritten): strata sizes, quotas,
-pages, shuffle order, result rows counted from the saved outputs, own table absent, distinct
-values of the index = `jts stats`: 0 mismatches. `index/full` built on Windows: 192 s, same
-terms/postings/size as G1. Found: 9 of 25 queries are elections; footer words (majority,
-turnout, swing) inflate overlaps; 908 tables have `key_column` >= columns (issue for Daniel).
-Next: approval (issue), then F4 judgments.
