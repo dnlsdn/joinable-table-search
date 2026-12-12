@@ -175,7 +175,7 @@ function btable(s, rows, o) {
   const { colW, h } = layoutTable(rows, o.w, font);
   const no = { type: "none" }, thick = { type: "solid", pt: 1.5, color: DK }, thin = { type: "solid", pt: 0.5, color: DK }, faint = { type: "solid", pt: 0.5, color: "D5DCDD" };
   const out = [];
-  if (hasHead) out.push(header.map((c) => ({ text: runs(c, { bold: true }), options: { bold: true, border: [thick, no, thin, no] } })));
+  if (hasHead) out.push(header.map((c, ci) => ({ text: runs(c, { bold: true }), options: { bold: true, align: o.right && o.right.includes(ci) ? "right" : "left", border: [thick, no, thin, no] } })));
   body.forEach((r, ri) => {
     const last = ri === body.length - 1, first = ri === 0 && !hasHead;
     const hi = o.highlight && o.highlight.includes(ri);
@@ -350,6 +350,44 @@ B["fabio-1"] = (s, d) => {
     return [plain(r[0]).replace(/:.*$/, ""), m[1], m[2], m[3] || "-"];
   });
   table(s, [["", "media", "mediana", "massimo"], ...per], X0, TOP + 1.25, CW, FOOTY - TOP - 1.35, { start: 14, colW: [4.6, 1.5, 1.5, 1.5] });
+};
+
+// fabio.md slides 7-8 (E6, E7): grouped bars drawn from the table of the slide itself, so that the
+// chart and the numbers cannot differ; the table goes under it. Until the numbers are in
+// ("?" cells) the generic layout keeps the dashed box.
+const precision = (c) => {
+  const m = plain(c || "").trim().match(/^(\d+(?:[.,]\d+)?)\s*(%?)(?:\s*\(.*\))?$/);
+  return m ? Number(m[1].replace(",", ".")) / (m[2] ? 100 : 1) : null;
+};
+function barsOverTable(s, d, rows, series, groups) {
+  const complete = series.every((x) => x.values.some((v) => v !== null)) && !rows.some((r) => r.some((c) => plain(c).trim() === "?"));
+  if (!complete) return generic(s, d);
+  const bad = series.flatMap((x) => x.values).filter((v) => v !== null && (v < 0 || v > 1));
+  if (bad.length) throw new Error(`${d.key}: precision outside 0-1 (or 0-100%): ${bad.join(", ")}`);
+  const avail = FOOTY - TOP - 0.1;
+  const font = fitFont(rows, CW, avail * 0.45, 13);
+  const th = layoutTable(rows, CW, font).h;
+  const ch = avail - th - 0.12;
+  s.addChart(pres.ChartType.bar, series.map((x) => ({ name: x.name, labels: groups, values: x.values })), {
+    x: X0, y: TOP - 0.04, w: CW, h: ch, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60,
+    chartColors: [DK, OR, SOFT], showLegend: true, legendPos: "t", legendFontFace: F, legendFontSize: 11, legendColor: DK,
+    showValue: true, dataLabelFormatCode: "0.00", dataLabelFontFace: F, dataLabelFontSize: 10, dataLabelColor: DK, dataLabelPosition: "outEnd",
+    valAxisMinVal: 0, valAxisMaxVal: 1, valAxisMajorUnit: 0.25, valAxisLabelFormatCode: "0.00", valAxisLabelFontFace: F, valAxisLabelFontSize: 10, valAxisLabelColor: MUT,
+    valGridLine: { color: "E2E6E7", size: 0.5 }, catAxisLabelFontFace: F, catAxisLabelFontSize: 12, catAxisLabelColor: DK,
+  });
+  table(s, rows, X0, TOP + ch + 0.08, CW, th + 0.1, { font });
+}
+// rows P@1, P@5, P@10 (then kappa, in the table only), columns = strata
+B["fabio-7"] = (s, d) => {
+  const rows = d.tables[0], groups = rows[0].slice(1).map(plain);
+  const series = rows.slice(1).filter((r) => /^P@\d+/.test(plain(r[0]))).map((r) => ({ name: plain(r[0]), values: r.slice(1, 1 + groups.length).map(precision) }));
+  barsOverTable(s, d, rows, series, groups);
+};
+// rows = variants, columns = strata, last column = p-value (in the table only)
+B["fabio-8"] = (s, d) => {
+  const rows = d.tables[0], n = rows[0].length - 2, groups = rows[0].slice(1, 1 + n).map(plain);
+  const series = rows.slice(1).map((r) => ({ name: plain(r[0]).split(":")[0], values: r.slice(1, 1 + n).map(precision) }));
+  barsOverTable(s, d, rows, series, groups);
 };
 
 // daniel.md slide 2: queries that catch each broken copy, as bars out of 2.000

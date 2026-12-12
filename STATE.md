@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D7 deck v2 (11 Dec 23:50, not ticked): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, figures redrawn in the deck style, demo screenshot, all three emails on the cover; slides 19-20 (Fabio's E6-E7) still DA COMPLETARE; next: reviews (#14), then rebuild after F6 (waits for F5, which waits for `judge-gioia.csv`) |
+| Data, correctness, efficiency, deck | Daniel | D7 deck v2 (11 Dec 23:50, not ticked): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, figures redrawn in the deck style, demo screenshot, all three emails on the cover; slides 19-20 (Fabio's E6-E7) still DA COMPLETARE; layouts of slides 19-20 ready (12 Dec): the charts draw themselves from the tables of `slides/fabio.md`; next: reviews (#14), then rebuild after F6 (waits for F5, which waits for `judge-gioia.csv`, still 0/167) |
 | System: index, MergeList, demo | Gioia | G5 done (11 Dec): `slides/gioia.md` (7 slides, about 7 min: 5 challenges, demo, limits) and `slides/domande-gioia.md` (17 questions); every step G1-G5 ticked; next: review of the slides with Gioia by 13:00, then the judgments (#10) when the new pool is pushed |
 | Dataset statistics, effectiveness | Fabio | F6 drafted (11 Dec 19:00, not ticked): `slides/fabio.md` (9 slides, about 7 min; dataset 1-5 and slides 6, 9 complete; E6-E7 results on slides 7-8 marked DA COMPLETARE) and `slides/domande-fabio.md` (19 questions); F4 waits for `judge-daniel.csv` and `judge-gioia.csv` (#10, 0 judged); next: F5 code on a hand-computed example, then results into slides 7-8; late (deadline was 15:00) |
 
@@ -24,6 +24,19 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 10:05, Daniel: D7 layouts for E6-E7 ready (work in progress, waits for F6)
+
+`slides/build/deck.js`: slides 7-8 of `slides/fabio.md` (pages 19-20) had no layout of their own:
+with the figures present they would have taken the one of Fabio's slide 5 (wrong heading "I valori
+più frequenti", table squeezed on the side). Now the grouped bars (E6: P@1, P@5, P@10 per stratum;
+E7: P@5 per variant) are drawn from the table of the slide, so chart and numbers cannot differ, with
+the table under them. **No PNG is needed for these two slides.** A cell with text (e.g. "vuoto per 6
+query su 7") has no bar; a value outside 0-1 stops the build; while a "?" is left, the dashed box
+stays. Also: headers of numeric columns are right-aligned like their numbers (whole deck).
+Checks: built in a copy outside the repository with made-up numbers (not committed) and both pages
+looked at; the real deck rebuilt, all 23 pages looked at, 19-20 still DA COMPLETARE. Online demo
+answers (HTTP 200). #12 closed (acknowledged by both). Next: F4 needs `judge-gioia.csv`, then F5-F6.
 
 ### 12 Dec 2026 00:45, Daniel: D8 online demo (done, added to the plan by the group)
 
@@ -278,36 +291,3 @@ values of the index = `jts stats`: 0 mismatches. `index/full` built on Windows: 
 terms/postings/size as G1. Found: 9 of 25 queries are elections; footer words (majority,
 turnout, swing) inflate overlaps; 908 tables have `key_column` >= columns (issue for Daniel).
 Next: approval (issue), then F4 judgments.
-
-### 9 Dec 2026 16:40, Fabio: F2 dataset statistics and charts (done)
-
-`analysis/dataset_stats.py <statsDir> <outDir> --label L` reads the `jts stats` CSVs and writes
-`summary.md` (slide-4 numbers, extras, a one-line reading per figure, filled from the numbers),
-`summary.json`, `dist-*.csv`, `top-values.csv`, 7 PNG figures (log scales). Archive in
-`results/dataset/`, sample in `results/dataset/sample/`. Archive: 550,271 tables, 267,495 pages;
-mean 17.16 data rows (median 9), 4.21 columns (median 4), 9.55 null cells per table (median 1),
-10.74 distinct values per column (median 6); 12.9% of cells null. Value frequency on the whole
-archive (Fabio chose `jts stats --values` on the archive, 135 s, instead of reading the index:
-same count): 78.8% of the 9,297,442 values in 1 column; 913 values in >= 1,000 columns hold 20.7%
-of the postings (turnout 341,967). For Daniel (E4): `results/dataset/dist-value-frequency.csv`.
-Findings: spikes at 100 rows / 100 values = `List_of_minor_planets` tables (4,741 of 5,082);
-election tables dominate (headers party, candidate, votes). Checks: `analysis/verify_dataset_stats.py`
-recomputes all 60 sample numbers and 6 distributions from the sample JSONL in plain Python (no
-pandas, no CSV): 0 mismatches; archive totals equal D1/G1 (tables, columns, terms, postings);
-a changed number is caught. Rerun `--values` stats CSVs byte-identical to F1's. Next: F3.
-
-### 9 Dec 2026 14:45, Fabio: F1 statistics exporter (done)
-
-`jts stats <input> <outDir> [--values] [--limit N]` wired to `TableReader` + `Normalizer`
-(`StatsExporter.main`). Sample: 1.1 s, 5,000 tables, 21,045 columns, 356,728 data cells, 42,396
-null, 150,856 distinct values (`--values`). Archive: 164 s on Windows, 550,271 tables, 2,319,184
-columns, 40,710,185 data cells, 4,269,937 empty, 5,253,412 null; files in `data/work/stats/`
-(227 MB, regenerate them, not in git). Checks: (1) `StatsExporterTest` +1 test: the command on
-`data/toy`, rows of nulls-a, nulls-c, num-b counted by hand; (2) `analysis/verify_stats.py`
-recomputes every row of the 3 sample CSVs in plain Python (own normalizer and number parser):
-0 mismatches (its first run found one rounding tie, 29/32: contract now says "4 decimals,
-halves rounded up"); (3) archive totals equal numbers from independent code: tables and columns
-of D1, 2,299,351 columns with values + 19,833 without and sum of `distinct_values` = 24,902,598
-postings of G1. Fix in Gioia's `QueryCommandTest` (one line, issue for Gioia): it split the
-output on "\n", Windows prints "\r\n", 3 tests failed on Windows only; now `split("\\R")`.
-If #6 (strip "23x15px") is accepted, rerun `jts stats`. Next: F2.

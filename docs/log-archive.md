@@ -2,6 +2,39 @@
 
 Older entries of the log of `STATE.md`, newest first.
 
+### 9 Dec 2026 16:40, Fabio: F2 dataset statistics and charts (done)
+
+`analysis/dataset_stats.py <statsDir> <outDir> --label L` reads the `jts stats` CSVs and writes
+`summary.md` (slide-4 numbers, extras, a one-line reading per figure, filled from the numbers),
+`summary.json`, `dist-*.csv`, `top-values.csv`, 7 PNG figures (log scales). Archive in
+`results/dataset/`, sample in `results/dataset/sample/`. Archive: 550,271 tables, 267,495 pages;
+mean 17.16 data rows (median 9), 4.21 columns (median 4), 9.55 null cells per table (median 1),
+10.74 distinct values per column (median 6); 12.9% of cells null. Value frequency on the whole
+archive (Fabio chose `jts stats --values` on the archive, 135 s, instead of reading the index:
+same count): 78.8% of the 9,297,442 values in 1 column; 913 values in >= 1,000 columns hold 20.7%
+of the postings (turnout 341,967). For Daniel (E4): `results/dataset/dist-value-frequency.csv`.
+Findings: spikes at 100 rows / 100 values = `List_of_minor_planets` tables (4,741 of 5,082);
+election tables dominate (headers party, candidate, votes). Checks: `analysis/verify_dataset_stats.py`
+recomputes all 60 sample numbers and 6 distributions from the sample JSONL in plain Python (no
+pandas, no CSV): 0 mismatches; archive totals equal D1/G1 (tables, columns, terms, postings);
+a changed number is caught. Rerun `--values` stats CSVs byte-identical to F1's. Next: F3.
+
+### 9 Dec 2026 14:45, Fabio: F1 statistics exporter (done)
+
+`jts stats <input> <outDir> [--values] [--limit N]` wired to `TableReader` + `Normalizer`
+(`StatsExporter.main`). Sample: 1.1 s, 5,000 tables, 21,045 columns, 356,728 data cells, 42,396
+null, 150,856 distinct values (`--values`). Archive: 164 s on Windows, 550,271 tables, 2,319,184
+columns, 40,710,185 data cells, 4,269,937 empty, 5,253,412 null; files in `data/work/stats/`
+(227 MB, regenerate them, not in git). Checks: (1) `StatsExporterTest` +1 test: the command on
+`data/toy`, rows of nulls-a, nulls-c, num-b counted by hand; (2) `analysis/verify_stats.py`
+recomputes every row of the 3 sample CSVs in plain Python (own normalizer and number parser):
+0 mismatches (its first run found one rounding tie, 29/32: contract now says "4 decimals,
+halves rounded up"); (3) archive totals equal numbers from independent code: tables and columns
+of D1, 2,299,351 columns with values + 19,833 without and sum of `distinct_values` = 24,902,598
+postings of G1. Fix in Gioia's `QueryCommandTest` (one line, issue for Gioia): it split the
+output on "\n", Windows prints "\r\n", 3 tests failed on Windows only; now `split("\\R")`.
+If #6 (strip "23x15px") is accepted, rerun `jts stats`. Next: F2.
+
 ### 9 Dec 2026 12:45, Gioia: G4 demo interface (work in progress)
 
 `jts serve <indexDir> [--port 8080]` (`it.uniroma3.jts.web`): JDK `HttpServer` on the loopback
