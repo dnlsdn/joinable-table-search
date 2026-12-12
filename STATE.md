@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 deck complete (12 Dec, not ticked yet): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, nothing left DA COMPLETARE, E6-E7 on pages 19-20; Gioia's review done; waits for Fabio's review of pages 2-6 and 18-21 and Daniel's own look (#14), then D7 is ticked and the deck delivered (Sun 13 Dec 18:00) |
-| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); deck pages reviewed (#14); texts of #17 accepted (12 Dec 21:10): impersonal titles, lines and speeches in `slides/gioia.md`, Daniel rebuilds the deck; nothing open, next: study for the oral with `slides/domande-gioia.md`, look at the final deck |
+| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); deck pages reviewed (#14); texts of #17 accepted (12 Dec 21:10); demo slide lightened with the online link (12 Dec 22:50, `slides/gioia.md` slide 6), layout for `deck.js` waits for Daniel (#18); next: look at the final deck, study for the oral with `slides/domande-gioia.md` |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
 ## Contract changes
@@ -24,6 +24,18 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 12 Dec 2026 22:50, Gioia: demo slide with the online link, fewer numbers (#18)
+
+Gioia asked for a lighter demo slide (page 22), since the demo is shown live. `slides/gioia.md`
+slide 6: shorter Riga, one-line Nota a piè, first sentence of the speech names the online
+address; the backup table stays in the file (so the current `deck.js` still builds). New layout
+for `B["gioia-6"]` in `deck.js` (Daniel's file, not changed here) sent in #18: larger screenshot,
+dark "DEMO ONLINE" card with the clickable address, names of the four queries only; their
+numbers move to the speaker notes. Checked in a copy outside the repository: built with node and
+exported to PDF with PowerPoint; only slide 22 differs (slide XML compared, 23 slides), link
+answers 200, notes hold the four rows. Java tests: 68 pass. Next: Daniel pastes the layout and
+rebuilds (with #17); Gioia looks at the final PDF.
 
 ### 12 Dec 2026 21:10, Gioia: impersonal texts of #17 accepted
 

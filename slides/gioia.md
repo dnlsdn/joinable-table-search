@@ -173,11 +173,12 @@ di E2.
 
 ## Slide 6. Demo dal vivo
 
-**Riga:** dalla pagina Wikipedia si sceglie una colonna, e dalla colonna si trovano le tabelle
-con cui fare il join.
+**Riga:** si sceglie una colonna e si trovano le tabelle con cui fare il join.
 
-**Figura:** la pagina della demo dal vivo (`jts serve index/full`, http://localhost:8080/).
-Se lo schermo non funziona, questa tabella:
+**Figura:** lo screenshot della pagina della demo (query Country), il link della demo online
+(https://joinable-table-search.denmarkeast.cloudapp.azure.com/) e i nomi delle quattro query.
+La demo si mostra dal vivo, quindi i numeri non sono sulla slide: questa tabella va nelle note
+del relatore, come riserva se lo schermo o la rete non funzionano:
 
 | Query | Valori | Posting letti | Candidati | Tempo (ms) | Primo risultato |
 |---|---|---|---|---|---|
@@ -186,14 +187,14 @@ Se lo schermo non funziona, questa tabella:
 | anni 2001-2010 | 10 | 106.843 | 25.993 | 2,3-3,1 | National League Championship Series, overlap 10 |
 | "Party", Lewisham Deptford | 8 | 793.545 | 359.277 | 8,8-10 | elezione suppletiva di Leeds Central 1999, overlap 8 |
 
-**Nota a piè:** indice completo (550.271 tabelle, 2.297.528 colonne), k = 10, a caldo; tempi =
-intervallo su 5 esecuzioni dopo un riscaldamento, sul portatile di Daniel e sul Mac di Gioia,
-con gli stessi posting, candidati e classifiche; tutto offline.
+**Nota a piè:** indice completo, k = 10; senza rete la stessa pagina gira in locale sul
+portatile.
 
 **Fonte:** `docs/demo.md` (copione, link di riserva, misure).
 
 **Discorso (circa 3 minuti, segue il copione di `docs/demo.md`):**
-Cerco una tabella per pagina Wikipedia: Martello tower. Sotto ogni tabella ci sono le sue
+La demo è online, all'indirizzo sulla slide: si può provare anche dopo. Cerco una tabella per
+pagina Wikipedia: Martello tower. Sotto ogni tabella ci sono le sue
 colonne; clicco "Country", e i suoi 16 valori distinti diventano la query. La tabella stessa è
 esclusa, se no troverebbe se stessa. La riga blu dice cosa ha fatto MergeList: 16 posting
 list, settantaquattromila posting, quasi quarantamila colonne candidate, e su 2,3 milioni ha tenuto le prime 10
