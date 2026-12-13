@@ -34,7 +34,9 @@ the course query. `slides/gioia.md` slide 4: Figura updated; Riga, footnote and 
 The layout needs `deck.js` (Daniel's file): the new `B["gioia-4"]` is in the issue for Daniel.
 Checked in a copy outside the repository: built with `node deck.js`, slide XML compared with the
 build of the current repository, only slide 10 differs; its texts are exactly the ones above;
-rendered and looked at, nothing overlaps the footnote. Java tests: 68 pass.
+rendered and looked at, nothing overlaps the footnote. Java tests: 68 pass. Then, asked by
+Gioia, a fuller version (bigger texts, bars over the whole width), same checks: the block to
+paste is the one of the last comment of #20.
 
 ### 13 Dec 2026 21:55, Gioia: demo script and speech follow the restyled demo page (#19)
 
