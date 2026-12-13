@@ -281,26 +281,38 @@ B["gioia-4"] = (s, d) => {
 };
 
 // gioia.md slide 6: the demo page (screenshot of `jts serve index/full`, warm, the Country query of the
-// script) and the four queries of the table as compact blocks, in case the projector fails
+// script), the address of the online demo as a card, and the names of the four queries of the script.
+// The numbers of the table (backup if the projector fails) go to the speaker notes, not on the slide.
 B["gioia-6"] = (s, d) => {
   const shot = path.join(__dirname, "fig", "demo-country.png");
-  const iw = 5.2, ih = (iw * 987) / 1600;
-  T(s, "La query Country a caldo: la cella \"23x15px Italy\" si unisce a \"Italy\" grazie al normalizzatore", { x: X0, y: TOP + ih + 0.08, w: iw, h: 0.22, fontSize: 9.5, color: MUT, italic: true });
+  const iw = 5.3, ih = (iw * 987) / 1600;
   if (fs.existsSync(shot)) {
     box(s, X0 - 0.03, TOP - 0.03, iw + 0.06, ih + 0.06, WH, { color: SOFT, width: 0.75 });
     s.addImage({ path: shot, x: X0, y: TOP, w: iw, h: ih, altText: "pagina della demo" });
   } else missing(s, "demo-country.png", X0, TOP, iw, ih);
-  const x = X0 + iw + 0.3, w = CW - iw - 0.3;
+  T(s, "La query Country di Martello tower", { x: X0, y: TOP + ih + 0.08, w: iw, h: 0.22, fontSize: 9.5, color: MUT, italic: true });
+  const x = X0 + iw + 0.35, w = CW - iw - 0.35;
+  // card with the address of the online demo
+  const ch = 1.2, url = "https://" + DEMO + "/";
+  box(s, x, TOP, w, ch, DK);
+  box(s, x, TOP, 0.07, ch, OR);
+  T(s, "DEMO ONLINE", { x: x + 0.25, y: TOP + 0.16, w: w - 0.35, h: 0.22, fontSize: 10, bold: true, color: OR, charSpacing: 1.5 });
+  const [host, ...rest] = DEMO.split(".");
+  T(s, [
+    { text: host + ".", options: { hyperlink: { url }, color: WH, bold: true, breakLine: true } },
+    { text: rest.join("."), options: { hyperlink: { url }, color: SOFT } },
+  ], { x: x + 0.25, y: TOP + 0.46, w: w - 0.35, h: 0.56, fontSize: 13 });
+  // the four queries of the script, names only
   const rows = d.tables[0].slice(1);
-  T(s, "Le quattro query del copione", { x, y: TOP - 0.02, w, h: 0.25, fontSize: 11, color: MUT });
-  const h = (FOOTY - TOP - 0.4) / rows.length;
+  T(s, "Le query della demo", { x, y: TOP + ch + 0.3, w, h: 0.25, fontSize: 11, color: MUT });
   rows.forEach((r, i) => {
-    const y = TOP + 0.32 + i * h;
-    if (i) s.addShape(pres.ShapeType.line, { x, y: y - 0.05, w, h: 0, line: { color: SOFT, width: 0.75 } });
-    T(s, plain(r[0]), { x, y, w, h: 0.26, fontSize: 12.5, bold: true, color: i === 0 ? OR : DK });
-    T(s, `${plain(r[1])} valori · ${plain(r[2])} posting · ${plain(r[4])} ms`, { x, y: y + 0.27, w, h: 0.22, fontSize: 10.5, color: MUT });
-    T(s, `1°: ${plain(r[5])}`, { x, y: y + 0.47, w, h: 0.34, fontSize: 10 });
+    const y = TOP + ch + 0.65 + i * 0.42;
+    T(s, String(i + 1), { x, y, w: 0.3, h: 0.3, fontSize: 14, bold: true, color: OR });
+    T(s, plain(r[0]), { x: x + 0.32, y, w: w - 0.32, h: 0.3, fontSize: 14, color: DK });
   });
+  // backup numbers in the speaker notes
+  const head = d.tables[0][0].map(plain);
+  d.speech += "\n\nSe la demo non funziona (numeri del copione):\n" + rows.map((r) => r.map((c, j) => `${head[j]}: ${plain(c)}`).join("; ")).join("\n");
 };
 
 // gioia.md slide 7: two columns of points
