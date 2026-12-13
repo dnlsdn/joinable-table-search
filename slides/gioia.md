@@ -123,10 +123,9 @@ separato.
 
 **Riga:** a parità di overlap decide la chiave della colonna, così la lista è sempre la stessa.
 
-**Figura:** l'esempio delle slide del corso (top-2 con due insiemi a 3 e due a 2): a sinistra
-"la definizione accetta più risposte", a destra "la nostra: esattamente k risultati, overlap
-decrescente, poi chiave crescente". Sotto: "nel test E2 il pareggio cade a cavallo del k-esimo
-posto 3.701 volte".
+**Figura:** l'esempio delle slide del corso (top-2 con due insiemi a 3 e due a 2), solo con la
+nostra regola: "la nostra: esattamente k risultati, overlap decrescente, poi chiave crescente",
+X1 e X73 scelti. Sotto: "nel test E2 il pareggio cade a cavallo del k-esimo posto 3.701 volte".
 
 **Nota a piè:** la chiave è "id tabella#numero colonna" ed è confrontata come testo, quindi
 "t#10" viene prima di "t#2". Le colonne della tabella da cui viene la query non compaiono mai

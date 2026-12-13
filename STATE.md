@@ -25,6 +25,17 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 ## Log
 
+### 13 Dec 2026 22:10, Gioia: tie slide (page 10) shows only our rule
+
+Asked by Gioia. Page 10 ("Pareggi") keeps only: the Riga, "La nostra: esattamente k = 2
+risultati" with the four sets (X1 and X73 chosen), the line of the 3,701 ties of E2, the Nota a
+piè. Gone: the left panel ("Le slide: la top-2 contiene quattro insiemi") and the italic line of
+the course query. `slides/gioia.md` slide 4: Figura updated; Riga, footnote and speech unchanged.
+The layout needs `deck.js` (Daniel's file): the new `B["gioia-4"]` is in the issue for Daniel.
+Checked in a copy outside the repository: built with `node deck.js`, slide XML compared with the
+build of the current repository, only slide 10 differs; its texts are exactly the ones above;
+rendered and looked at, nothing overlaps the footnote. Java tests: 68 pass.
+
 ### 13 Dec 2026 21:55, Gioia: demo script and speech follow the restyled demo page (#19)
 
 Asked by Daniel in #19. `docs/demo.md`: "blue line" -> "dark line", "yellow column" -> "orange
