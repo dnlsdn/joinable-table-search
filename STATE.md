@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D7 final deck built (13 Dec, not ticked yet): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, with the texts of #17 and the demo slide of #18; Fabio and Gioia approved their pages; waits only for Daniel's own look, then D7 is ticked and the deck delivered (today, Sun 13 Dec, 18:00) |
-| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); deck pages reviewed (#14); texts of #17 accepted (12 Dec 21:10); demo slide lightened with the online link (12 Dec 22:50, `slides/gioia.md` slide 6; footnote removed and slide 7 footnote shortened at 23:05; footnotes of slides 1-5 rewritten at 23:30), layout for `deck.js` waits for Daniel (#18); next: look at the final deck, study for the oral with `slides/domande-gioia.md` |
+| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); texts of #17 and demo slide of #18 in the final deck; her pages 7-11, 22, 23 of the final deck reviewed (13 Dec 10:40, ok, checked by script against `slides/gioia.md`, #14); next: study for the oral with `slides/domande-gioia.md` |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
 ## Contract changes
@@ -24,6 +24,19 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 13 Dec 2026 10:40, Gioia: final deck pages reviewed, ok (#14, #18)
+
+Gioia's pages of the final deck (`slides/joinable-table-search.pdf` at 11c156e: 7-11, 22, 23)
+looked at one by one: nothing overlaps the footer, page 22 has no footnote and the clickable
+online address, page 23 has the short improvements line. Checked by a script (outside the
+repository) against `slides/gioia.md`: title, Riga and Nota a piè of every slide found verbatim
+in the PDF text, every Discorso verbatim in the pptx speaker notes, all 84 distinct numbers of
+the seven sections found on the page or in the notes, the four backup rows in the notes of page
+22; the same script run on a copy of `gioia.md` with one number and one sentence changed reports
+all three differences. Online demo answers 200 (0.25 s). Java tests: 68 pass. No file of the
+deck changed. From Gioia's side D7 can be ticked. Next: study for the oral with
+`slides/domande-gioia.md`.
 
 ### 13 Dec 2026 10:13, Daniel: final deck built, with Gioia's texts and demo slide (D7, #17, #18)
 
@@ -268,38 +281,3 @@ Nota a piè; drawn figures (Gioia 1-4 and 7, Daniel 3, cover) restate numbers wr
 Slides marked DA COMPLETARE keep a tag and a dashed box for the missing figure: nothing filled in.
 Checks: every page looked at in the PDF; 23 notes slides present. Missing: emails on the cover
 (Daniel); Fabio's slides 7-8 (F5). To change a slide: edit your `slides/<name>.md` and rerun.
-
-### 11 Dec 2026 22:30, Daniel: judgments for #10 (F4 input)
-
-`evaluation/judgments/judge-daniel.csv`: 168 of 168 pairs judged, 34 useful (1), 134 not (0).
-Process (guideline rule 5, same as Fabio): Claude read every row and wrote a suggestion with a
-one-line reason (column `suggestion`); Daniel went through them query by query, Q01 row by row
-with the reasons explained from zero, Q02-Q25 in blocks (each pair listed with what the join would
-bring), and confirmed them; no final judgment differs from the suggestion. Daniel's reading of
-the guidelines: another season or another election is useful only when the need asks for it
-(Q04 yes, Q01 no: another schedule brings another game, not the conference or record); same name
-but different people is 0 (Q03 P035: the Agnes of Aquitaine and Bertha of Aragon married other
-kings); placeholders and footer rows are 0 ("Abandoned", "Upload Photo", "turnout",
-"non-album release"); numbers equal by chance are 0 (all of Q19-Q25). Borderline, noted for the
-discussion: Q03 P032 (Leonese consorts, same queens and same columns: 0, nothing new) and Q09 P122
-(same race, another round: 0). Check: only `judgment` and `suggestion` changed (other 15 fields
-equal to the pushed file, by script). Agreement with Fabio on the 23 pairs judged by both: 23/23;
-note for kappa: both files started from Claude's suggestions, so the agreement is likely higher
-than two independent judges would reach (say it on the slide). F4 now waits only for
-`judge-gioia.csv` (0/167). Next: D7 deck when F6 is complete.
-
-### 11 Dec 2026 19:00, Fabio: F6 slides drafted (work in progress)
-
-F4 still waits for Daniel's and Gioia's judgments (#10: `judge-daniel.csv` 0/168,
-`judge-gioia.csv` 0/167), so F6 was done meanwhile (#13). `slides/fabio.md`, same layout as
-`slides/daniel.md`, Italian, 9 slides, about 7 min: 1 dataset in numbers (slide-4 statistics),
-2 rows and columns, 3 distinct values and uniqueness, 4 nulls and tables per page, 5 value
-frequency = posting list length; 6 how effectiveness is measured (strata, pool 413 pairs, 83
-double), 7 E6 and 8 E7 **DA COMPLETARE** (tables with "?" ready), 9 when overlap misleads
-(real top-10 examples). `slides/domande-fabio.md`: 19 questions. Checks: every number of the
-slides found in `results/dataset/summary.md`, `top-values.csv`, `evaluation/queries.md` or
-recomputed from `evaluation/pool.csv` by script (only roundings differ: 59.9% -> 60%); the
-examples of slide 9 read from the pool's shared values (Q23 "acres" and Q04 as a bad case
-dropped: not supported). Found from the pool: the E7 filter leaves no result for 6 of the 7
-numeric queries (Q22: 5); how an empty list counts in P@k is to decide in F5. Jaccard top-10
-shares only 92 of 250 pairs with plain MergeList. Next: F5 code, then fill slides 7-8.

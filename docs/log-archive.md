@@ -2,6 +2,41 @@
 
 Older entries of the log of `STATE.md`, newest first.
 
+### 11 Dec 2026 22:30, Daniel: judgments for #10 (F4 input)
+
+`evaluation/judgments/judge-daniel.csv`: 168 of 168 pairs judged, 34 useful (1), 134 not (0).
+Process (guideline rule 5, same as Fabio): Claude read every row and wrote a suggestion with a
+one-line reason (column `suggestion`); Daniel went through them query by query, Q01 row by row
+with the reasons explained from zero, Q02-Q25 in blocks (each pair listed with what the join would
+bring), and confirmed them; no final judgment differs from the suggestion. Daniel's reading of
+the guidelines: another season or another election is useful only when the need asks for it
+(Q04 yes, Q01 no: another schedule brings another game, not the conference or record); same name
+but different people is 0 (Q03 P035: the Agnes of Aquitaine and Bertha of Aragon married other
+kings); placeholders and footer rows are 0 ("Abandoned", "Upload Photo", "turnout",
+"non-album release"); numbers equal by chance are 0 (all of Q19-Q25). Borderline, noted for the
+discussion: Q03 P032 (Leonese consorts, same queens and same columns: 0, nothing new) and Q09 P122
+(same race, another round: 0). Check: only `judgment` and `suggestion` changed (other 15 fields
+equal to the pushed file, by script). Agreement with Fabio on the 23 pairs judged by both: 23/23;
+note for kappa: both files started from Claude's suggestions, so the agreement is likely higher
+than two independent judges would reach (say it on the slide). F4 now waits only for
+`judge-gioia.csv` (0/167). Next: D7 deck when F6 is complete.
+
+### 11 Dec 2026 19:00, Fabio: F6 slides drafted (work in progress)
+
+F4 still waits for Daniel's and Gioia's judgments (#10: `judge-daniel.csv` 0/168,
+`judge-gioia.csv` 0/167), so F6 was done meanwhile (#13). `slides/fabio.md`, same layout as
+`slides/daniel.md`, Italian, 9 slides, about 7 min: 1 dataset in numbers (slide-4 statistics),
+2 rows and columns, 3 distinct values and uniqueness, 4 nulls and tables per page, 5 value
+frequency = posting list length; 6 how effectiveness is measured (strata, pool 413 pairs, 83
+double), 7 E6 and 8 E7 **DA COMPLETARE** (tables with "?" ready), 9 when overlap misleads
+(real top-10 examples). `slides/domande-fabio.md`: 19 questions. Checks: every number of the
+slides found in `results/dataset/summary.md`, `top-values.csv`, `evaluation/queries.md` or
+recomputed from `evaluation/pool.csv` by script (only roundings differ: 59.9% -> 60%); the
+examples of slide 9 read from the pool's shared values (Q23 "acres" and Q04 as a bad case
+dropped: not supported). Found from the pool: the E7 filter leaves no result for 6 of the 7
+numeric queries (Q22: 5); how an empty list counts in P@k is to decide in F5. Jaccard top-10
+shares only 92 of 250 pairs with plain MergeList. Next: F5 code, then fill slides 7-8.
+
 ### 11 Dec 2026 13:30, Fabio: F4 own judgments pushed (work in progress)
 
 `evaluation/judgments/judge-fabio.csv`: 161 of 161 pairs judged, 39 useful (1), 122 not (0).
