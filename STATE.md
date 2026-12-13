@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D1-D8 ticked; homework delivered (13 Dec afternoon, pptx without notes); deck for the presentation rebuilt with Gioia's tie slide (page 10, #20) and her updated demo speech in the notes (13 Dec 22:25); to do: make the repository public (Daniel, by hand), deallocate the VM after the presentation of 14 Dec; then study for the oral |
+| Data, correctness, efficiency, deck | Daniel | D1-D8 ticked; homework delivered (13 Dec afternoon, pptx without notes); deck for the presentation rebuilt with Gioia's tie slide (page 10, #20) and her updated demo speech in the notes (13 Dec 22:25); repository public; to do: deallocate the VM after the presentation of 14 Dec; then study for the oral |
 | System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); texts of #17 and demo slide of #18 in the final deck; her pages 7-11, 22, 23 of the final deck reviewed (13 Dec 10:40, ok, checked by script against `slides/gioia.md`, #14); demo script and speech updated for the restyled page and the demo rehearsed on it, locally and online (13 Dec 21:55, #19); next: study for the oral with `slides/domande-gioia.md` |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
