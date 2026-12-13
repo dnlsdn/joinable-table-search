@@ -258,26 +258,23 @@ B["gioia-3"] = (s, d) => {
   table(s, d.tables[0], X0 + w + 0.4, TOP + 0.4, CW - w - 0.4, FOOTY - TOP - 0.5, { boldFirst: false });
 };
 
-// gioia.md slide 4: the example of the course slides (id-04, slide 23): Q = {Roma, La Spezia, Milano,
-// Vienna}, counts X1 3, X73 3, X11 2, X45 2; the slide's top-2 lists the four sets
+// gioia.md slide 4: the example of the course slides (id-04, slide 23), counts X1 3, X73 3, X11 2, X45 2;
+// only our rule is drawn, over the whole content area: exactly k = 2 results, overlap descending, then key ascending
 B["gioia-4"] = (s, d) => {
   const sets = [["X1", 3], ["X73", 3], ["X11", 2], ["X45", 2]];
-  T(s, "Query = { Roma, La Spezia, Milano, Vienna }, k = 2 (esempio delle slide del corso)", { x: X0, y: TOP - 0.02, w: CW, h: 0.28, fontSize: 12, italic: true, color: MUT });
-  const y0 = TOP + 0.4;
-  const draw = (x, head, sub, chosen, color) => {
-    T(s, head, { x, y: y0, w: 4.3, h: 0.3, fontSize: 13, bold: true, color });
-    T(s, sub, { x, y: y0 + 0.3, w: 4.3, h: 0.28, fontSize: 11.5, color: MUT });
-    sets.forEach(([n, c], i) => {
-      const y = y0 + 0.7 + i * 0.44, on = chosen.includes(i);
-      box(s, x, y, 0.75, 0.34, on ? color : BL);
-      T(s, n, { x, y, w: 0.75, h: 0.34, fontSize: 13, bold: true, align: "center", valign: "middle", color: on ? WH : MUT });
-      box(s, x + 0.9, y + 0.07, c * 0.75, 0.2, on ? color : SOFT);
-      T(s, `${c} valori in comune`, { x: x + 1.0 + c * 0.75, y, w: 1.8, h: 0.34, fontSize: 11.5, valign: "middle", color: on ? DK : MUT });
-    });
-  };
-  draw(X0, "Le slide: la top-2 contiene quattro insiemi", "la definizione accetta più risposte", [0, 1, 2, 3], DK);
-  draw(X0 + 4.75, "La nostra: esattamente k = 2 risultati", "overlap decrescente, poi chiave crescente", [0, 1], OR);
-  T(s, [{ text: "3.701", options: { bold: true, color: OR } }, { text: " volte, nel test E2, il pareggio cade a cavallo del k-esimo posto" }], { x: X0, y: y0 + 2.6, w: CW, h: 0.3, fontSize: 13 });
+  const x = X0, chosen = [0, 1];
+  const lw = 1.1, bx = x + lw + 0.2, lab = 2.5, unit = (CW - (bx - x) - lab) / 3;
+  const rh = 0.5, step = 0.6, y0 = TOP + 0.78;
+  T(s, "La nostra: esattamente k = 2 risultati", { x, y: TOP, w: CW, h: 0.36, fontSize: 17, bold: true, color: OR });
+  T(s, "overlap decrescente, poi chiave crescente", { x, y: TOP + 0.37, w: CW, h: 0.3, fontSize: 13.5, color: MUT });
+  sets.forEach(([n, c], i) => {
+    const y = y0 + i * step, on = chosen.includes(i);
+    box(s, x, y, lw, rh, on ? OR : BL);
+    T(s, n, { x, y, w: lw, h: rh, fontSize: 17, bold: true, align: "center", valign: "middle", color: on ? WH : MUT });
+    box(s, bx, y + 0.1, c * unit, rh - 0.2, on ? OR : SOFT);
+    T(s, `${c} valori in comune`, { x: bx + c * unit + 0.12, y, w: lab - 0.12, h: rh, fontSize: 15, valign: "middle", color: on ? DK : MUT });
+  });
+  T(s, [{ text: "3.701", options: { bold: true, color: OR } }, { text: " volte, nel test E2, il pareggio cade a cavallo del k-esimo posto" }], { x, y: y0 + 3 * step + rh + 0.1, w: CW, h: 0.34, fontSize: 16 });
 };
 
 // gioia.md slide 6: the demo page (screenshot of `jts serve index/full`, warm, the Country query of the
