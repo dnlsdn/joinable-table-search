@@ -8,7 +8,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 | Part | Owner | State |
 |---|---|---|
 | Data, correctness, efficiency, deck | Daniel | D1-D8 ticked; final deck approved by all three (13 Dec), page 22 with the new screenshot; demo page restyled and online; to do: Daniel sends the pptx without notes with the form (today, Sun 13 Dec, 18:00) and makes the repository public after it; then study for the oral |
-| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); texts of #17 and demo slide of #18 in the final deck; her pages 7-11, 22, 23 of the final deck reviewed (13 Dec 10:40, ok, checked by script against `slides/gioia.md`, #14); next: study for the oral with `slides/domande-gioia.md` |
+| System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); texts of #17 and demo slide of #18 in the final deck; her pages 7-11, 22, 23 of the final deck reviewed (13 Dec 10:40, ok, checked by script against `slides/gioia.md`, #14); demo script and speech updated for the restyled page and the demo rehearsed on it, locally and online (13 Dec 21:55, #19); next: study for the oral with `slides/domande-gioia.md` |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
 ## Contract changes
@@ -24,6 +24,19 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 13 Dec 2026 21:55, Gioia: demo script and speech follow the restyled demo page (#19)
+
+Asked by Daniel in #19. `docs/demo.md`: "blue line" -> "dark line", "yellow column" -> "orange
+column", and the steps no longer go back to the home page (both search forms are at the top of
+every page). `slides/gioia.md`, slide 6 speech: "riga blu" -> "riga scura", "colonna gialla" ->
+"colonna arancione"; no colour word left in Gioia's files. Checked on the page itself
+(`target/jts.jar` rebuilt from 2e2ace8): dark time line, orange joining column, both forms on the
+query page, typing `male|female` there works. The four script queries, local and online: same
+lists, postings and candidates as the table of `docs/demo.md` (74,422 / 80 / 106,843 / 793,545);
+warm local times 3.4, 0.23, 2.8, 7.9 ms, online 4.8, 0.26, 4.7, 16.5 ms. Java tests: 68 pass.
+The speech changes only the speaker notes: the deck to hand in is not affected, Daniel may
+rebuild the pptx with notes if he wants them aligned. Next: study for the oral.
 
 ### 13 Dec 2026 10:53, Daniel: three sentences of his speech corrected (deck pages 13, 15, 16)
 

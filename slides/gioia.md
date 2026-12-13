@@ -198,10 +198,10 @@ del relatore, come riserva se lo schermo o la rete non funzionano:
 La demo è online, all'indirizzo sulla slide: si può provare anche dopo. Cerco una tabella per
 pagina Wikipedia: Martello tower. Sotto ogni tabella ci sono le sue
 colonne; clicco "Country", e i suoi 16 valori distinti diventano la query. La tabella stessa è
-esclusa, se no troverebbe se stessa. La riga blu dice cosa ha fatto MergeList: 16 posting
+esclusa, se no troverebbe se stessa. La riga scura dice cosa ha fatto MergeList: 16 posting
 list, settantaquattromila posting, quasi quarantamila colonne candidate, e su 2,3 milioni ha tenuto le prime 10
 in circa 2 millisecondi. Sono buoni join: paesi per debito estero, capitali, codici postali,
-valute. La colonna gialla è quella del join, in grassetto i valori in comune. Ora "male" e
+valute. La colonna arancione è quella del join, in grassetto i valori in comune. Ora "male" e
 "female": due liste corte, meno di un decimo di millisecondo, ma il risultato è un join
 accidentale, gli esami del sangue. Poi gli anni dal 2001 al 2010: overlap 10 su 10 con il
 baseball, perfetto e senza senso. L'overlap misura i valori in comune, non il significato:

@@ -15,7 +15,7 @@ run the warm-up of "Before the talk".
 2. Start the server and wait for "Open http://localhost:8080/" (5-8 s):
    `java -Xmx3g -jar target/jts.jar serve index/full`
    (Windows: same command; `--port 8081` if 8080 is taken).
-3. Warm-up: open the four "backup links" below once each, then go back to the home page.
+3. Warm-up: open the four "backup links" below once each, then go back to the home page (both search forms are also at the top of every page).
 4. Browser zoom about 125%, so the room can read the tables.
 
 ## Script
@@ -24,12 +24,12 @@ run the warm-up of "Before the talk".
 |---|---|---|
 | 0:00 | Home page. Type `martello tower`, Find tables. | "The page looks a table up by its Wikipedia page. Under each table, its columns: clicking one makes it the query." |
 | 0:20 | Click **"Country"**. | "The query is the set of 16 distinct values of this column. Its own table is excluded, otherwise it would find itself." |
-| 0:35 | Point at the blue line. | "MergeList read 16 posting lists, 74,422 postings, met 39,682 candidate columns, and kept the top 10 out of 2.3 million columns: about 2 ms." |
-| 0:55 | Scroll the results. | "Good joins: countries by external debt (overlap 15 of 16), national capitals, postal codes, NATO country codes, currencies, airline codes (14 of 16). The yellow column is the joining one; the bold cells are the shared values, shown first." |
-| 1:20 | Home, type values `male\|female`, Search. | "A fast query: two short lists, 80 postings, under 0.1 ms. But the result is an accidental join: blood test reference ranges. Sharing 'male' and 'female' says nothing about the topic." |
-| 1:45 | Home, values `2001\|2002\|...\|2010` (backup link). | "Another accidental join: years. Overlap 10 of 10 with baseball championship series: perfect overlap, no relation. Overlap measures shared values, not meaning: this is what Fabio's E6-E7 measure." |
-| 2:10 | Home, `lewisham deptford`, a table of election results, click **"Party"** (or the backup link). | "The slow query: values like Labour, Conservative, Turnout, Majority are in hundreds of thousands of election tables. MergeList reads every list completely: 793,545 postings, 359,277 candidates, about 9.5 ms, between four and five times the Country query with half as many values." |
-| 2:40 | Point at the two blue lines (or say them). | "The cost grows with the total length of the posting lists read, not with the number of query values: this is the cost model Daniel measures in E4." |
+| 0:35 | Point at the dark line (time and work, above the results). | "MergeList read 16 posting lists, 74,422 postings, met 39,682 candidate columns, and kept the top 10 out of 2.3 million columns: about 2 ms." |
+| 0:55 | Scroll the results. | "Good joins: countries by external debt (overlap 15 of 16), national capitals, postal codes, NATO country codes, currencies, airline codes (14 of 16). The orange column is the joining one; the bold cells are the shared values, shown first." |
+| 1:20 | In the values box at the top, type `male\|female`, Search. | "A fast query: two short lists, 80 postings, under 0.1 ms. But the result is an accidental join: blood test reference ranges. Sharing 'male' and 'female' says nothing about the topic." |
+| 1:45 | Values box at the top, `2001\|2002\|...\|2010` (backup link). | "Another accidental join: years. Overlap 10 of 10 with baseball championship series: perfect overlap, no relation. Overlap measures shared values, not meaning: this is what Fabio's E6-E7 measure." |
+| 2:10 | Page box at the top, `lewisham deptford`, a table of election results, click **"Party"** (or the backup link). | "The slow query: values like Labour, Conservative, Turnout, Majority are in hundreds of thousands of election tables. MergeList reads every list completely: 793,545 postings, 359,277 candidates, about 9.5 ms, between four and five times the Country query with half as many values." |
+| 2:40 | Point at the dark line, and recall the Country one (or say them). | "The cost grows with the total length of the posting lists read, not with the number of query values: this is the cost model Daniel measures in E4." |
 | 3:00 | End. | |
 
 ## Backup links (if typing fails, or for the warm-up)
