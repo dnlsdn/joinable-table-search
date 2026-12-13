@@ -32,10 +32,11 @@ Risposte corte, da dire a voce. Ogni numero viene da `results/correctness/` o
    scoperte, da 123 a 2.000 query su 2.000.
 
 5. **Perché alcuni errori li scoprono poche query?**
-   Perché si vedono solo in casi rari: la soglia sbagliata di uno conta solo quando c'è un
-   pareggio proprio al k-esimo posto (123 query su 2.000). Per questo usiamo quattro valori di
-   k e query sintetiche costruite per creare pareggi: nel campione 3.701 pareggi a cavallo del
-   k-esimo posto.
+   Perché si vedono solo in casi rari. La soglia sbagliata di uno si ferma a k-1 colonne: cambia
+   la lista solo quando la k-esima ha un overlap più basso di tutte quelle prima (123 query su
+   2.000); se c'è un pareggio entra lo stesso. Lo spareggio sbagliato fa il contrario: si vede
+   solo con i pareggi (1.225 query). Per questo usiamo quattro valori di k e query sintetiche
+   costruite per creare pareggi: nel campione 3.701 pareggi a cavallo del k-esimo posto.
 
 6. **Che cosa hanno in comune MergeList e i vostri riferimenti? Lì un errore non lo vedreste.**
    Solo la lettura e la normalizzazione delle tabelle: l'indice è costruito con quelle, e

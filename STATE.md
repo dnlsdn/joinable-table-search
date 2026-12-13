@@ -25,6 +25,18 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 ## Log
 
+### 13 Dec 2026 10:53, Daniel: three sentences of his speech corrected (deck pages 13, 15, 16)
+
+Asked by Daniel, found while preparing his printed speech. Three sentences of `slides/daniel.md`
+did not match the reports: (1) the off-by-one threshold is seen when the k-th has a lower overlap
+than all the ones before it, not when there is a tie (with a tie it goes unnoticed; read in
+`MergeListMutant.topK` and checked on 200,000 random cases outside the repository); (2) the band
+with more than 100 values has the highest median (0.43 ms), so "non è la più lenta" is gone;
+(3) the two slowest queries of E4 are columns of numbers, so "quasi tutte" the slowest come from
+election tables. Same correction in question 5 of `slides/domande-daniel.md`. Pptx rebuilt: only
+the speaker notes of 13, 15, 16 change, no slide does, so the PDF and the copy without notes to
+hand in stay the same. Tests pass. Nothing for the others to do.
+
 ### 13 Dec 2026 10:27, Daniel: demo page with the look of homework 4, online; deck approved (D7 done)
 
 Asked by Daniel. `DemoPages.java` (Gioia's file, changed here on his request, #19 tells her): same

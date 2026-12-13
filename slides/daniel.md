@@ -71,9 +71,10 @@ degli errori. Per controllarlo sono state fatte sei copie di MergeList, ognuna c
 messo apposta, e sono state passate allo stesso test. La copia senza errori passa, le sei
 sbagliate vengono scoperte tutte. Un errore grosso, come non azzerare i contatori tra una query
 e l'altra, lo vedono tutte le query. Un errore più sottile, come la soglia del k-esimo
-sbagliata di uno, lo vedono solo 123 query su duemila, quelle con un pareggio proprio al
-k-esimo posto. Per questo E2 usa quattro valori di k e anche query sintetiche fatte apposta per
-avere pareggi. Nel campione i pareggi a cavallo del k-esimo posto sono 3.701.
+sbagliata di uno, lo vedono solo 123 query su duemila, quelle in cui il k-esimo ha un overlap
+più basso di tutti quelli prima. Lo spareggio sbagliato invece si vede solo con i pareggi. Per
+questo E2 usa quattro valori di k e anche query sintetiche fatte apposta per avere pareggi. Nel
+campione i pareggi a cavallo del k-esimo posto sono 3.701.
 
 ---
 
@@ -122,8 +123,8 @@ fascia di grandezza della query. Prima c'è un giro di riscaldamento, perché in
 esecuzione è sempre più lenta. Poi ogni query viene ripetuta cinque volte in ordine casuale e
 si tiene la mediana. Su tutte le 800 la mediana è 0,29 millisecondi, il novantacinquesimo
 percentile è 9,15 e il massimo è 16,5. Nel grafico le mediane delle quattro fasce stanno tutte
-tra 0,14 e 0,43 millisecondi, e la fascia con più valori non è la più lenta. Il
-novantacinquesimo percentile più alto, 14 millisecondi, è quello delle query con 1-5 valori.
+tra 0,14 e 0,43 millisecondi, quindi sono vicine tra loro. Il novantacinquesimo percentile più
+alto, 14 millisecondi, è quello delle query più piccole, con 1-5 valori.
 Quindi il tempo non dipende da quanti valori ha la query. Da cosa dipende si vede nella
 prossima slide.
 
@@ -148,7 +149,7 @@ slide del corso. Nel grafico tempo e posting letti stanno più o meno su una ret
 costa 15 nanosecondi, e la retta spiega l'85% della variazione. Se al posto dei posting si usa
 il numero di valori della query, la retta non spiega quasi niente, con un R² di 0,008. Il
 motivo sono pochi valori molto frequenti: 920 valori, lo 0,01% del totale, fanno quasi tutti i
-posting letti. Le query più lente sono le colonne dei partiti nelle tabelle elettorali, perché
+posting letti. Quasi tutte le query più lente vengono dalle tabelle elettorali, perché
 contengono "turnout", che sta in 342.000 colonne. Basta quel valore per arrivare a 15
 millisecondi.
 
