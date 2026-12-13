@@ -2,6 +2,50 @@
 
 Older entries of the log of `STATE.md`, newest first.
 
+### 12 Dec 2026 00:45, Daniel: D8 online demo (done, added to the plan by the group)
+
+The group agreed (Daniel, 11 Dec) to have the demo also online, to open it from a link:
+https://joinable-table-search.denmarkeast.cloudapp.azure.com. `deploy/` (Dockerfile, compose,
+README): Azure VM of Daniel's student credit (B2als_v2, 4 GB, separate from homework 4); the image
+builds the jar, downloads the archive (SHA-256 checked) and builds `index/full` (176 s: 550,036
+tables with >= 1 column, 2,297,528 columns, 691.3 MB, as on our laptops); `jts serve` stays on
+loopback, Caddy is the only entry (HTTPS, http redirects). No code changed. Checks: the 4 queries
+of `docs/demo.md` online give the same postings and candidates as the demo table and the same
+top-10 (column ids, in order) as `jts query` on Daniel's `index/full`. Warm online times are
+higher than on a laptop (Country 3.5-5.5 ms, Party 13-18 ms; page 0.23 s). Local server stays the
+backup. Cover of the deck: code and demo links. Answer for #14: the demo's 550,036 tables are
+those with at least one column with values (21,656 columns have none).
+
+### 11 Dec 2026 23:50, Daniel: D7 deck v2 (work in progress, waits for F6)
+
+Deck redone for readability; content still only from the three `slides/<name>.md`.
+1. `slides/build/figures.py` redraws the 10 figures (dataset and efficiency) in the deck style
+   (Calibri, deck colours, Italian labels, exact size on the slide) into `slides/build/fig/`;
+   the originals in `results/` are untouched. Same data and definitions: dataset histograms use
+   Fabio's functions in `analysis/dataset_stats.py` on a fresh `jts stats` run (65 s, not
+   committed), whose 4 distributions equal the committed `dist-*.csv`; 19 numbers stated on the
+   slides are recomputed and compared with the .md (a mismatch stops the build): all equal.
+2. Fixed in `slides/daniel.md`: E4 p95 is 9,15 ms (9,1497), not 9,2.
+3. Drawn slides: tiles (Fabio 1), bars of the mutation check (Daniel 2), side panels with the
+   key numbers (Daniel 4-6), the real example of course slide id-04/23 for ties (Gioia 4: X1,
+   X73 with 3, X11, X45 with 2), demo screenshot (Gioia 6: Country query, warm, 3,16 ms) with
+   the four queries of the table. Cover: the three institutional emails.
+Rebuild: `uv run python slides/build/build.py` (add `--figures` to redraw the figures).
+
+### 11 Dec 2026 23:00, Daniel: D7 deck v1 (work in progress, waits for F6)
+
+`uv run python slides/build/build.py` (2 s) reads `slides/fabio.md`, `gioia.md`, `daniel.md` and
+writes `slides/joinable-table-search.pptx` (speech + source in the speaker notes) and `.pdf`
+(no notes; LibreOffice with the Calibri of PowerPoint, so the PDF matches the pptx). Generator
+`slides/build/deck.js` (Node + pptxgenjs 3.12, `npm install` in `slides/build`; only the deck
+uses it, no project code depends on it). Style of the group's HW2/HW4 decks (Metropolis, booktabs,
+no code). Order as PLAN.md "Presentation": cover, Fabio 1-5, Gioia 1-5, Daniel 1-6, Fabio 6-9,
+Gioia 6-7 (23 slides). Every slide comes from the .md: title, Riga, tables, PNG named in Figura,
+Nota a piè; drawn figures (Gioia 1-4 and 7, Daniel 3, cover) restate numbers written in the .md.
+Slides marked DA COMPLETARE keep a tag and a dashed box for the missing figure: nothing filled in.
+Checks: every page looked at in the PDF; 23 notes slides present. Missing: emails on the cover
+(Daniel); Fabio's slides 7-8 (F5). To change a slide: edit your `slides/<name>.md` and rerun.
+
 ### 11 Dec 2026 22:30, Daniel: judgments for #10 (F4 input)
 
 `evaluation/judgments/judge-daniel.csv`: 168 of 168 pairs judged, 34 useful (1), 134 not (0).
