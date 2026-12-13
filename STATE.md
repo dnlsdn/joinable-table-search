@@ -7,7 +7,7 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
 
 | Part | Owner | State |
 |---|---|---|
-| Data, correctness, efficiency, deck | Daniel | D7 final deck built (13 Dec, not ticked yet): `slides/joinable-table-search.pptx` + `.pdf`, 23 slides, with the texts of #17 and the demo slide of #18; Fabio and Gioia approved their pages; waits only for Daniel's own look, then D7 is ticked and the deck delivered (today, Sun 13 Dec, 18:00) |
+| Data, correctness, efficiency, deck | Daniel | D1-D8 ticked; final deck approved by all three (13 Dec), page 22 with the new screenshot; demo page restyled and online; to do: Daniel sends the pptx without notes with the form (today, Sun 13 Dec, 18:00) and makes the repository public after it; then study for the oral |
 | System: index, MergeList, demo | Gioia | G1-G5 ticked; judgments for F4 pushed (12 Dec 10:40); texts of #17 and demo slide of #18 in the final deck; her pages 7-11, 22, 23 of the final deck reviewed (13 Dec 10:40, ok, checked by script against `slides/gioia.md`, #14); next: study for the oral with `slides/domande-gioia.md` |
 | Dataset statistics, effectiveness | Fabio | F1-F6 ticked (12 Dec 11:50): `slides/fabio.md` complete (9 slides) and `slides/domande-fabio.md` (26 questions); review of his deck pages 2-6, 18-21 done (12 Dec 20:40, ok, no change, #14); next: study for the oral with `slides/domande-fabio.md` |
 
@@ -24,6 +24,20 @@ What is true now. Messages go in GitHub issues, not here. Rules for writing here
   No change to the column fields. `.gitignore`: `index/` became `/index/`.
 
 ## Log
+
+### 13 Dec 2026 10:27, Daniel: demo page with the look of homework 4, online; deck approved (D7 done)
+
+Asked by Daniel. `DemoPages.java` (Gioia's file, changed here on his request, #19 tells her): same
+routes, same data, new look (dark band with both forms, light page, white panels, deck colours).
+Visible changes: the time line is dark slate, no longer blue; the joining column is orange, no
+longer yellow; both forms are on every page; the query table shows 5 rows instead of 8, so that
+the time and the first result are on the screen. Homework 4 was only the visual model, its CSS
+rewritten for these pages. Online: new code on the index already there (`deploy/Dockerfile.code`,
+steps in `deploy/README.md`); the old image is kept as `deploy-app:previous`. Checks: 68 Java tests
+pass; on the four script queries the same rankings, overlaps, postings and candidates as the old
+page; online and local pages identical except the times. Deck rebuilt with the new screenshot
+(warm, 1.84 ms): only page 22 differs. Daniel approved the deck: D7 ticked. Everybody: rebuild
+`target/jts.jar` to have the new page locally; the index does not change.
 
 ### 13 Dec 2026 10:40, Gioia: final deck pages reviewed, ok (#14, #18)
 

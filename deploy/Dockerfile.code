@@ -1,0 +1,12 @@
+# New code on the index already built: for changes that do not touch reader, normalizer or index
+# layout (e.g. the look of the pages). No download and no indexing, unlike deploy/Dockerfile.
+# The running image must first be tagged deploy-app:previous (deploy/README.md, "To update").
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY pom.xml ./
+RUN mvn -q -B dependency:go-offline
+COPY src ./src
+RUN mvn -q -B -DskipTests package
+
+FROM deploy-app:previous
+COPY --from=build --chown=jts /src/target/jts.jar ./

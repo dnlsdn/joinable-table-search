@@ -49,6 +49,18 @@ the disk stay, only the disk is charged) and on again before the exam (`az vm st
 
 To update after a change of the code: copy the files again and repeat step 4.
 
+If the change does not touch reader, normalizer or index layout (e.g. the look of the pages), keep
+the index and replace only the program (a minute, no download; done on 13 Dec 2026). After step 3:
+
+```bash
+cd jts
+sudo docker tag deploy-app:latest deploy-app:previous
+sudo docker build -f deploy/Dockerfile.code -t deploy-app:latest .
+sudo DOMAIN=joinable-table-search.denmarkeast.cloudapp.azure.com docker compose -f deploy/compose.yaml up -d --no-build
+```
+
+To go back: tag `deploy-app:previous` as `deploy-app:latest` and repeat the last command.
+
 ## Before the presentation
 
 Open the four backup links of `docs/demo.md` once with the online address instead of
