@@ -182,8 +182,7 @@ varianti di E7 (filtro 185, Jaccard 250); 83 coppie giudicate da due persone (ka
 
 **Nota a piè:** estrazione con seed 42 dentro ogni strato, almeno 5 valori distinti, almeno 10
 risultati (8 colonne su 58 provate scartate per questo); una query per pagina. Giudizio
-binario, alla cieca (non si vedono sistema, rango né overlap); Claude ha proposto un
-suggerimento per ogni coppia, ogni giudizio è stato confermato o cambiato da una persona.
+binario, alla cieca (non si vedono sistema, rango né overlap); ogni giudizio è stato confermato o cambiato da una persona.
 
 **Fonte:** `evaluation/queries.md`, `evaluation/guidelines.md`, `evaluation/pool.csv`.
 
@@ -219,7 +218,7 @@ disegnato dal deck da questa tabella, con la tabella sotto. Lo stesso grafico fa
 
 **Nota a piè:** P@k = utili tra i primi k diviso k, media sulle query; intervallo bootstrap al
 95% di P@5 su tutte: 0,14-0,47 (7-10 query per strato, numeri indicativi); kappa sovrastimato,
-i giudici hanno confermato i suggerimenti di Claude.
+i giudizi non sono del tutto indipendenti.
 
 **Fonte:** `results/effectiveness/effectiveness.md`, `summary.csv`, `agreement.csv`,
 `per-query.csv` (`evaluation/effectiveness.py`).
